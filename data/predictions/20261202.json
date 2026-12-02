@@ -24746,7 +24746,7 @@
 "venue": "びわこ",
 "race": 4,
 "rtype": "予選",
-"deadline": "13:30",
+"deadline": "13:25",
 "version": "pre",
 "predicted_at": "2026-12-02 07:05",
 "boats": [
@@ -25302,7 +25302,7 @@
 "venue": "びわこ",
 "race": 5,
 "rtype": "予選",
-"deadline": "13:40",
+"deadline": "13:36",
 "version": "pre",
 "predicted_at": "2026-12-02 07:05",
 "boats": [
@@ -25799,7 +25799,7 @@
 "venue": "びわこ",
 "race": 6,
 "rtype": "予選",
-"deadline": "13:50",
+"deadline": "13:46",
 "version": "pre",
 "predicted_at": "2026-12-02 07:05",
 "boats": [
@@ -26359,7 +26359,7 @@
 "venue": "びわこ",
 "race": 7,
 "rtype": "予選",
-"deadline": "14:00",
+"deadline": "13:56",
 "version": "pre",
 "predicted_at": "2026-12-02 07:05",
 "boats": [
@@ -26917,7 +26917,7 @@
 "venue": "びわこ",
 "race": 8,
 "rtype": "予選",
-"deadline": "14:10",
+"deadline": "14:06",
 "version": "pre",
 "predicted_at": "2026-12-02 07:05",
 "boats": [
@@ -27479,7 +27479,7 @@
 "venue": "びわこ",
 "race": 9,
 "rtype": "予選",
-"deadline": "14:20",
+"deadline": "14:16",
 "version": "pre",
 "predicted_at": "2026-12-02 07:05",
 "boats": [
@@ -28041,7 +28041,7 @@
 "venue": "びわこ",
 "race": 10,
 "rtype": "予選特賞",
-"deadline": "14:30",
+"deadline": "14:26",
 "version": "pre",
 "predicted_at": "2026-12-02 07:05",
 "boats": [
@@ -28535,7 +28535,7 @@
 "venue": "びわこ",
 "race": 11,
 "rtype": "予選特選",
-"deadline": "14:40",
+"deadline": "14:36",
 "version": "pre",
 "predicted_at": "2026-12-02 07:05",
 "boats": [
@@ -29064,7 +29064,7 @@
 "venue": "びわこ",
 "race": 12,
 "rtype": "予選特選",
-"deadline": "14:50",
+"deadline": "14:46",
 "version": "pre",
 "predicted_at": "2026-12-02 07:05",
 "boats": [
