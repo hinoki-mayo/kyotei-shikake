@@ -1538,7 +1538,7 @@
 "venue": "江戸川",
 "race": 4,
 "rtype": "予選",
-"deadline": "12:18",
+"deadline": "12:17",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -2093,7 +2093,7 @@
 "venue": "江戸川",
 "race": 5,
 "rtype": "予選",
-"deadline": "12:44",
+"deadline": "12:43",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -2652,7 +2652,7 @@
 "venue": "江戸川",
 "race": 6,
 "rtype": "予選",
-"deadline": "13:10",
+"deadline": "13:09",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -3212,7 +3212,7 @@
 "venue": "江戸川",
 "race": 7,
 "rtype": "予選",
-"deadline": "13:36",
+"deadline": "13:35",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -3774,7 +3774,7 @@
 "venue": "江戸川",
 "race": 8,
 "rtype": "予選",
-"deadline": "14:03",
+"deadline": "14:02",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -4229,7 +4229,7 @@
 "venue": "江戸川",
 "race": 9,
 "rtype": "予選特賞",
-"deadline": "14:31",
+"deadline": "14:30",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -4682,7 +4682,7 @@
 "venue": "江戸川",
 "race": 10,
 "rtype": "予選特賞",
-"deadline": "15:00",
+"deadline": "14:59",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -5099,7 +5099,7 @@
 "venue": "江戸川",
 "race": 11,
 "rtype": "予選特選",
-"deadline": "15:30",
+"deadline": "15:29",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -5557,7 +5557,7 @@
 "venue": "江戸川",
 "race": 12,
 "rtype": "記者選抜戦",
-"deadline": "16:01",
+"deadline": "16:00",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
