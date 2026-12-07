@@ -6,7 +6,7 @@
 "venue": "江戸川",
 "race": 1,
 "rtype": "予選",
-"deadline": "10:59",
+"deadline": "11:02",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -566,7 +566,7 @@
 "venue": "江戸川",
 "race": 2,
 "rtype": "予選",
-"deadline": "11:25",
+"deadline": "11:28",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -1082,7 +1082,7 @@
 "venue": "江戸川",
 "race": 3,
 "rtype": "予選",
-"deadline": "11:51",
+"deadline": "11:54",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -1572,7 +1572,7 @@
 "venue": "江戸川",
 "race": 4,
 "rtype": "予選",
-"deadline": "12:17",
+"deadline": "12:20",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -2127,7 +2127,7 @@
 "venue": "江戸川",
 "race": 5,
 "rtype": "予選",
-"deadline": "12:43",
+"deadline": "12:46",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -2686,7 +2686,7 @@
 "venue": "江戸川",
 "race": 6,
 "rtype": "予選",
-"deadline": "13:09",
+"deadline": "13:12",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -3246,7 +3246,7 @@
 "venue": "江戸川",
 "race": 7,
 "rtype": "予選",
-"deadline": "13:35",
+"deadline": "13:38",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -3808,7 +3808,7 @@
 "venue": "江戸川",
 "race": 8,
 "rtype": "予選",
-"deadline": "14:02",
+"deadline": "14:05",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -4263,7 +4263,7 @@
 "venue": "江戸川",
 "race": 9,
 "rtype": "予選特賞",
-"deadline": "14:30",
+"deadline": "14:33",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -4716,7 +4716,7 @@
 "venue": "江戸川",
 "race": 10,
 "rtype": "予選特賞",
-"deadline": "14:59",
+"deadline": "15:02",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -5133,7 +5133,7 @@
 "venue": "江戸川",
 "race": 11,
 "rtype": "予選特選",
-"deadline": "15:29",
+"deadline": "15:32",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -5591,7 +5591,7 @@
 "venue": "江戸川",
 "race": 12,
 "rtype": "記者選抜戦",
-"deadline": "16:00",
+"deadline": "16:03",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -12885,7 +12885,7 @@
 "venue": "常滑",
 "race": 2,
 "rtype": "予選",
-"deadline": "10:56",
+"deadline": "10:54",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -13443,7 +13443,7 @@
 "venue": "常滑",
 "race": 3,
 "rtype": "予選",
-"deadline": "11:24",
+"deadline": "11:22",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -13999,7 +13999,7 @@
 "venue": "常滑",
 "race": 4,
 "rtype": "予選",
-"deadline": "11:56",
+"deadline": "11:54",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -14555,7 +14555,7 @@
 "venue": "常滑",
 "race": 5,
 "rtype": "三A傑戦",
-"deadline": "12:28",
+"deadline": "12:26",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -15115,7 +15115,7 @@
 "venue": "常滑",
 "race": 6,
 "rtype": "昼トコ小判R",
-"deadline": "12:54",
+"deadline": "12:52",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -15676,7 +15676,7 @@
 "venue": "常滑",
 "race": 7,
 "rtype": "予選",
-"deadline": "13:28",
+"deadline": "13:26",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -16232,7 +16232,7 @@
 "venue": "常滑",
 "race": 8,
 "rtype": "予選",
-"deadline": "13:55",
+"deadline": "13:53",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -16717,7 +16717,7 @@
 "venue": "常滑",
 "race": 9,
 "rtype": "予選特賞",
-"deadline": "14:25",
+"deadline": "14:23",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -17174,7 +17174,7 @@
 "venue": "常滑",
 "race": 10,
 "rtype": "予選特賞",
-"deadline": "14:57",
+"deadline": "14:55",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -17591,7 +17591,7 @@
 "venue": "常滑",
 "race": 11,
 "rtype": "予選特選",
-"deadline": "15:29",
+"deadline": "15:27",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
@@ -18078,7 +18078,7 @@
 "venue": "常滑",
 "race": 12,
 "rtype": "予選特選",
-"deadline": "15:57",
+"deadline": "15:55",
 "version": "pre",
 "predicted_at": "2026-12-06 21:04",
 "boats": [
