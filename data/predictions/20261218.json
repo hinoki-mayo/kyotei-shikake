@@ -2178,7 +2178,7 @@
 "venue": "江戸川",
 "race": 5,
 "rtype": "一般",
-"deadline": "12:47",
+"deadline": "12:46",
 "version": "pre",
 "predicted_at": "2026-12-18 10:47",
 "boats": [
@@ -2670,7 +2670,7 @@
 "venue": "江戸川",
 "race": 6,
 "rtype": "一般",
-"deadline": "13:13",
+"deadline": "13:12",
 "version": "pre",
 "predicted_at": "2026-12-18 10:47",
 "boats": [
@@ -3230,7 +3230,7 @@
 "venue": "江戸川",
 "race": 7,
 "rtype": "一般",
-"deadline": "13:39",
+"deadline": "13:38",
 "version": "pre",
 "predicted_at": "2026-12-18 10:47",
 "boats": [
@@ -3791,7 +3791,7 @@
 "venue": "江戸川",
 "race": 8,
 "rtype": "一般",
-"deadline": "14:06",
+"deadline": "14:05",
 "version": "pre",
 "predicted_at": "2026-12-18 10:47",
 "boats": [
@@ -4244,7 +4244,7 @@
 "venue": "江戸川",
 "race": 9,
 "rtype": "一般特選",
-"deadline": "14:34",
+"deadline": "14:33",
 "version": "pre",
 "predicted_at": "2026-12-18 10:47",
 "boats": [
@@ -4771,7 +4771,7 @@
 "venue": "江戸川",
 "race": 10,
 "rtype": "選抜戦",
-"deadline": "15:03",
+"deadline": "15:02",
 "version": "pre",
 "predicted_at": "2026-12-18 10:47",
 "boats": [
@@ -5325,7 +5325,7 @@
 "venue": "江戸川",
 "race": 11,
 "rtype": "選抜戦",
-"deadline": "15:33",
+"deadline": "15:32",
 "version": "pre",
 "predicted_at": "2026-12-18 10:47",
 "boats": [
@@ -5874,7 +5874,7 @@
 "venue": "江戸川",
 "race": 12,
 "rtype": "優勝戦",
-"deadline": "16:04",
+"deadline": "16:03",
 "version": "pre",
 "predicted_at": "2026-12-18 10:47",
 "boats": [
