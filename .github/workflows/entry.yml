@@ -7,8 +7,10 @@ permissions:
   contents: write
   actions: write   # 購入係が止まっていたら起こすため
 
+# 予想更新(update.yml)とは別の列にする。同じ列だと、5分ごとのこちらの順番待ちが
+# 予想更新の順番待ちを押し出して取り消してしまい、翌日の予想が出ないことがあった(11/29・12/11)
 concurrency:
-  group: live-data
+  group: entry
   cancel-in-progress: false
 
 jobs:
@@ -30,12 +32,23 @@ jobs:
             if [ "$n" = "0" ]; then gh workflow run buyer.yml --repo ${{ github.repository }} --ref main && echo "購入係を起動"; fi
             if [ "$n" != "0" ]; then echo "running=1" >> $GITHUB_OUTPUT; fi   # 購入係が動いている
           fi
-      - uses: actions/setup-python@v5
+      - name: 予想更新が待っている・動いている間は、データを触らずに譲る(保存がぶつからないように)
+        id: upd
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list --repo ${{ github.repository }} --workflow update.yml --limit 5 --json status -q '[.[]|select(.status!="completed")]|length' || echo 0)
+          if [ "$n" != "0" ]; then echo "busy=1" >> $GITHUB_OUTPUT && echo "予想更新が動いているので今回は休む"; fi
+      - if: steps.upd.outputs.busy != '1'
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - run: python scripts/entry.py
-      - id: chk
+      - if: steps.upd.outputs.busy != '1'
+        run: pip install -r requirements.txt
+      - if: steps.upd.outputs.busy != '1'
+        run: python scripts/entry.py
+      - if: steps.upd.outputs.busy != '1'
+        id: chk
         run: test -z "$(git status --porcelain data)" || echo "changed=1" >> $GITHUB_OUTPUT
       - if: steps.chk.outputs.changed == '1'
         run: |
@@ -51,11 +64,11 @@ jobs:
           exit 1
       # サイト作りが失敗しても、取り込んだ展示・買い目のデータは先に保存しておく
       # 購入係がいる時間は、購入係が最新のデータでサイトを作って出す(こちらが古いサイトで上書きしないよう、作らない)
-      - if: steps.buyer.outputs.running != '1'
+      - if: steps.buyer.outputs.running != '1' && steps.upd.outputs.busy != '1'
         run: python scripts/build_site.py
         env:
           SHARE_KEY: ${{ secrets.SHARE_KEY }}
-      - if: vars.CF_PROJECT != '' && steps.buyer.outputs.running != '1'
+      - if: vars.CF_PROJECT != '' && steps.buyer.outputs.running != '1' && steps.upd.outputs.busy != '1'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
