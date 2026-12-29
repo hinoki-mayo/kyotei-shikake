@@ -21,6 +21,7 @@ import bet as bet_mod
 import flex
 import org_tree
 import race_view
+import story
 import yoso
 import shadow_staff
 import live_result
@@ -563,6 +564,10 @@ def predict_page(date, info, pred, races, result_ready=False):
                 + '<div class="cap">1着の確率（色＝艇の色）</div></div>') if ENT else (f'<div class="hero"><div class="shihan">🥋 師範の見立て</div><div class="hl">{html.escape(hl)}</div>' + (f'<div class="hs">{html.escape(hs)}</div>' if hs else "")
                 + stack_bar(vw) + '<div class="cap">1着の確率（色＝艇の色）</div></div>')
         gauge = (f'<div class="gauge">{_gauge(p5)}<div class="gl">おすすめ5点のどれかが来る見込み<b>{p5:.0%}</b></div></div>') if ENT else ""
+        _live = _entries(date).get(f'{info["jcd"]}-{info["race"]:02d}')
+        _st = story.race_story(pred, vw, _live if isinstance(_live, dict) else None)
+        if _st:
+            hero += f'<div class="card"><b>このレースの見どころ</b><p style="margin:6px 0 0;font-size:14px;line-height:1.7">{html.escape(_st)}</p></div>'
         summary = hero + f'<div class="card sum">{head}{gauge}{mid}<div class="sub" style="margin-top:8px">2連単の上位　<b style="color:var(--tx)">{t2}</b></div></div>'
         summary += yoso_card(date, info, vw)
         rows = ""
@@ -930,10 +935,13 @@ def turn_page(date, info, pred, races, result_ready=False):
         sc = pred["scene"]
         sc2 = dict(sc, roles={int(k): x for k, x in sc["roles"].items()}, tags={int(k): x for k, x in sc["tags"].items()})
         waku = [b["waku"] for b in pred["boats"]]
+        _live = _entries(date).get(f'{info["jcd"]}-{info["race"]:02d}')
+        _vw = race_view_of(date, info, pred)
+        notes = story.boat_notes(pred, _vw, _live if isinstance(_live, dict) else None, sc["lines"])
         lines = "".join(f'<div class="boat">{chip(b["waku"])}<div><span class="sub">{html.escape(b["name"])}</span><br>'
-                        f'{html.escape(sc["lines"].get(str(k), "展開待ち"))}</div></div>' for k, b in enumerate(pred["boats"]))
+                        f'{html.escape(notes.get(k) or sc["lines"].get(str(k), "展開待ち"))}</div></div>' for k, b in enumerate(pred["boats"]))
         tags = {int(k): x for k, x in sc["tags"].items()}
-        content = (scen_card(race_view_of(date, info, pred))
+        content = (scen_card(_vw)
                    + '<h2>スタートと1マーク</h2><div class="card">'
                    + slit_svg(pred["st"], waku, tags, sc["late"])
                    + '<p class="sub" style="margin:4px 0 8px">スタートの隊形の予想（右ほど速い）。</p>'
