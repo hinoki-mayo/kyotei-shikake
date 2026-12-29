@@ -3935,63 +3935,106 @@ def _lose_share(st, c):
     return dict((int(k), x) for k, x in st.get("lose_to", [])).get(c)
 
 
+def _wind_drop(jcd):
+    rows = _venue_wind().get(jcd) or []
+    return rows[0][1] - rows[-1][1] if len(rows) >= 2 else None
+
+
+def _venue_facts(jcd, st):
+    """場の数字のうち、24場の中で目立つものだけを(目立ち度, 文章)で返す。
+    全部の場に同じ項目を並べると似た文章になるので、その場で端に寄っている項目だけを書く"""
+    out = []
+
+    def add(f, mk, high=True):
+        n = _rank24(jcd, f, high)
+        if n is None:
+            return
+        e = abs(n - 12.5)
+        if e >= 5.5:   # 24場の上下7場に入る時だけ
+            out.append((e, mk(n, n <= 12)))
+
+    # 1コースが負けた時に勝つコース(いちばん端に寄っているコースだけ)
+    km = st.get("course_kimarite", {})
+    best = None
+    for c in (2, 3, 4, 5):
+        n = _rank24(jcd, lambda x, c=c: _lose_share(x, c) or 0)
+        if n is not None and (best is None or abs(n - 12.5) > abs(best[1] - 12.5)):
+            best = (c, n)
+    if best and abs(best[1] - 12.5) >= 5.5:
+        c, n = best
+        sh = _lose_share(st, c) or 0
+        how = km.get(str(c))
+        if n <= 12:
+            t = (f"1コースが負けたレースのうち{sh:.0%}は{c}コースの勝ちで、{_rank_say(n, '多い', '少ない')}割合です。"
+                 + (f"勝ち方は「{how[0]}」が{how[1]:.0%}。" if how else "") + f"インが危ないと見たら、まず{c}コースの頭を考えたい場です。")
+        else:
+            t = (f"1コースが負けた時に{c}コースが勝つのは{sh:.0%}だけで、{_rank_say(n, '多い', '少ない')}割合です。"
+                 f"{c}コースの頭は、ほかの場より割り引いて考えられます。")
+        out.append((abs(n - 12.5), t))
+    pa = lambda x: (x.get("part") or {}).get("9〜12R", 0) - (x.get("part") or {}).get("1〜4R", 0)
+    part = st.get("part") or {}
+    if len(part) == 3:
+        add(pa, lambda n, hi: (f"1〜4Rのインの1着は{part['1〜4R']:.0%}、9〜12Rは{part['9〜12R']:.0%}。前半と後半の差は{_rank_say(n, '大きい', '小さい')}です。"
+                               + ("前半はインを疑い、後半は逃げを信じる、という時間帯での使い分けがよく効きます。" if hi else
+                                  "前半のレースでもインが崩れにくく、時間帯で考え方を変える必要はあまりありません。")))
+    sr = lambda x: (lambda r: max(y for _, y in r) - min(y for _, y in r) if r else None)(_season_rates(x))
+    ss = _season_rates(st)
+    if ss:
+        hi_s, lo_s = max(ss, key=lambda x: x[1]), min(ss, key=lambda x: x[1])
+        add(sr, lambda n, hi: (f"季節でインの強さが大きく変わる場で、{hi_s[0]}は{hi_s[1]:.0%}、{lo_s[0]}は{lo_s[1]:.0%}（差は{_rank_say(n, '大きい', '小さい')}）。"
+                               f"{lo_s[0][:1]}は逃げの信頼度を一段下げて見たいところです。" if hi else
+                               f"一年を通してインの強さがほとんど変わらない場です（いちばん高い{hi_s[0]}が{hi_s[1]:.0%}、低い{lo_s[0]}が{lo_s[1]:.0%}）。"))
+    wd = st.get("wind_dir") or []
+    if len(wd) >= 2:
+        bw, ww = max(wd, key=lambda x: x[1]), min(wd, key=lambda x: x[1])
+        add(lambda x: (lambda w: max(y[1] for y in w) - min(y[1] for y in w) if len(w) >= 2 else None)(x.get("wind_dir") or []),
+            lambda n, hi: (f"風向きでインの強さが変わりやすく、{bw[0]}の風なら{bw[1]:.0%}、{ww[0]}の風だと{ww[1]:.0%}（差は{_rank_say(n, '大きい', '小さい')}）。展示前の風向きは必ず確かめたい場です。" if hi else
+                           f"風向きによるインの強さの差は{_rank_say(n, '大きい', '小さい')}です。よく吹くのは「{wd[0][0]}」の風です。"))
+    wdr = _wind_drop(jcd)
+    if wdr is not None:
+        rows = _venue_wind()[jcd]
+        n = sorted((j for j in SLUG if _wind_drop(j) is not None), key=lambda j: -_wind_drop(j)).index(jcd) + 1
+        if abs(n - 12.5) >= 5.5:
+            out.append((abs(n - 12.5), f"風速{rows[-1][0]}の日はインの1着が{rows[-1][1]:.0%}まで下がり、風が弱い日（{rows[0][1]:.0%}）との差は{_rank_say(n, '大きい', '小さい')}です。強風の日は外の艇を厚めに。"
+                        if n <= 12 else f"風速{rows[-1][0]}の日のインの1着は{rows[-1][1]:.0%}、風が弱い日は{rows[0][1]:.0%}で、風による下がり方は{_rank_say(n, '大きい', '小さい')}です。"))
+    if st.get("st1") is not None:
+        add(lambda x: x.get("st1"), lambda n, hi: (f"1コースの平均スタートは{st['st1']:.2f}で、{_rank_say(n, '速い', '遅い')}数字です。"
+                                                  + ("インがスタートで後れを取りにくい場です。" if hi else "インがスタートで遅れることもあり、2・3コースの攻めが入りやすくなります。")), high=False)
+    if st.get("maezuke") is not None:
+        add(lambda x: x.get("maezuke"), lambda n, hi: (f"枠番どおりに入らない艇（前付けなど）が{st['maezuke']:.0%}と、{_rank_say(n, '多い', '少ない')}場です。展示の進入を見てから予想を組み直したいところです。" if hi else
+                                                     f"枠番どおりに入らない艇は{st['maezuke']:.0%}で、{_rank_say(n, '多い', '少ない')}割合です。ほぼ枠なりで進入が決まる場です。"))
+    if st.get("manshu") is not None:
+        add(lambda x: x.get("manshu"), lambda n, hi: (f"3連単が100倍を超える万舟は{st['manshu']:.0%}で、{_rank_say(n, '多い', '少ない')}割合です。配当の真ん中は{st['pay_median']:,.0f}円です。"
+                                                    + ("穴を狙う価値のある場です。" if hi else "本命どおりに決まりやすく、点数を絞った買い方と相性がよい場です。")))
+    if st.get("lady_in") is not None and st.get("lady_races", 0) >= 100:
+        add(lambda x: x.get("lady_in") if x.get("lady_races", 0) >= 100 else None,
+            lambda n, hi: f"女子戦ではインの1着が{st['lady_in']:.0%}（{st['lady_races']:,}レース）で、{_rank_say(n, '高い', '低い')}数字です。")
+    six = st["course"][5][1]
+    add(lambda x: x["course"][5][1], lambda n, hi: (f"6コースが2着以内に入るのは{six:.0%}で、{_rank_say(n, '多い', '少ない')}割合です。"
+                                                   + ("大外を最初から消すのは危ない場です。" if hi else "大外は3着までの押さえで十分なことが多い場です。")))
+    out.sort(key=lambda x: -x[0])
+    return [t for _, t in out[:5]]
+
+
 def _venue_story(jcd, st):
-    """場ごとに中身が変わる「予想のポイント」の文章。数字は venue_stats.json から、24場の中での位置と合わせて書く"""
+    """場ごとに中身が変わる「予想のポイント」の文章"""
     v = VENUES[jcd]
     if not st or "month" not in st:
         return ""
-    vs = {j: x for j, x in _venue_stats().items() if j != "_all" and "month" in x}
-    avg = lambda f: sum(f(x) for x in vs.values()) / len(vs)
-    ps = []
     c1 = st["course"][0][0]
     n_in = _rank24(jcd, lambda x: x["course"][0][0])
     top = f"ボートレース{v}は{PLACE[jcd]}にあるボートレース場です。" if jcd in PLACE else ""
-    ps.append(top + f"{st['since'][:4]}年からの{st['races']:,}レースで、1コースの1着は{c1:.0%}。"
-              + (f"{_rank_say(n_in, '高く', '低く')}、" + ("インを軸に組み立てやすい場です。" if n_in <= 8 else
-                 "外のコースの攻めが届きやすい場です。" if n_in >= 17 else "インの強さは全国の真ん中あたりです。")))
-    # 1コースが負けた時に勝つのはどこか(全国の場の平均と比べて、多いコースを挙げる)
-    lt = st.get("lose_to") or []
-    km = st.get("course_kimarite", {})
-    if lt:
-        diff = {c: (_lose_share(st, c) or 0) - avg(lambda x: _lose_share(x, c) or 0) for c in (2, 3, 4)}
-        c = max(diff, key=diff.get)
-        sh = _lose_share(st, c) or 0
-        how = km.get(str(c))
-        n = _rank24(jcd, lambda x: _lose_share(x, c) or 0)
-        ps.append(f"1コースが負けたレースで1着を取ったのは、{lt[0][0]}コースが{lt[0][1]:.0%}でいちばん多い結果でした。"
-                  f"ほかの場と比べて目立つのは{c}コースで、1コースが負けた時の{sh:.0%}を占め、{_rank_say(n, '多い', '少ない')}割合です。"
-                  + (f"{c}コースの勝ち方は「{how[0]}」が{how[1]:.0%}。" if how else ""))
-    part = st.get("part") or {}
-    if len(part) == 3:
-        a, b = part["1〜4R"], part["9〜12R"]
-        n = _rank24(jcd, lambda x: (x.get("part") or {}).get("9〜12R", 0) - (x.get("part") or {}).get("1〜4R", 0))
-        ps.append(f"1〜4Rのインの1着は{a:.0%}、9〜12Rは{b:.0%}で、その差は{(b - a) * 100:.0f}ポイント（{_rank_say(n, '大きい', '小さい')}）。"
-                  + ("前半のレースはインを過信せず、後半になるほど逃げを信じる、という使い分けが効く場です。" if n <= 8 else
-                     "前半でもインがあまり崩れないので、時間帯で考え方を変える必要は小さい場です。" if n >= 17 else ""))
-    ss = _season_rates(st)
-    if ss:
-        hi, lo = max(ss, key=lambda x: x[1]), min(ss, key=lambda x: x[1])
-        n = _rank24(jcd, lambda x: (lambda r: max(y for _, y in r) - min(y for _, y in r) if r else 0)(_season_rates(x)))
-        ps.append(f"季節別では、インの1着がいちばん高いのは{hi[0]}の{hi[1]:.0%}、いちばん低いのは{lo[0]}の{lo[1]:.0%}。"
-                  f"季節による差は{_rank_say(n, '大きい', '小さい')}です。"
-                  + (f"{lo[0][:1]}は逃げの信頼度を一段下げて見たい場です。" if n <= 8 else ""))
-    wd = st.get("wind_dir") or []
-    if len(wd) >= 2:
-        best, worst = max(wd, key=lambda x: x[1]), min(wd, key=lambda x: x[1])
-        ps.append(f"よく吹く風向きは「{wd[0][0]}」（{wd[0][2]:,}レース）。主な風向きの中では、{best[0]}の風のときにインの1着が{best[1]:.0%}でいちばん高く、"
-                  f"{worst[0]}の風では{worst[1]:.0%}でした。" + ("風向きによる差が大きいので、展示前の風向きは必ず確かめたい場です。" if best[1] - worst[1] >= 0.06 else ""))
-    extra = []
-    if st.get("st1") is not None:
-        n = _rank24(jcd, lambda x: x.get("st1"), high=False)
-        extra.append(f"1コースの平均スタートは{st['st1']:.2f}（{_rank_say(n, '速い', '遅い')}）")
-    if st.get("maezuke") is not None:
-        n = _rank24(jcd, lambda x: x.get("maezuke"))
-        extra.append(f"枠番どおりに入らない艇（前付けなど）は{st['maezuke']:.0%}（{_rank_say(n, '多い', '少ない')}）")
-    if extra:
-        ps.append("そのほか、" + "、".join(extra) + "です。")
+    ps = [top + f"{st['since'][:4]}年からの{st['races']:,}レースで、1コースの1着は{c1:.0%}。"
+          + f"{_rank_say(n_in, '高く', '低く')}、" + ("インを軸に組み立てやすい場です。" if n_in <= 8 else
+             "外のコースの攻めが届きやすい場です。" if n_in >= 17 else "インの強さは全国の真ん中あたりです。")]
+    facts = _venue_facts(jcd, st)
+    if facts:
+        ps.append(f"ほかの場と比べて{v}で特に目立つのは、次の点です。")
     body = "".join(f"<p>{html.escape(t)}</p>" for t in ps)
+    if facts:
+        body += '<ul style="padding-left:18px">' + "".join(f"<li style='margin-bottom:6px'>{html.escape(t)}</li>" for t in facts) + "</ul>"
     return (f'<h2>{v}を予想するときのポイント</h2><div class="card" style="font-size:14px">{body}'
-            f'<p class="sub" style="margin:8px 0 0">BOATRACE公式の競走成績（{st["since"][:4]}年〜）を当サイトで集計した数字です。</p></div>')
+            f'<p class="sub" style="margin:8px 0 0">BOATRACE公式の競走成績（{st["since"][:4]}年〜）を当サイトで集計し、24場の中での順位を出しています。</p></div>')
 
 
 def venue_home(jcd, date, prog_day, preds, now, recent=None):

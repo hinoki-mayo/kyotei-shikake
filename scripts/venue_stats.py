@@ -30,7 +30,7 @@ def _more(g):
         month=[[int(m), round(float(r["mean"]), 3), int(r["size"])] for m, r in month.iterrows()],
         part={k: round(float(v), 3) for k, v in part.items()},
         wind_dir=[[d, round(float(r["mean"]), 3), int(r["size"])] for d, r in wd.iterrows()],
-        lose_to=[[int(c), round(float(v), 3)] for c, v in lose.head(3).items()],
+        lose_to=[[int(c), round(float(v), 3)] for c, v in lose.items()],
         course_kimarite=km,
         st1=round(float(one.stv.mean()), 3) if one.stv.notna().any() else None,
         maezuke=round(float((waku.waku.astype(int) != waku.course.astype(int)).mean()), 3))
