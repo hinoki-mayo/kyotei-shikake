@@ -223,7 +223,7 @@ h1{border-bottom:2px solid var(--nv);padding-bottom:6px}
 
 
 ENT_NAV = ('<nav class="gnav"><a href="/">本日のレース</a><a href="/today.html">今日の注目</a>'
-           '<a href="/record.html">的中実績</a><a href="/venue/">場の特徴</a><a href="/guide/">読み物</a></nav>')
+           '<a href="/record">的中実績</a><a href="/venue/">場の特徴</a><a href="/guide/">読み物</a></nav>')
 _TICKER = [""]   # お試し: 画面上に流す今日の当たり
 ENT_JS = """<script>
 (function(){const els=[...document.querySelectorAll('[data-dl]')];if(!els.length)return;
@@ -276,6 +276,13 @@ def _gauge(p):
             f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="#fff" stroke="{col}" stroke-width="2"/></svg>')
 
 
+def clean_url(u):
+    """Cloudflare Pages は /a.html を /a に 308 で飛ばすので、canonical とサイトマップは飛ばされない形で書く"""
+    if u.endswith("/index.html"):
+        return u[:-len("index.html")]
+    return u[:-5] if u.endswith(".html") else u
+
+
 def page(title, body, desc="", path="", noindex=False):
     if path[1:2].isdigit():   # 日付のページ(/20261106/...)は翌日に消えるので検索には出さない
         noindex = True
@@ -284,12 +291,12 @@ def page(title, body, desc="", path="", noindex=False):
     return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8">{robots}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}｜{CFG['site_name']}</title><meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{CFG['base_url']}{path}"><meta property="og:title" content="{html.escape(title)}">
+<link rel="canonical" href="{CFG['base_url']}{clean_url(path)}"><meta property="og:title" content="{html.escape(title)}">
 <meta property="og:site_name" content="{CFG['site_name']}">{gsc}<meta name="theme-color" content="#1B2A4A">
 {ENT_HEAD if ENT else ""}<style>{CSS}{ENT_CSS if ENT else ""}</style>{CFG.get('ad_head', '')}</head><body>
 <header><a href="/">{CFG['site_name']}</a></header>{ENT_NAV if ENT else ""}{_TICKER[0] if ENT else ""}<main>{body}</main>
 <footer>{CFG['site_name']}は、展示の進入をもとにデータから見た1マークの展開の傾向を掲載しています。着順を保証するものではありません。舟券の購入は20歳から。<br>
-<a href="/record.html">的中実績</a>・<a href="/venue/">全24場の特徴</a>・<a href="/guide/">読み物</a>・<a href="/about.html">運営者情報</a>・<a href="/privacy.html">プライバシーポリシー</a>・<a href="/disclaimer.html">免責事項</a>・<a href="/contact.html">お問い合わせ</a></footer>
+<a href="/record">的中実績</a>・<a href="/venue/">全24場の特徴</a>・<a href="/guide/">読み物</a>・<a href="/about">運営者情報</a>・<a href="/privacy">プライバシーポリシー</a>・<a href="/disclaimer">免責事項</a>・<a href="/contact">お問い合わせ</a></footer>
 </body></html>"""
 
 
@@ -3890,6 +3897,103 @@ def _venue_water(jcd, st):
             + (f'<p class="sub" style="margin:8px 0 2px">2024年〜・風速ごとの1コースの1着</p>{tbl}' if tbl else "") + '</div>')
 
 
+PLACE = {"01": "群馬県みどり市", "02": "埼玉県戸田市", "03": "東京都江戸川区", "04": "東京都大田区", "05": "東京都府中市",
+         "06": "静岡県湖西市", "07": "愛知県蒲郡市", "08": "愛知県常滑市", "09": "三重県津市", "10": "福井県坂井市",
+         "11": "滋賀県大津市", "12": "大阪府大阪市", "13": "兵庫県尼崎市", "14": "徳島県鳴門市", "15": "香川県丸亀市",
+         "16": "岡山県倉敷市", "17": "広島県廿日市市", "18": "山口県周南市", "19": "山口県下関市", "20": "福岡県北九州市",
+         "21": "福岡県遠賀郡芦屋町", "22": "福岡県福岡市", "23": "佐賀県唐津市", "24": "長崎県大村市"}
+SEASON = (("春（3〜5月）", (3, 4, 5)), ("夏（6〜8月）", (6, 7, 8)), ("秋（9〜11月）", (9, 10, 11)), ("冬（12〜2月）", (12, 1, 2)))
+
+
+def _rank24(jcd, f, high=True):
+    """24場の中で何番目か(f(st)が大きい順 or 小さい順)"""
+    vs = {j: f(x) for j, x in _venue_stats().items() if j != "_all" and f(x) is not None}
+    if jcd not in vs:
+        return None
+    return sorted(vs, key=lambda j: -vs[j] if high else vs[j]).index(jcd) + 1
+
+
+def _rank_say(n, more, less):
+    """24場の順位を「いちばん多い」「3番目に少ない」などに(nは多い順の順位)"""
+    if n <= 12:
+        return f"24場でいちばん{more}" if n == 1 else f"24場で{n}番目に{more}"
+    m = 25 - n
+    return f"24場でいちばん{less}" if m == 1 else f"24場で{m}番目に{less}"
+
+
+def _season_rates(st):
+    mon = {m: (p, n) for m, p, n in st.get("month", [])}
+    out = []
+    for name, ms in SEASON:
+        n = sum(mon[m][1] for m in ms if m in mon)
+        if n >= 300:
+            out.append((name, sum(mon[m][0] * mon[m][1] for m in ms if m in mon) / n))
+    return out if len(out) == 4 else None
+
+
+def _lose_share(st, c):
+    return dict((int(k), x) for k, x in st.get("lose_to", [])).get(c)
+
+
+def _venue_story(jcd, st):
+    """場ごとに中身が変わる「予想のポイント」の文章。数字は venue_stats.json から、24場の中での位置と合わせて書く"""
+    v = VENUES[jcd]
+    if not st or "month" not in st:
+        return ""
+    vs = {j: x for j, x in _venue_stats().items() if j != "_all" and "month" in x}
+    avg = lambda f: sum(f(x) for x in vs.values()) / len(vs)
+    ps = []
+    c1 = st["course"][0][0]
+    n_in = _rank24(jcd, lambda x: x["course"][0][0])
+    top = f"ボートレース{v}は{PLACE[jcd]}にあるボートレース場です。" if jcd in PLACE else ""
+    ps.append(top + f"{st['since'][:4]}年からの{st['races']:,}レースで、1コースの1着は{c1:.0%}。"
+              + (f"{_rank_say(n_in, '高く', '低く')}、" + ("インを軸に組み立てやすい場です。" if n_in <= 8 else
+                 "外のコースの攻めが届きやすい場です。" if n_in >= 17 else "インの強さは全国の真ん中あたりです。")))
+    # 1コースが負けた時に勝つのはどこか(全国の場の平均と比べて、多いコースを挙げる)
+    lt = st.get("lose_to") or []
+    km = st.get("course_kimarite", {})
+    if lt:
+        diff = {c: (_lose_share(st, c) or 0) - avg(lambda x: _lose_share(x, c) or 0) for c in (2, 3, 4)}
+        c = max(diff, key=diff.get)
+        sh = _lose_share(st, c) or 0
+        how = km.get(str(c))
+        n = _rank24(jcd, lambda x: _lose_share(x, c) or 0)
+        ps.append(f"1コースが負けたレースで1着を取ったのは、{lt[0][0]}コースが{lt[0][1]:.0%}でいちばん多い結果でした。"
+                  f"ほかの場と比べて目立つのは{c}コースで、1コースが負けた時の{sh:.0%}を占め、{_rank_say(n, '多い', '少ない')}割合です。"
+                  + (f"{c}コースの勝ち方は「{how[0]}」が{how[1]:.0%}。" if how else ""))
+    part = st.get("part") or {}
+    if len(part) == 3:
+        a, b = part["1〜4R"], part["9〜12R"]
+        n = _rank24(jcd, lambda x: (x.get("part") or {}).get("9〜12R", 0) - (x.get("part") or {}).get("1〜4R", 0))
+        ps.append(f"1〜4Rのインの1着は{a:.0%}、9〜12Rは{b:.0%}で、その差は{(b - a) * 100:.0f}ポイント（{_rank_say(n, '大きい', '小さい')}）。"
+                  + ("前半のレースはインを過信せず、後半になるほど逃げを信じる、という使い分けが効く場です。" if n <= 8 else
+                     "前半でもインがあまり崩れないので、時間帯で考え方を変える必要は小さい場です。" if n >= 17 else ""))
+    ss = _season_rates(st)
+    if ss:
+        hi, lo = max(ss, key=lambda x: x[1]), min(ss, key=lambda x: x[1])
+        n = _rank24(jcd, lambda x: (lambda r: max(y for _, y in r) - min(y for _, y in r) if r else 0)(_season_rates(x)))
+        ps.append(f"季節別では、インの1着がいちばん高いのは{hi[0]}の{hi[1]:.0%}、いちばん低いのは{lo[0]}の{lo[1]:.0%}。"
+                  f"季節による差は{_rank_say(n, '大きい', '小さい')}です。"
+                  + (f"{lo[0][:1]}は逃げの信頼度を一段下げて見たい場です。" if n <= 8 else ""))
+    wd = st.get("wind_dir") or []
+    if len(wd) >= 2:
+        best, worst = max(wd, key=lambda x: x[1]), min(wd, key=lambda x: x[1])
+        ps.append(f"よく吹く風向きは「{wd[0][0]}」（{wd[0][2]:,}レース）。主な風向きの中では、{best[0]}の風のときにインの1着が{best[1]:.0%}でいちばん高く、"
+                  f"{worst[0]}の風では{worst[1]:.0%}でした。" + ("風向きによる差が大きいので、展示前の風向きは必ず確かめたい場です。" if best[1] - worst[1] >= 0.06 else ""))
+    extra = []
+    if st.get("st1") is not None:
+        n = _rank24(jcd, lambda x: x.get("st1"), high=False)
+        extra.append(f"1コースの平均スタートは{st['st1']:.2f}（{_rank_say(n, '速い', '遅い')}）")
+    if st.get("maezuke") is not None:
+        n = _rank24(jcd, lambda x: x.get("maezuke"))
+        extra.append(f"枠番どおりに入らない艇（前付けなど）は{st['maezuke']:.0%}（{_rank_say(n, '多い', '少ない')}）")
+    if extra:
+        ps.append("そのほか、" + "、".join(extra) + "です。")
+    body = "".join(f"<p>{html.escape(t)}</p>" for t in ps)
+    return (f'<h2>{v}を予想するときのポイント</h2><div class="card" style="font-size:14px">{body}'
+            f'<p class="sub" style="margin:8px 0 0">BOATRACE公式の競走成績（{st["since"][:4]}年〜）を当サイトで集計した数字です。</p></div>')
+
+
 def venue_home(jcd, date, prog_day, preds, now, recent=None):
     """場の常設ページ(/venue/場.html): 今日のレースとランク、場の特徴、この場での的中実績"""
     v = VENUES[jcd]
@@ -3938,7 +4042,7 @@ def venue_home(jcd, date, prog_day, preds, now, recent=None):
                   if st.get("manshu") is not None else "")
                + f'<p style="margin-bottom:0"><b>予想はいつ出る？</b><br>展示の進入が出たあと（締切の約20分前）に、1着・2着・3着の確率と堅さのランクを公開します。</p></div>')
     body = (f'<h1>{v}の競艇予想</h1><p class="sub">ボートレース{v}の今日のレースの予想（堅さのランクと本命）と、'
-            f'コース別の成績などの特徴をまとめています。</p>' + today + feat + _venue_water(jcd, st) + rc + record + faq
+            f'コース別の成績などの特徴をまとめています。</p>' + today + _venue_story(jcd, st) + feat + _venue_water(jcd, st) + rc + record + faq
             + '<p class="sub"><a href="/venue/" style="color:var(--ac)">ほかの場を見る</a>・<a href="/record.html" style="color:var(--ac)">全体の的中実績</a></p>' + ad())
     return page(f"{v}の競艇予想・特徴", body, f"ボートレース{v}の今日の予想と、コース別の勝率・決まり手・万舟率などの特徴。", f"/venue/{SLUG[jcd]}.html")
 
@@ -4108,14 +4212,43 @@ def share_page(days, stats):
 
 
 STATIC = {
-    "about.html": ("運営者情報", "<h1>運営者情報</h1><div class='card'>{about}</div>"),
-    "privacy.html": ("プライバシーポリシー", "<h1>プライバシーポリシー</h1><div class='card'><p>当サイトでは第三者配信の広告サービスを利用する場合があり、"
-                     "広告配信事業者はユーザーの興味に応じた広告を表示するためにCookieを使用することがあります。Cookieにより個人を特定する情報は取得しません。"
-                     "ブラウザの設定でCookieを無効にできます。</p><p>アクセス解析ツールを利用する場合があります。データは匿名で収集され、個人を特定するものではありません。</p></div>"),
-    "disclaimer.html": ("免責事項", "<h1>免責事項</h1><div class='card'><p>当サイトの予想は過去データから見た展開の傾向であり、着順や払戻を保証するものではありません。"
-                        "当サイトの情報を利用した結果について、当サイトは責任を負いません。</p><p>舟券の購入は20歳になってから。</p>"
-                        "<p>出走表・成績などの事実データはBOATRACE公式の配信データをもとにしています。節間の得点率は一般的な配点で計算した目安です。</p></div>"),
-    "contact.html": ("お問い合わせ", "<h1>お問い合わせ</h1><div class='card'><p>{contact}</p></div>"),
+    "about.html": ("運営者情報", "<h1>運営者情報</h1><div class='card'>{about}</div>"
+                   "<h2>このサイトについて</h2><div class='card' style='font-size:14px'>"
+                   "<p>ボートレース予想道場は、全24場の全レースについて、1マークでどんな展開になりそうかと、1着・2着・3着の確率をデータから出しているサイトです。</p>"
+                   "<p>予想に使うのは、展示の進入・展示タイム・オリジナル展示、モーターの成績、選手のコース別の成績やスタート、風や波、潮などです。"
+                   "展示が終わって進入がわかったあと、締切の約20分前に各レースの予想を公開します。</p>"
+                   "<p>予想の作り方は<a href='/guide/method' style='color:var(--ac)'>当サイトの予想の作り方と堅さランク</a>で、"
+                   "場ごとの傾向は<a href='/venue/' style='color:var(--ac)'>全24場の特徴</a>で説明しています。</p></div>"
+                   "<h2>実績の公開</h2><div class='card' style='font-size:14px'><p style='margin:0'>出した予想は当たり外れにかかわらず記録し、"
+                   "<a href='/record' style='color:var(--ac)'>的中実績</a>で外れも含めて公開しています。うまくいかなかった点は予想の作り方の見直しに使っています。</p></div>"
+                   "<h2>データの出どころ</h2><div class='card' style='font-size:14px'><p style='margin:0'>出走表・競走成績・オッズなどの事実データは、BOATRACE公式の配信データをもとにしています。"
+                   "集計や確率の計算は当サイトが独自に行っています。</p></div>"
+                   "<h2>当サイトがしていないこと</h2><div class='card' style='font-size:14px'><ul style='margin:0;padding-left:18px'>"
+                   "<li>舟券の購入代行や、自動での投票はしていません。</li><li>有料の予想の販売や、会員の勧誘はしていません。</li>"
+                   "<li>的中や利益を約束するものではありません。</li></ul></div>"
+                   "<h2>舟券を買うときは</h2><div class='card' style='font-size:14px'><p style='margin:0'>舟券の購入は20歳からです。無理のない範囲で楽しんでください。"
+                   "のめり込みが心配なときは、お住まいの地域の精神保健福祉センターなどの相談窓口に相談できます。</p></div>"),
+    "privacy.html": ("プライバシーポリシー", "<h1>プライバシーポリシー</h1><p class='sub'>最終更新：2026年12月29日</p>"
+                     "<h2>広告について</h2><div class='card' style='font-size:14px'>"
+                     "<p>当サイトでは、第三者配信の広告サービス（Google アドセンス）を利用しています。Google などの広告配信事業者は、"
+                     "ユーザーの興味に応じた広告を表示するために、当サイトや他のサイトへの過去のアクセス情報にもとづいて Cookie を使用することがあります。</p>"
+                     "<p>Google が広告 Cookie を使用することにより、Google やそのパートナーは、当サイトや他のサイトへのアクセス情報にもとづいて広告を表示できます。"
+                     "パーソナライズ広告は、<a href='https://adssettings.google.com/' style='color:var(--ac)' rel='noopener'>Google の広告設定</a>で無効にできます。"
+                     "詳しくは<a href='https://policies.google.com/technologies/ads?hl=ja' style='color:var(--ac)' rel='noopener'>Google の広告に関するポリシー</a>をご覧ください。</p>"
+                     "<p style='margin:0'>Cookie により、氏名・住所・メールアドレスなど個人を特定する情報を当サイトが取得することはありません。ブラウザの設定で Cookie を無効にすることもできます。</p></div>"
+                     "<h2>アクセス解析について</h2><div class='card' style='font-size:14px'><p style='margin:0'>サイトの改善のため、アクセス解析ツールを利用する場合があります。"
+                     "データは匿名で集められ、個人を特定するものではありません。</p></div>"
+                     "<h2>お問い合わせでいただいた情報</h2><div class='card' style='font-size:14px'><p style='margin:0'>お問い合わせでいただいたメールアドレスなどは、返信のためだけに使います。"
+                     "法令にもとづく場合を除き、本人の同意なく第三者に渡すことはありません。</p></div>"
+                     "<h2>このポリシーの変更</h2><div class='card' style='font-size:14px'><p style='margin:0'>内容は必要に応じて見直し、このページで新しい内容をお知らせします。</p></div>"),
+    "disclaimer.html": ("免責事項", "<h1>免責事項</h1><div class='card' style='font-size:14px'><p>当サイトの予想は過去データから見た展開の傾向であり、着順や払戻を保証するものではありません。"
+                        "当サイトの情報を利用した結果について、当サイトは責任を負いません。舟券の購入はご自身の判断でお願いします。</p>"
+                        "<p>掲載する情報はできるだけ正確になるよう努めていますが、誤りや更新の遅れがある場合があります。出走表・オッズ・払戻などは、必ずBOATRACE公式の発表をご確認ください。</p>"
+                        "<p>舟券の購入は20歳になってから。</p>"
+                        "<p style='margin:0'>出走表・成績などの事実データはBOATRACE公式の配信データをもとにしています。節間の得点率は一般的な配点で計算した目安です。</p></div>"),
+    "contact.html": ("お問い合わせ", "<h1>お問い合わせ</h1><div class='card' style='font-size:14px'><p>{contact}</p>"
+                     "<p>予想やデータの誤りのご指摘、サイトへのご意見を歓迎しています。返信までに数日かかることがあります。</p>"
+                     "<p style='margin:0'>個別のレースの予想のご相談や、舟券の購入のご依頼にはお応えしていません。</p></div>"),
 }
 
 
@@ -4263,7 +4396,7 @@ def main():
     # サイトマップには、ずっと残るページだけを入れる(日付のページは翌日には消えるため)
     urls = [u for u in urls if not u[1:2].isdigit()]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                                     + "".join(f"<url><loc>{CFG['base_url']}{u}</loc></url>" for u in urls) + "</urlset>")
+                                     + "".join(f"<url><loc>{CFG['base_url']}{clean_url(u)}</loc></url>" for u in urls) + "</urlset>")
     for name in CFG.get("gsc_files", []):   # Search Console の所有権の確認ファイル(消さない)
         (OUT / name).write_text(f"google-site-verification: {name}")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {CFG['base_url']}/sitemap.xml\n")
