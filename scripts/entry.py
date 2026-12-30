@@ -113,7 +113,66 @@ def fix_deadlines(date, prog0, found):
     return bool(new)
 
 
+def fetch_one(date, jcd, race):
+    """1レースの直前情報を見に行く。(展示の記録 or None, その場の締切の一覧 or None)。
+    展示の進入が出ていなければ記録はNone(次の見回りで取り直す)"""
+    order, h = fetch_order(date, jcd, race)
+    time.sleep(1.0)
+    ds = parse_deadlines(h)
+    if not order:
+        return None, ds
+    key = f"{jcd}-{race:02d}"
+    rec = dict(order=order)
+    tenji = fetch_tenji(h)
+    if tenji:
+        rec["tenji"] = tenji
+    try:   # 展示のスタート(ST)。枠番順、フライングはマイナス、取れなければNone
+        import math
+        import fetch_before_hist
+        est = fetch_before_hist.parse_est(h)
+        if est:
+            rec["est"] = [None if (est.get(w) is None or math.isnan(est.get(w))) else round(float(est[w]), 2)
+                          for w in range(1, 7)]
+    except Exception as e:
+        print(f"展示STを読めませんでした({key}): {e!r}")
+    weather = fetch_weather(h)
+    if weather:
+        rec.update(weather)
+    try:   # 選手ごとの直前情報(体重・調整重量・チルト・プロペラ・部品交換・前走)。10/26から保存
+        import fetch_before_hist
+        ex = fetch_before_hist.parse_extra(h)
+        if ex:
+            rec["extra"] = ex
+    except Exception as e:
+        print(f"直前情報の選手欄を読めませんでした({key}): {e!r}")
+    try:   # オリジナル展示(一周・まわり足・直線)。出している場だけ。10/30から保存
+        import fetch_orig
+        if jcd in fetch_orig.RACE_SITES:
+            og = fetch_orig.fetch_race(jcd, date, race)
+            time.sleep(1.0)
+            if og:
+                rec["orig"] = og
+    except Exception as e:
+        print(f"オリ展を読めませんでした({key}): {e!r}")
+    return rec, ds
+
+
+def due(prog, entries, date, now, lo=2, hi=30):
+    """展示を見に行く対象: 締切の lo分前〜hi分前で、まだ展示を取れていないレース"""
+    out = []
+    for r in prog.itertuples():
+        key = f"{r.jcd}-{r.race:02d}"
+        if key in entries or not r.deadline:
+            continue
+        t = dt.datetime.strptime(date + r.deadline, "%Y%m%d%H:%M").replace(tzinfo=JST)
+        if now + dt.timedelta(minutes=lo) < t <= now + dt.timedelta(minutes=hi):
+            out.append((key, r.jcd, int(r.race), t))
+    return out
+
+
 def main():
+    import sys
+    results_only = "--results-only" in sys.argv   # 購入係が動いている間: 展示は購入係が見張るので、結果だけ取る
     now = now_jst()
     date = f"{now:%Y%m%d}"
     pp = DATA / "programs" / f"{date[:4]}.parquet"
@@ -127,52 +186,13 @@ def main():
     ep.parent.mkdir(parents=True, exist_ok=True)
     entries = json.loads(ep.read_text()) if ep.exists() else {}
     todo = []
-    for r in prog.itertuples():
-        key = f"{r.jcd}-{r.race:02d}"
-        if key in entries or not r.deadline:
-            continue
-        t = dt.datetime.strptime(date + r.deadline, "%Y%m%d%H:%M").replace(tzinfo=JST)
-        if now + dt.timedelta(minutes=2) < t <= now + dt.timedelta(minutes=30):
-            order, h = fetch_order(date, r.jcd, r.race)
-            time.sleep(1.0)
-            ds = parse_deadlines(h)
-            if ds:
-                found[r.jcd] = ds
-            if order:
-                rec = dict(order=order)
-                tenji = fetch_tenji(h)
-                if tenji:
-                    rec["tenji"] = tenji
-                try:   # 展示のスタート(ST)。枠番順、フライングはマイナス、取れなければNone
-                    import math
-                    import fetch_before_hist
-                    est = fetch_before_hist.parse_est(h)
-                    if est:
-                        rec["est"] = [None if (est.get(w) is None or math.isnan(est.get(w))) else round(float(est[w]), 2)
-                                      for w in range(1, 7)]
-                except Exception as e:
-                    print(f"展示STを読めませんでした({key}): {e!r}")
-                weather = fetch_weather(h)
-                if weather:
-                    rec.update(weather)
-                try:   # 選手ごとの直前情報(体重・調整重量・チルト・プロペラ・部品交換・前走)。10/26から保存
-                    import fetch_before_hist
-                    ex = fetch_before_hist.parse_extra(h)
-                    if ex:
-                        rec["extra"] = ex
-                except Exception as e:
-                    print(f"直前情報の選手欄を読めませんでした({key}): {e!r}")
-                try:   # オリジナル展示(一周・まわり足・直線)。出している場だけ。10/30から保存
-                    import fetch_orig
-                    if r.jcd in fetch_orig.RACE_SITES:
-                        og = fetch_orig.fetch_race(r.jcd, date, r.race)
-                        time.sleep(1.0)
-                        if og:
-                            rec["orig"] = og
-                except Exception as e:
-                    print(f"オリ展を読めませんでした({key}): {e!r}")
-                entries[key] = rec
-                todo.append(key)
+    for key, jcd, race, _ in ([] if results_only else due(prog, entries, date, now)):
+        rec, ds = fetch_one(date, jcd, race)
+        if ds:
+            found[jcd] = ds
+        if rec:
+            entries[key] = rec
+            todo.append(key)
     if fix_deadlines(date, prog0, found):
         prog = apply_deadlines(prog, date)
     if todo:

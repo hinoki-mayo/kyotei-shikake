@@ -90,7 +90,9 @@ def run(date, only=None, model=None, allow_late=False):
             tri=[round(float(x), 5) for x in tri],   # 3連単120通り(place.PERMSの順、コース基準)
             scenarios=scen)                          # 展開シナリオ集(scenarios.py)
         n += 1
-    out_p.write_text(json.dumps(store, ensure_ascii=False, indent=0))
+    tmp = out_p.with_suffix(".tmp")   # 裏でサイトを作る係が書きかけを読まないよう、書き終えてから差し替える
+    tmp.write_text(json.dumps(store, ensure_ascii=False, indent=0))
+    tmp.replace(out_p)
     print(f"{date}: {n}レース予想")
     return n
 
