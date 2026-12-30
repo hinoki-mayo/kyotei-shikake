@@ -11,6 +11,31 @@ from common import DATA
 LADY = "女子|レディース|ヴィーナス|ビーナス|クイーンズ|オールレディ"
 
 
+def _more(g):
+    """場ごとの違いが出やすい細かい傾向(場のページの文章に使う)"""
+    one = g[g.course == 1]
+    w = g[g.w]
+    month = one.assign(m=one.date.str[4:6].astype(int)).groupby("m").w.agg(["mean", "size"])
+    part = one.assign(p=pd.cut(one.race.astype(int), [0, 4, 8, 12], labels=["1〜4R", "5〜8R", "9〜12R"])).groupby("p", observed=True).w.mean()
+    wd = one[one.wind_dir.notna() & (one.wind_dir != "無風")].groupby("wind_dir").w.agg(["mean", "size"])
+    wd = wd[wd["size"] >= 150].sort_values("size", ascending=False).head(4)
+    lose = w[w.course != 1].course.value_counts(normalize=True)
+    km = {}
+    for c in (2, 3, 4):
+        x = w[w.course == c].kimarite.value_counts(normalize=True)
+        if len(x):
+            km[str(c)] = [x.index[0], round(float(x.iloc[0]), 3)]
+    waku = g[g.waku.notna()]
+    return dict(
+        month=[[int(m), round(float(r["mean"]), 3), int(r["size"])] for m, r in month.iterrows()],
+        part={k: round(float(v), 3) for k, v in part.items()},
+        wind_dir=[[d, round(float(r["mean"]), 3), int(r["size"])] for d, r in wd.iterrows()],
+        lose_to=[[int(c), round(float(v), 3)] for c, v in lose.items()],
+        course_kimarite=km,
+        st1=round(float(one.stv.mean()), 3) if one.stv.notna().any() else None,
+        maezuke=round(float((waku.waku.astype(int) != waku.course.astype(int)).mean()), 3))
+
+
 def main():
     years = [y for y in range(2024, 2031) if (DATA / "results" / f"{y}.parquet").exists()]
     r = pd.concat([pd.read_parquet(DATA / "results" / f"{y}.parquet") for y in years])
@@ -35,7 +60,8 @@ def main():
             pay_median=float(pay.median()) if len(pay) else None,
             manshu=round(float((pay >= 10000).mean()), 3) if len(pay) else None,
             lady_races=int(lady.drop_duplicates(["date", "race"]).shape[0]),
-            lady_in=round(float(lady[lady.course == 1].w.mean()), 3) if len(lady) else None)
+            lady_in=round(float(lady[lady.course == 1].w.mean()), 3) if len(lady) else None,
+            **_more(g))
     allc = r.groupby("course").w.mean()
     out["_all"] = dict(course=[round(float(allc.get(k, 0)), 3) for k in range(1, 7)])
     (DATA / "venue_stats.json").write_text(json.dumps(out, ensure_ascii=False, indent=0))

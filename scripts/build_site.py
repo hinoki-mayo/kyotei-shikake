@@ -21,6 +21,7 @@ import bet as bet_mod
 import flex
 import org_tree
 import race_view
+import story
 import yoso
 import shadow_staff
 import live_result
@@ -223,7 +224,7 @@ h1{border-bottom:2px solid var(--nv);padding-bottom:6px}
 
 
 ENT_NAV = ('<nav class="gnav"><a href="/">本日のレース</a><a href="/today.html">今日の注目</a>'
-           '<a href="/record.html">的中実績</a><a href="/venue/">場の特徴</a><a href="/guide/">読み物</a></nav>')
+           '<a href="/record">的中実績</a><a href="/venue/">場の特徴</a><a href="/guide/">読み物</a></nav>')
 _TICKER = [""]   # お試し: 画面上に流す今日の当たり
 ENT_JS = """<script>
 (function(){const els=[...document.querySelectorAll('[data-dl]')];if(!els.length)return;
@@ -276,6 +277,13 @@ def _gauge(p):
             f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="#fff" stroke="{col}" stroke-width="2"/></svg>')
 
 
+def clean_url(u):
+    """Cloudflare Pages は /a.html を /a に 308 で飛ばすので、canonical とサイトマップは飛ばされない形で書く"""
+    if u.endswith("/index.html"):
+        return u[:-len("index.html")]
+    return u[:-5] if u.endswith(".html") else u
+
+
 def page(title, body, desc="", path="", noindex=False):
     if path[1:2].isdigit():   # 日付のページ(/20261106/...)は翌日に消えるので検索には出さない
         noindex = True
@@ -284,12 +292,12 @@ def page(title, body, desc="", path="", noindex=False):
     return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8">{robots}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}｜{CFG['site_name']}</title><meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{CFG['base_url']}{path}"><meta property="og:title" content="{html.escape(title)}">
+<link rel="canonical" href="{CFG['base_url']}{clean_url(path)}"><meta property="og:title" content="{html.escape(title)}">
 <meta property="og:site_name" content="{CFG['site_name']}">{gsc}<meta name="theme-color" content="#1B2A4A">
 {ENT_HEAD if ENT else ""}<style>{CSS}{ENT_CSS if ENT else ""}</style>{CFG.get('ad_head', '')}</head><body>
 <header><a href="/">{CFG['site_name']}</a></header>{ENT_NAV if ENT else ""}{_TICKER[0] if ENT else ""}<main>{body}</main>
 <footer>{CFG['site_name']}は、展示の進入をもとにデータから見た1マークの展開の傾向を掲載しています。着順を保証するものではありません。舟券の購入は20歳から。<br>
-<a href="/record.html">的中実績</a>・<a href="/venue/">全24場の特徴</a>・<a href="/guide/">読み物</a>・<a href="/about.html">運営者情報</a>・<a href="/privacy.html">プライバシーポリシー</a>・<a href="/disclaimer.html">免責事項</a>・<a href="/contact.html">お問い合わせ</a></footer>
+<a href="/record">的中実績</a>・<a href="/venue/">全24場の特徴</a>・<a href="/guide/">読み物</a>・<a href="/about">運営者情報</a>・<a href="/privacy">プライバシーポリシー</a>・<a href="/disclaimer">免責事項</a>・<a href="/contact">お問い合わせ</a></footer>
 </body></html>"""
 
 
@@ -510,7 +518,7 @@ def form_tags(s, n_series, info):
 RANKS = (("S", 0.5, "ガチガチ", "57%"), ("A", 0.4, "堅め", "44%"), ("B", 0.3, "やや混戦", "33%"), ("C", 0.0, "混戦", "22%"))
 
 
-def predict_page(date, info, pred, races, result_ready=False):
+def predict_page(date, info, pred, races, result_ready=False, boats=None, series=None, n_series=0):
     """予想タブ(レースの最初のページ): 堅さのランク・本命・おすすめの目と、6艇の1着の確率を1画面で"""
     v = VENUES[info["jcd"]]
     base = f'{info["race"]:02d}'
@@ -525,6 +533,13 @@ def predict_page(date, info, pred, races, result_ready=False):
                    + (f'<div class="hs">{html.escape(hs)}</div>' if hs else "") + stack_bar(pv)
                    + '<div class="cap">1着の確率（色＝艇の色）。展示のあとに見直します</div></div>')
     if not vw:
+        try:
+            _ps = story.pre_story(info, boats, series, n_series, _venue_stats().get(info["jcd"]))
+        except Exception as e:
+            print(f"展示前の見どころを作れませんでした: {e!r}")
+            _ps = ""
+        if _ps:
+            pre += f'<div class="card"><b>展示前の見どころ</b><p style="margin:6px 0 0;font-size:14px;line-height:1.7">{html.escape(_ps)}</p></div>'
         content = pre + ('<div class="card lock"><b>展示が出たら予想を公開します</b><br>'
                    f'<span class="sub">締切の約20分前（{info["deadline"]}締切）に更新されます</span></div>'
                    f'<div class="btnrow"><a href="{base}-entry.html">出走表を見る</a></div>' + NUDGE)
@@ -556,6 +571,10 @@ def predict_page(date, info, pred, races, result_ready=False):
                 + '<div class="cap">1着の確率（色＝艇の色）</div></div>') if ENT else (f'<div class="hero"><div class="shihan">🥋 師範の見立て</div><div class="hl">{html.escape(hl)}</div>' + (f'<div class="hs">{html.escape(hs)}</div>' if hs else "")
                 + stack_bar(vw) + '<div class="cap">1着の確率（色＝艇の色）</div></div>')
         gauge = (f'<div class="gauge">{_gauge(p5)}<div class="gl">おすすめ5点のどれかが来る見込み<b>{p5:.0%}</b></div></div>') if ENT else ""
+        _live = _entries(date).get(f'{info["jcd"]}-{info["race"]:02d}')
+        _st = story.race_story(pred, vw, _live if isinstance(_live, dict) else None)
+        if _st:
+            hero += f'<div class="card"><b>このレースの見どころ</b><p style="margin:6px 0 0;font-size:14px;line-height:1.7">{html.escape(_st)}</p></div>'
         summary = hero + f'<div class="card sum">{head}{gauge}{mid}<div class="sub" style="margin-top:8px">2連単の上位　<b style="color:var(--tx)">{t2}</b></div></div>'
         summary += yoso_card(date, info, vw)
         rows = ""
@@ -923,10 +942,13 @@ def turn_page(date, info, pred, races, result_ready=False):
         sc = pred["scene"]
         sc2 = dict(sc, roles={int(k): x for k, x in sc["roles"].items()}, tags={int(k): x for k, x in sc["tags"].items()})
         waku = [b["waku"] for b in pred["boats"]]
+        _live = _entries(date).get(f'{info["jcd"]}-{info["race"]:02d}')
+        _vw = race_view_of(date, info, pred)
+        notes = story.boat_notes(pred, _vw, _live if isinstance(_live, dict) else None, sc["lines"])
         lines = "".join(f'<div class="boat">{chip(b["waku"])}<div><span class="sub">{html.escape(b["name"])}</span><br>'
-                        f'{html.escape(sc["lines"].get(str(k), "展開待ち"))}</div></div>' for k, b in enumerate(pred["boats"]))
+                        f'{html.escape(notes.get(k) or sc["lines"].get(str(k), "展開待ち"))}</div></div>' for k, b in enumerate(pred["boats"]))
         tags = {int(k): x for k, x in sc["tags"].items()}
-        content = (scen_card(race_view_of(date, info, pred))
+        content = (scen_card(_vw)
                    + '<h2>スタートと1マーク</h2><div class="card">'
                    + slit_svg(pred["st"], waku, tags, sc["late"])
                    + '<p class="sub" style="margin:4px 0 8px">スタートの隊形の予想（右ほど速い）。</p>'
@@ -1124,6 +1146,15 @@ def result_page(date, info, pred, races, result, boats=None):
                 win = f'<div class="lose" style="color:var(--green);border-color:var(--green)">{lab}（3連単 {result["combo3t"]} {pay3}）</div>'
             else:
                 win = f'<div class="lose">今回の予想は外れ（3連単 {result["combo3t"]} {pay3}）</div>'
+        rc = ""
+        if pred and not locked:
+            try:
+                _rv = race_view_of(date, info, pred)
+                _jd = _judge(_rv, result) if isinstance(result.get("combo3t"), str) else None
+                rc = story.recap(pred, _rv, result, _jd)
+            except Exception as e:
+                print(f"振り返りを作れませんでした({key}): {e!r}")
+        win += (f'<div class="card"><b>レースの振り返り</b><p style="margin:6px 0 0;font-size:14px;line-height:1.7">{html.escape(rc)}</p></div>' if rc else "")
         content = win + (f'<h2>結果（決まり手：{html.escape(kimarite) or "―"}）</h2><div class="card">{podium}</div>'
                    + (f'<div class="card"><b>払戻</b>{pays}{src_note}</div>' if pays else "")
                    + '<div class="card"><b>着順</b><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px;text-align:center;margin-top:6px">'
@@ -3890,6 +3921,146 @@ def _venue_water(jcd, st):
             + (f'<p class="sub" style="margin:8px 0 2px">2024年〜・風速ごとの1コースの1着</p>{tbl}' if tbl else "") + '</div>')
 
 
+PLACE = {"01": "群馬県みどり市", "02": "埼玉県戸田市", "03": "東京都江戸川区", "04": "東京都大田区", "05": "東京都府中市",
+         "06": "静岡県湖西市", "07": "愛知県蒲郡市", "08": "愛知県常滑市", "09": "三重県津市", "10": "福井県坂井市",
+         "11": "滋賀県大津市", "12": "大阪府大阪市", "13": "兵庫県尼崎市", "14": "徳島県鳴門市", "15": "香川県丸亀市",
+         "16": "岡山県倉敷市", "17": "広島県廿日市市", "18": "山口県周南市", "19": "山口県下関市", "20": "福岡県北九州市",
+         "21": "福岡県遠賀郡芦屋町", "22": "福岡県福岡市", "23": "佐賀県唐津市", "24": "長崎県大村市"}
+SEASON = (("春（3〜5月）", (3, 4, 5)), ("夏（6〜8月）", (6, 7, 8)), ("秋（9〜11月）", (9, 10, 11)), ("冬（12〜2月）", (12, 1, 2)))
+
+
+def _rank24(jcd, f, high=True):
+    """24場の中で何番目か(f(st)が大きい順 or 小さい順)"""
+    vs = {j: f(x) for j, x in _venue_stats().items() if j != "_all" and f(x) is not None}
+    if jcd not in vs:
+        return None
+    return sorted(vs, key=lambda j: -vs[j] if high else vs[j]).index(jcd) + 1
+
+
+def _rank_say(n, more, less):
+    """24場の順位を「いちばん多い」「3番目に少ない」などに(nは多い順の順位)"""
+    if n <= 12:
+        return f"24場でいちばん{more}" if n == 1 else f"24場で{n}番目に{more}"
+    m = 25 - n
+    return f"24場でいちばん{less}" if m == 1 else f"24場で{m}番目に{less}"
+
+
+def _season_rates(st):
+    mon = {m: (p, n) for m, p, n in st.get("month", [])}
+    out = []
+    for name, ms in SEASON:
+        n = sum(mon[m][1] for m in ms if m in mon)
+        if n >= 300:
+            out.append((name, sum(mon[m][0] * mon[m][1] for m in ms if m in mon) / n))
+    return out if len(out) == 4 else None
+
+
+def _lose_share(st, c):
+    return dict((int(k), x) for k, x in st.get("lose_to", [])).get(c)
+
+
+def _wind_drop(jcd):
+    rows = _venue_wind().get(jcd) or []
+    return rows[0][1] - rows[-1][1] if len(rows) >= 2 else None
+
+
+def _venue_facts(jcd, st):
+    """場の数字のうち、24場の中で目立つものだけを(目立ち度, 文章)で返す。
+    全部の場に同じ項目を並べると似た文章になるので、その場で端に寄っている項目だけを書く"""
+    out = []
+
+    def add(f, mk, high=True):
+        n = _rank24(jcd, f, high)
+        if n is None:
+            return
+        e = abs(n - 12.5)
+        if e >= 5.5:   # 24場の上下7場に入る時だけ
+            out.append((e, mk(n, n <= 12)))
+
+    # 1コースが負けた時に勝つコース(いちばん端に寄っているコースだけ)
+    km = st.get("course_kimarite", {})
+    best = None
+    for c in (2, 3, 4, 5):
+        n = _rank24(jcd, lambda x, c=c: _lose_share(x, c) or 0)
+        if n is not None and (best is None or abs(n - 12.5) > abs(best[1] - 12.5)):
+            best = (c, n)
+    if best and abs(best[1] - 12.5) >= 5.5:
+        c, n = best
+        sh = _lose_share(st, c) or 0
+        how = km.get(str(c))
+        if n <= 12:
+            t = (f"1コースが負けたレースのうち{sh:.0%}は{c}コースの勝ちで、{_rank_say(n, '多い', '少ない')}割合です。"
+                 + (f"勝ち方は「{how[0]}」が{how[1]:.0%}。" if how else "") + f"インが危ないと見たら、まず{c}コースの頭を考えたい場です。")
+        else:
+            t = (f"1コースが負けた時に{c}コースが勝つのは{sh:.0%}だけで、{_rank_say(n, '多い', '少ない')}割合です。"
+                 f"{c}コースの頭は、ほかの場より割り引いて考えられます。")
+        out.append((abs(n - 12.5), t))
+    pa = lambda x: (x.get("part") or {}).get("9〜12R", 0) - (x.get("part") or {}).get("1〜4R", 0)
+    part = st.get("part") or {}
+    if len(part) == 3:
+        add(pa, lambda n, hi: (f"1〜4Rのインの1着は{part['1〜4R']:.0%}、9〜12Rは{part['9〜12R']:.0%}。前半と後半の差は{_rank_say(n, '大きい', '小さい')}です。"
+                               + ("前半はインを疑い、後半は逃げを信じる、という時間帯での使い分けがよく効きます。" if hi else
+                                  "前半のレースでもインが崩れにくく、時間帯で考え方を変える必要はあまりありません。")))
+    sr = lambda x: (lambda r: max(y for _, y in r) - min(y for _, y in r) if r else None)(_season_rates(x))
+    ss = _season_rates(st)
+    if ss:
+        hi_s, lo_s = max(ss, key=lambda x: x[1]), min(ss, key=lambda x: x[1])
+        add(sr, lambda n, hi: (f"季節でインの強さが大きく変わる場で、{hi_s[0]}は{hi_s[1]:.0%}、{lo_s[0]}は{lo_s[1]:.0%}（差は{_rank_say(n, '大きい', '小さい')}）。"
+                               f"{lo_s[0][:1]}は逃げの信頼度を一段下げて見たいところです。" if hi else
+                               f"一年を通してインの強さがほとんど変わらない場です（いちばん高い{hi_s[0]}が{hi_s[1]:.0%}、低い{lo_s[0]}が{lo_s[1]:.0%}）。"))
+    wd = st.get("wind_dir") or []
+    if len(wd) >= 2:
+        bw, ww = max(wd, key=lambda x: x[1]), min(wd, key=lambda x: x[1])
+        add(lambda x: (lambda w: max(y[1] for y in w) - min(y[1] for y in w) if len(w) >= 2 else None)(x.get("wind_dir") or []),
+            lambda n, hi: (f"風向きでインの強さが変わりやすく、{bw[0]}の風なら{bw[1]:.0%}、{ww[0]}の風だと{ww[1]:.0%}（差は{_rank_say(n, '大きい', '小さい')}）。展示前の風向きは必ず確かめたい場です。" if hi else
+                           f"風向きによるインの強さの差は{_rank_say(n, '大きい', '小さい')}です。よく吹くのは「{wd[0][0]}」の風です。"))
+    wdr = _wind_drop(jcd)
+    if wdr is not None:
+        rows = _venue_wind()[jcd]
+        n = sorted((j for j in SLUG if _wind_drop(j) is not None), key=lambda j: -_wind_drop(j)).index(jcd) + 1
+        if abs(n - 12.5) >= 5.5:
+            out.append((abs(n - 12.5), f"風速{rows[-1][0]}の日はインの1着が{rows[-1][1]:.0%}まで下がり、風が弱い日（{rows[0][1]:.0%}）との差は{_rank_say(n, '大きい', '小さい')}です。強風の日は外の艇を厚めに。"
+                        if n <= 12 else f"風速{rows[-1][0]}の日のインの1着は{rows[-1][1]:.0%}、風が弱い日は{rows[0][1]:.0%}で、風による下がり方は{_rank_say(n, '大きい', '小さい')}です。"))
+    if st.get("st1") is not None:
+        add(lambda x: x.get("st1"), lambda n, hi: (f"1コースの平均スタートは{st['st1']:.2f}で、{_rank_say(n, '速い', '遅い')}数字です。"
+                                                  + ("インがスタートで後れを取りにくい場です。" if hi else "インがスタートで遅れることもあり、2・3コースの攻めが入りやすくなります。")), high=False)
+    if st.get("maezuke") is not None:
+        add(lambda x: x.get("maezuke"), lambda n, hi: (f"枠番どおりに入らない艇（前付けなど）が{st['maezuke']:.0%}と、{_rank_say(n, '多い', '少ない')}場です。展示の進入を見てから予想を組み直したいところです。" if hi else
+                                                     f"枠番どおりに入らない艇は{st['maezuke']:.0%}で、{_rank_say(n, '多い', '少ない')}割合です。ほぼ枠なりで進入が決まる場です。"))
+    if st.get("manshu") is not None:
+        add(lambda x: x.get("manshu"), lambda n, hi: (f"3連単が100倍を超える万舟は{st['manshu']:.0%}で、{_rank_say(n, '多い', '少ない')}割合です。配当の真ん中は{st['pay_median']:,.0f}円です。"
+                                                    + ("穴を狙う価値のある場です。" if hi else "本命どおりに決まりやすく、点数を絞った買い方と相性がよい場です。")))
+    if st.get("lady_in") is not None and st.get("lady_races", 0) >= 100:
+        add(lambda x: x.get("lady_in") if x.get("lady_races", 0) >= 100 else None,
+            lambda n, hi: f"女子戦ではインの1着が{st['lady_in']:.0%}（{st['lady_races']:,}レース）で、{_rank_say(n, '高い', '低い')}数字です。")
+    six = st["course"][5][1]
+    add(lambda x: x["course"][5][1], lambda n, hi: (f"6コースが2着以内に入るのは{six:.0%}で、{_rank_say(n, '多い', '少ない')}割合です。"
+                                                   + ("大外を最初から消すのは危ない場です。" if hi else "大外は3着までの押さえで十分なことが多い場です。")))
+    out.sort(key=lambda x: -x[0])
+    return [t for _, t in out[:5]]
+
+
+def _venue_story(jcd, st):
+    """場ごとに中身が変わる「予想のポイント」の文章"""
+    v = VENUES[jcd]
+    if not st or "month" not in st:
+        return ""
+    c1 = st["course"][0][0]
+    n_in = _rank24(jcd, lambda x: x["course"][0][0])
+    top = f"ボートレース{v}は{PLACE[jcd]}にあるボートレース場です。" if jcd in PLACE else ""
+    ps = [top + f"{st['since'][:4]}年からの{st['races']:,}レースで、1コースの1着は{c1:.0%}。"
+          + f"{_rank_say(n_in, '高く', '低く')}、" + ("インを軸に組み立てやすい場です。" if n_in <= 8 else
+             "外のコースの攻めが届きやすい場です。" if n_in >= 17 else "インの強さは全国の真ん中あたりです。")]
+    facts = _venue_facts(jcd, st)
+    if facts:
+        ps.append(f"ほかの場と比べて{v}で特に目立つのは、次の点です。")
+    body = "".join(f"<p>{html.escape(t)}</p>" for t in ps)
+    if facts:
+        body += '<ul style="padding-left:18px">' + "".join(f"<li style='margin-bottom:6px'>{html.escape(t)}</li>" for t in facts) + "</ul>"
+    return (f'<h2>{v}を予想するときのポイント</h2><div class="card" style="font-size:14px">{body}'
+            f'<p class="sub" style="margin:8px 0 0">BOATRACE公式の競走成績（{st["since"][:4]}年〜）を当サイトで集計し、24場の中での順位を出しています。</p></div>')
+
+
 def venue_home(jcd, date, prog_day, preds, now, recent=None):
     """場の常設ページ(/venue/場.html): 今日のレースとランク、場の特徴、この場での的中実績"""
     v = VENUES[jcd]
@@ -3938,7 +4109,7 @@ def venue_home(jcd, date, prog_day, preds, now, recent=None):
                   if st.get("manshu") is not None else "")
                + f'<p style="margin-bottom:0"><b>予想はいつ出る？</b><br>展示の進入が出たあと（締切の約20分前）に、1着・2着・3着の確率と堅さのランクを公開します。</p></div>')
     body = (f'<h1>{v}の競艇予想</h1><p class="sub">ボートレース{v}の今日のレースの予想（堅さのランクと本命）と、'
-            f'コース別の成績などの特徴をまとめています。</p>' + today + feat + _venue_water(jcd, st) + rc + record + faq
+            f'コース別の成績などの特徴をまとめています。</p>' + today + _venue_story(jcd, st) + feat + _venue_water(jcd, st) + rc + record + faq
             + '<p class="sub"><a href="/venue/" style="color:var(--ac)">ほかの場を見る</a>・<a href="/record.html" style="color:var(--ac)">全体の的中実績</a></p>' + ad())
     return page(f"{v}の競艇予想・特徴", body, f"ボートレース{v}の今日の予想と、コース別の勝率・決まり手・万舟率などの特徴。", f"/venue/{SLUG[jcd]}.html")
 
@@ -4108,14 +4279,43 @@ def share_page(days, stats):
 
 
 STATIC = {
-    "about.html": ("運営者情報", "<h1>運営者情報</h1><div class='card'>{about}</div>"),
-    "privacy.html": ("プライバシーポリシー", "<h1>プライバシーポリシー</h1><div class='card'><p>当サイトでは第三者配信の広告サービスを利用する場合があり、"
-                     "広告配信事業者はユーザーの興味に応じた広告を表示するためにCookieを使用することがあります。Cookieにより個人を特定する情報は取得しません。"
-                     "ブラウザの設定でCookieを無効にできます。</p><p>アクセス解析ツールを利用する場合があります。データは匿名で収集され、個人を特定するものではありません。</p></div>"),
-    "disclaimer.html": ("免責事項", "<h1>免責事項</h1><div class='card'><p>当サイトの予想は過去データから見た展開の傾向であり、着順や払戻を保証するものではありません。"
-                        "当サイトの情報を利用した結果について、当サイトは責任を負いません。</p><p>舟券の購入は20歳になってから。</p>"
-                        "<p>出走表・成績などの事実データはBOATRACE公式の配信データをもとにしています。節間の得点率は一般的な配点で計算した目安です。</p></div>"),
-    "contact.html": ("お問い合わせ", "<h1>お問い合わせ</h1><div class='card'><p>{contact}</p></div>"),
+    "about.html": ("運営者情報", "<h1>運営者情報</h1><div class='card'>{about}</div>"
+                   "<h2>このサイトについて</h2><div class='card' style='font-size:14px'>"
+                   "<p>ボートレース予想道場は、全24場の全レースについて、1マークでどんな展開になりそうかと、1着・2着・3着の確率をデータから出しているサイトです。</p>"
+                   "<p>予想に使うのは、展示の進入・展示タイム・オリジナル展示、モーターの成績、選手のコース別の成績やスタート、風や波、潮などです。"
+                   "展示が終わって進入がわかったあと、締切の約20分前に各レースの予想を公開します。</p>"
+                   "<p>予想の作り方は<a href='/guide/method' style='color:var(--ac)'>当サイトの予想の作り方と堅さランク</a>で、"
+                   "場ごとの傾向は<a href='/venue/' style='color:var(--ac)'>全24場の特徴</a>で説明しています。</p></div>"
+                   "<h2>実績の公開</h2><div class='card' style='font-size:14px'><p style='margin:0'>出した予想は当たり外れにかかわらず記録し、"
+                   "<a href='/record' style='color:var(--ac)'>的中実績</a>で外れも含めて公開しています。うまくいかなかった点は予想の作り方の見直しに使っています。</p></div>"
+                   "<h2>データの出どころ</h2><div class='card' style='font-size:14px'><p style='margin:0'>出走表・競走成績・オッズなどの事実データは、BOATRACE公式の配信データをもとにしています。"
+                   "集計や確率の計算は当サイトが独自に行っています。</p></div>"
+                   "<h2>当サイトがしていないこと</h2><div class='card' style='font-size:14px'><ul style='margin:0;padding-left:18px'>"
+                   "<li>舟券の購入代行や、自動での投票はしていません。</li><li>有料の予想の販売や、会員の勧誘はしていません。</li>"
+                   "<li>的中や利益を約束するものではありません。</li></ul></div>"
+                   "<h2>舟券を買うときは</h2><div class='card' style='font-size:14px'><p style='margin:0'>舟券の購入は20歳からです。無理のない範囲で楽しんでください。"
+                   "のめり込みが心配なときは、お住まいの地域の精神保健福祉センターなどの相談窓口に相談できます。</p></div>"),
+    "privacy.html": ("プライバシーポリシー", "<h1>プライバシーポリシー</h1><p class='sub'>最終更新：2026年12月29日</p>"
+                     "<h2>広告について</h2><div class='card' style='font-size:14px'>"
+                     "<p>当サイトでは、第三者配信の広告サービス（Google アドセンス）を利用しています。Google などの広告配信事業者は、"
+                     "ユーザーの興味に応じた広告を表示するために、当サイトや他のサイトへの過去のアクセス情報にもとづいて Cookie を使用することがあります。</p>"
+                     "<p>Google が広告 Cookie を使用することにより、Google やそのパートナーは、当サイトや他のサイトへのアクセス情報にもとづいて広告を表示できます。"
+                     "パーソナライズ広告は、<a href='https://adssettings.google.com/' style='color:var(--ac)' rel='noopener'>Google の広告設定</a>で無効にできます。"
+                     "詳しくは<a href='https://policies.google.com/technologies/ads?hl=ja' style='color:var(--ac)' rel='noopener'>Google の広告に関するポリシー</a>をご覧ください。</p>"
+                     "<p style='margin:0'>Cookie により、氏名・住所・メールアドレスなど個人を特定する情報を当サイトが取得することはありません。ブラウザの設定で Cookie を無効にすることもできます。</p></div>"
+                     "<h2>アクセス解析について</h2><div class='card' style='font-size:14px'><p style='margin:0'>サイトの改善のため、アクセス解析ツールを利用する場合があります。"
+                     "データは匿名で集められ、個人を特定するものではありません。</p></div>"
+                     "<h2>お問い合わせでいただいた情報</h2><div class='card' style='font-size:14px'><p style='margin:0'>お問い合わせでいただいたメールアドレスなどは、返信のためだけに使います。"
+                     "法令にもとづく場合を除き、本人の同意なく第三者に渡すことはありません。</p></div>"
+                     "<h2>このポリシーの変更</h2><div class='card' style='font-size:14px'><p style='margin:0'>内容は必要に応じて見直し、このページで新しい内容をお知らせします。</p></div>"),
+    "disclaimer.html": ("免責事項", "<h1>免責事項</h1><div class='card' style='font-size:14px'><p>当サイトの予想は過去データから見た展開の傾向であり、着順や払戻を保証するものではありません。"
+                        "当サイトの情報を利用した結果について、当サイトは責任を負いません。舟券の購入はご自身の判断でお願いします。</p>"
+                        "<p>掲載する情報はできるだけ正確になるよう努めていますが、誤りや更新の遅れがある場合があります。出走表・オッズ・払戻などは、必ずBOATRACE公式の発表をご確認ください。</p>"
+                        "<p>舟券の購入は20歳になってから。</p>"
+                        "<p style='margin:0'>出走表・成績などの事実データはBOATRACE公式の配信データをもとにしています。節間の得点率は一般的な配点で計算した目安です。</p></div>"),
+    "contact.html": ("お問い合わせ", "<h1>お問い合わせ</h1><div class='card' style='font-size:14px'><p>{contact}</p>"
+                     "<p>予想やデータの誤りのご指摘、サイトへのご意見を歓迎しています。返信までに数日かかることがあります。</p>"
+                     "<p style='margin:0'>個別のレースの予想のご相談や、舟券の購入のご依頼にはお応えしていません。</p></div>"),
 }
 
 
@@ -4169,7 +4369,7 @@ def main():
                 if live.get(f"{jcd}-{base}"):   # 成績ファイルが出るまでのつなぎ。2連単の配当はこちらにしかない
                     result = {**live[f"{jcd}-{base}"], **{k: x for k, x in (result or {}).items() if not (isinstance(x, float) and x != x)}}   # 成績ファイル側が空欄(NaN)なら速報の値を残す
                 ready = result is not None
-                (d / f"{base}.html").write_text(predict_page(date, info, pred, races, ready))
+                (d / f"{base}.html").write_text(predict_page(date, info, pred, races, ready, boats, series, n_series))
                 (d / f"{base}-entry.html").write_text(entry_page(date, info, boats, season, series, n_series, pred, races, ready))
                 (d / f"{base}-slit.html").write_text(redirect_page(f"/{date}/{jcd}/{base}-turn.html"))   # スリットは展開タブに入れた
                 (d / f"{base}-turn.html").write_text(turn_page(date, info, pred, races, ready))
@@ -4263,7 +4463,7 @@ def main():
     # サイトマップには、ずっと残るページだけを入れる(日付のページは翌日には消えるため)
     urls = [u for u in urls if not u[1:2].isdigit()]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                                     + "".join(f"<url><loc>{CFG['base_url']}{u}</loc></url>" for u in urls) + "</urlset>")
+                                     + "".join(f"<url><loc>{CFG['base_url']}{clean_url(u)}</loc></url>" for u in urls) + "</urlset>")
     for name in CFG.get("gsc_files", []):   # Search Console の所有権の確認ファイル(消さない)
         (OUT / name).write_text(f"google-site-verification: {name}")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {CFG['base_url']}/sitemap.xml\n")
