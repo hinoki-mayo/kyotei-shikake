@@ -24,6 +24,7 @@ import flex
 import org_tree
 import race_view
 import story
+import hub
 import yoso
 import shadow_staff
 import live_result
@@ -56,7 +57,10 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,Bli
 a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;padding:0 16px;height:48px;font-weight:700;font-size:16px}
 .thm{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:16px;padding:5px 12px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.02em;cursor:pointer}
-main{max-width:760px;margin:0 auto;padding:6px 12px}h1{font-size:18px;font-weight:700;line-height:1.35;margin:8px 0 4px}
+main{max-width:760px;margin:0 auto;padding:6px 12px}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar a{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:11px;font-weight:700;color:var(--sub)}
+.tabbar a.on{color:var(--hot)}.tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}h1{font-size:18px;font-weight:700;line-height:1.35;margin:8px 0 4px}
 h2{font-size:15px;font-weight:700;margin:14px 0 6px}
 .sub{color:var(--sub);font-size:13px}.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;margin:8px 0;box-shadow:var(--shadow)}
 .pc,.dl,.tot-num,.pc-roi,.rno,.nums,.org-stat,.res .sub{font-variant-numeric:tabular-nums}
@@ -299,8 +303,25 @@ def page(title, body, desc="", path="", noindex=False):
 {ENT_HEAD if ENT else ""}<style>{CSS}{ENT_CSS if ENT else ""}</style>{CFG.get('ad_head', '')}</head><body>
 <header><a href="/">{CFG['site_name']}</a></header>{ENT_NAV if ENT else ""}{_TICKER[0] if ENT else ""}<main>{body}</main>
 <footer>{CFG['site_name']}は、展示の進入をもとにデータから見た1マークの展開の傾向を掲載しています。着順を保証するものではありません。舟券の購入は20歳から。<br>
-<a href="/record">的中実績</a>・<a href="/venue/">全24場の特徴</a>・<a href="/guide/">読み物</a>・<a href="/about">運営者情報</a>・<a href="/privacy">プライバシーポリシー</a>・<a href="/disclaimer">免責事項</a>・<a href="/contact">お問い合わせ</a></footer>
-</body></html>"""
+<a href="/record">的中実績</a>・<a href="/venue/">全24場の特徴</a>・<a href="/racer/">選手</a>・<a href="/tool/">条件で集計</a>・<a href="/series/">節のまとめ</a>・<a href="/guide/">読み物</a>・<a href="/about">運営者情報</a>・<a href="/privacy">プライバシーポリシー</a>・<a href="/disclaimer">免責事項</a>・<a href="/contact">お問い合わせ</a></footer>
+{tabbar(path)}</body></html>"""
+
+
+TABS = (("予想", "/", "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"),
+        ("場", "/venue/", "M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0"),
+        ("選手", "/racer/", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"),
+        ("道具", "/tool/", "M4 20V10M10 20V4M16 20v-7M22 20H2"),
+        ("実績", "/record", "M4 4h16v16H4zM8 15l3-3 2 2 4-5"))
+
+
+def tabbar(path):
+    """スマホの下に固定するタブ(予想・場・選手・道具・実績)。いま見ているところに色を付ける"""
+    path = clean_url(path or "/")
+    cur = ("/venue/" if path.startswith("/venue") else "/racer/" if path.startswith("/racer") else "/tool/" if path.startswith("/tool")
+           else "/record" if path.startswith(("/record", "/series", "/org", "/ops")) else "/" if (path == "/" or path[1:2].isdigit() or path.startswith("/today")) else "")
+    items = "".join(f'<a href="{u}"{' aria-current="page" class="on"' if u == cur else ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>{n}</a>'
+                    for n, u, d in TABS)
+    return f'<nav class="tabbar" aria-label="メインのタブ">{items}</nav>'
 
 
 def ad():
@@ -487,7 +508,7 @@ def entry_page(date, info, boats, season, series, n_series, pred, races, result_
                  f'alt="" onerror="this.remove()">'
                  f'<div style="flex:1;min-width:0">'
                  f'<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">'
-                 f'<b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{html.escape(b["name"])}{tags}</b>'
+                 f'<b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="/racer/{html.escape(str(b["toban"]))}">{html.escape(b["name"])}</a>{tags}</b>'
                  f'<span class="sub" style="flex:none">今期{sea_s}</span></div>'
                  f'<div class="sub" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'
                  f'{b["grade"]}・{b["age"]}歳・{html.escape(b["branch"])}｜全国{b["nat_win"]:.2f}/当地{b["loc_win"]:.2f}｜'
@@ -947,7 +968,7 @@ def turn_page(date, info, pred, races, result_ready=False):
         _live = _entries(date).get(f'{info["jcd"]}-{info["race"]:02d}')
         _vw = race_view_of(date, info, pred)
         notes = story.boat_notes(pred, _vw, _live if isinstance(_live, dict) else None, sc["lines"])
-        lines = "".join(f'<div class="boat">{chip(b["waku"])}<div><span class="sub">{html.escape(b["name"])}</span><br>'
+        lines = "".join(f'<div class="boat">{chip(b["waku"])}<div><a class="sub" href="/racer/{html.escape(str(b.get("toban", "")))}" style="color:var(--ac)">{html.escape(b["name"])}</a><br>'
                         f'{html.escape(notes.get(k) or sc["lines"].get(str(k), "展開待ち"))}</div></div>' for k, b in enumerate(pred["boats"]))
         tags = {int(k): x for k, x in sc["tags"].items()}
         content = (scen_card(_vw)
@@ -4112,7 +4133,14 @@ def _venue_story(jcd, st):
             f'<p class="sub" style="margin:8px 0 0">BOATRACE公式の競走成績（{st["since"][:4]}年〜）を当サイトで集計し、24場の中での順位を出しています。</p></div>')
 
 
-def venue_home(jcd, date, prog_day, preds, now, recent=None):
+def _venue_series(items, title="この場の節のまとめ"):
+    if not items:
+        return ""
+    lis = "".join(f'<a href="{clean_url(u)}"><span>{html.escape(lab)}<br><span class="sub">優勝 {html.escape(w)}</span></span></a>' for u, lab, w in items[:6])
+    return f'<h2>{title}</h2><div class="card list">{lis}</div><p class="sub"><a href="/series/" style="color:var(--ac)">節のまとめをもっと見る</a></p>'
+
+
+def venue_home(jcd, date, prog_day, preds, now, recent=None, series=None):
     """場の常設ページ(/venue/場.html): 今日のレースとランク、場の特徴、この場での的中実績"""
     v = VENUES[jcd]
     st = _venue_stats().get(jcd)
@@ -4160,7 +4188,7 @@ def venue_home(jcd, date, prog_day, preds, now, recent=None):
                   if st.get("manshu") is not None else "")
                + f'<p style="margin-bottom:0"><b>予想はいつ出る？</b><br>展示の進入が出たあと（締切の約20分前）に、1着・2着・3着の確率と堅さのランクを公開します。</p></div>')
     body = (f'<h1>{v}の競艇予想</h1><p class="sub">ボートレース{v}の今日のレースの予想（堅さのランクと本命）と、'
-            f'コース別の成績などの特徴をまとめています。</p>' + today + _venue_story(jcd, st) + feat + _venue_water(jcd, st) + rc + record + faq
+            f'コース別の成績などの特徴をまとめています。</p>' + today + _venue_story(jcd, st) + feat + _venue_water(jcd, st) + hub.motor_block(jcd, prog_day) + rc + record + _venue_series(series) + faq
             + '<p class="sub"><a href="/venue/" style="color:var(--ac)">ほかの場を見る</a>・<a href="/record.html" style="color:var(--ac)">全体の的中実績</a></p>' + ad())
     return page(f"{v}の競艇予想・特徴", body, f"ボートレース{v}の今日の予想と、コース別の勝率・決まり手・万舟率などの特徴。", f"/venue/{SLUG[jcd]}.html")
 
@@ -4454,8 +4482,14 @@ def main():
     (OUT / "venue").mkdir(exist_ok=True)
     vday = prog[prog.date == top] if top else prog.iloc[0:0]
     vpreds = json.loads((DATA / "predictions" / f"{top}.json").read_text())["races"] if top and (DATA / "predictions" / f"{top}.json").exists() else {}
+    try:   # 節のまとめ(終わった節)。場のページにも載せるので先に作る
+        ser_urls, ser_by_v = hub.series_pages(OUT, page, chip, top or today, _venue_stats())
+        urls += ser_urls
+    except Exception as e:
+        print(f"節のまとめを作れませんでした: {e!r}")
+        ser_by_v = {}
     for j in SLUG:
-        (OUT / "venue" / f"{SLUG[j]}.html").write_text(venue_home(j, top or today, vday, vpreds, now, stats.recent(j, top or today)))
+        (OUT / "venue" / f"{SLUG[j]}.html").write_text(venue_home(j, top or today, vday, vpreds, now, stats.recent(j, top or today), ser_by_v.get(j)))
         urls.append(f"/venue/{SLUG[j]}.html")
     (OUT / "venue" / "index.html").write_text(venue_index())
     (OUT / "guide").mkdir(exist_ok=True)   # 読み物(ずっと残る解説記事)
@@ -4464,7 +4498,16 @@ def main():
     for a in articles.ARTICLES:
         (OUT / "guide" / f'{a["slug"]}.html').write_text(page(a["title"], articles.article_body(a, rank_record()) + ad(), a["desc"], f'/guide/{a["slug"]}.html'))
         urls.append(f'/guide/{a["slug"]}.html')
-    (OUT / "record.html").write_text(record_page())
+    rec_html = record_page()
+    latest = sorted((x for v in ser_by_v.values() for x in v), key=lambda x: x[1][:5], reverse=True)[:6]
+    if latest:   # 的中実績のページに、終わった節のまとめの新しいものを載せる
+        rec_html = rec_html.replace("</main>", _venue_series(latest, "新しい節のまとめ") + "</main>", 1)
+    (OUT / "record.html").write_text(rec_html)
+    for fn, args in ((hub.racer_pages, (OUT, page, chip, top or today, vday)), (hub.tool_page, (OUT, page, top or today))):
+        try:   # 選手のページ・条件で集計する道具
+            urls += fn(*args)
+        except Exception as e:
+            print(f"{fn.__name__} で失敗: {e!r}")
     (OUT / "today.html").write_text(today_page(top or today, vday, vpreds, now))
     urls += ["/venue/", "/record.html", "/today.html"]
     (OUT / "bets-data.json").write_text(json.dumps([x for x in bets_records() if x["d"] >= DISPLAY_SINCE], ensure_ascii=False, separators=(",", ":")))
