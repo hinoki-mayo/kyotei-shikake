@@ -518,7 +518,7 @@ def form_tags(s, n_series, info):
 RANKS = (("S", 0.5, "ガチガチ", "57%"), ("A", 0.4, "堅め", "44%"), ("B", 0.3, "やや混戦", "33%"), ("C", 0.0, "混戦", "22%"))
 
 
-def predict_page(date, info, pred, races, result_ready=False):
+def predict_page(date, info, pred, races, result_ready=False, boats=None, series=None, n_series=0):
     """予想タブ(レースの最初のページ): 堅さのランク・本命・おすすめの目と、6艇の1着の確率を1画面で"""
     v = VENUES[info["jcd"]]
     base = f'{info["race"]:02d}'
@@ -533,6 +533,13 @@ def predict_page(date, info, pred, races, result_ready=False):
                    + (f'<div class="hs">{html.escape(hs)}</div>' if hs else "") + stack_bar(pv)
                    + '<div class="cap">1着の確率（色＝艇の色）。展示のあとに見直します</div></div>')
     if not vw:
+        try:
+            _ps = story.pre_story(info, boats, series, n_series, _venue_stats().get(info["jcd"]))
+        except Exception as e:
+            print(f"展示前の見どころを作れませんでした: {e!r}")
+            _ps = ""
+        if _ps:
+            pre += f'<div class="card"><b>展示前の見どころ</b><p style="margin:6px 0 0;font-size:14px;line-height:1.7">{html.escape(_ps)}</p></div>'
         content = pre + ('<div class="card lock"><b>展示が出たら予想を公開します</b><br>'
                    f'<span class="sub">締切の約20分前（{info["deadline"]}締切）に更新されます</span></div>'
                    f'<div class="btnrow"><a href="{base}-entry.html">出走表を見る</a></div>' + NUDGE)
@@ -1139,6 +1146,15 @@ def result_page(date, info, pred, races, result, boats=None):
                 win = f'<div class="lose" style="color:var(--green);border-color:var(--green)">{lab}（3連単 {result["combo3t"]} {pay3}）</div>'
             else:
                 win = f'<div class="lose">今回の予想は外れ（3連単 {result["combo3t"]} {pay3}）</div>'
+        rc = ""
+        if pred and not locked:
+            try:
+                _rv = race_view_of(date, info, pred)
+                _jd = _judge(_rv, result) if isinstance(result.get("combo3t"), str) else None
+                rc = story.recap(pred, _rv, result, _jd)
+            except Exception as e:
+                print(f"振り返りを作れませんでした({key}): {e!r}")
+        win += (f'<div class="card"><b>レースの振り返り</b><p style="margin:6px 0 0;font-size:14px;line-height:1.7">{html.escape(rc)}</p></div>' if rc else "")
         content = win + (f'<h2>結果（決まり手：{html.escape(kimarite) or "―"}）</h2><div class="card">{podium}</div>'
                    + (f'<div class="card"><b>払戻</b>{pays}{src_note}</div>' if pays else "")
                    + '<div class="card"><b>着順</b><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px;text-align:center;margin-top:6px">'
@@ -4353,7 +4369,7 @@ def main():
                 if live.get(f"{jcd}-{base}"):   # 成績ファイルが出るまでのつなぎ。2連単の配当はこちらにしかない
                     result = {**live[f"{jcd}-{base}"], **{k: x for k, x in (result or {}).items() if not (isinstance(x, float) and x != x)}}   # 成績ファイル側が空欄(NaN)なら速報の値を残す
                 ready = result is not None
-                (d / f"{base}.html").write_text(predict_page(date, info, pred, races, ready))
+                (d / f"{base}.html").write_text(predict_page(date, info, pred, races, ready, boats, series, n_series))
                 (d / f"{base}-entry.html").write_text(entry_page(date, info, boats, season, series, n_series, pred, races, ready))
                 (d / f"{base}-slit.html").write_text(redirect_page(f"/{date}/{jcd}/{base}-turn.html"))   # スリットは展開タブに入れた
                 (d / f"{base}-turn.html").write_text(turn_page(date, info, pred, races, ready))
