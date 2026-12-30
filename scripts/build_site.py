@@ -10,7 +10,9 @@ import copy
 import datetime as dt
 import functools
 import html
+import inspect
 import json
+import time
 import os
 import pathlib
 import shutil
@@ -1506,6 +1508,55 @@ def quick_bet_pages(now, keys):
             (d / f"{race}-bet.html").write_text(bet_page(date, info, preds.get(key), set(g.race.astype(int)), None, bets.get(key)))
         except Exception as e:
             print(f"試験買い目ページを作れませんでした({key}): {e!r}")
+
+
+_QSTATS = {"at": 0.0, "stats": None, "date": None}
+
+
+def _quick_stats(date):
+    """quick_race_pages 用の成績(節間成績・今期勝率・結果)。重いので30分は使い回す"""
+    if _QSTATS["stats"] is None or _QSTATS["date"] != date or time.time() - _QSTATS["at"] > 1800:
+        _QSTATS.update(stats=Stats(load_results(period_start(date))), date=date, at=time.time())
+    return _QSTATS["stats"]
+
+
+def quick_race_pages(now, keys):
+    """購入係用: 展示が出たレースの予想・出走表・展開・オッズのページだけ作り直す(サイト全体は作り直さない)。
+    展示が出てから数十秒でサイトに出すため"""
+    date = f"{now:%Y%m%d}"
+    p = DATA / "programs" / f"{date[:4]}.parquet"
+    if not keys or not p.exists():
+        return 0
+    prog = pd.read_parquet(p)
+    day = apply_deadlines(prog[prog.date == date], date)
+    preds = json.loads((DATA / "predictions" / f"{date}.json").read_text())["races"]
+    stats = _quick_stats(date)
+    season = stats.season(date)
+    n = 0
+    for key in keys:
+        try:
+            jcd, race = key.split("-")
+            g = day[day.jcd == jcd]
+            x = g[g.race == int(race)].sort_values("waku")
+            if x.empty:
+                continue
+            info = dict(jcd=jcd, race=int(race), rtype=x.rtype.iloc[0], deadline=x.deadline.iloc[0], title=x.title.iloc[0],
+                        day=int(x.day.iloc[0]))
+            series, n_series = stats.series(jcd, date, info["day"])
+            races = set(g.race.astype(int))
+            boats = x.to_dict("records")
+            pred = preds.get(key)
+            d = OUT / date / jcd
+            d.mkdir(parents=True, exist_ok=True)
+            pp_kw = dict(boats=boats, series=series, n_series=n_series) if "boats" in inspect.signature(predict_page).parameters else {}   # 展示前の見どころ(PR #179)がある時だけ渡す
+            (d / f"{race}.html").write_text(predict_page(date, info, pred, races, False, **pp_kw))
+            (d / f"{race}-entry.html").write_text(entry_page(date, info, boats, season, series, n_series, pred, races, False))
+            (d / f"{race}-turn.html").write_text(turn_page(date, info, pred, races, False))
+            (d / f"{race}-odds.html").write_text(odds_page(date, info, pred, races, False))
+            n += 1
+        except Exception as e:
+            print(f"レースのページを作れませんでした({key}): {e!r}")
+    return n
 
 
 def quick_bets_data(now=None):

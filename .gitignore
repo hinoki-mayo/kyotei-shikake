@@ -9,3 +9,4 @@ deploy.log
 site_new/
 site_old/
 .cache/
+*.tmp

@@ -24,6 +24,8 @@ warnings.filterwarnings("ignore", message="X does not have valid feature names")
 
 import bet
 import build_site
+import entry
+import predict
 import live_result
 import notify
 import zure_live
@@ -34,6 +36,8 @@ TICK = 15        # 見回りの間隔(秒)
 REBUILD_EVERY = 240   # サイト全体を裏で作り直す間隔(秒)。成績(v1など)を新しく保つ
 PUSH_EVERY = 60  # 買い目のコミットをまとめる間隔(秒)
 RESULT_EVERY = 30   # 締切を過ぎたレースの結果を見に行く間隔(秒)
+ENTRY_EVERY = 15    # 展示が出たかを見に行く間隔(秒)。出ていないレースは ENTRY_RETRY 秒あけて見直す
+ENTRY_RETRY = 40
 ODDS_EVERY = 120    # サイトの「当てる予想」用に、締切前のオッズを取りに行く間隔(秒)
 
 
@@ -44,18 +48,43 @@ def git(*args, check=False):
     return r.returncode == 0
 
 
+SHARED = ["data/entries", "data/predictions", "data/deadlines"]   # 購入係が展示の見張りで書く(購入係が動いている間は展示反映の係は書かない)
 MINE = ["data/bets", "data/live_results_fast", "data/odds_live", "data/odds_live_hist", "data/zure_live"]   # 購入係だけが書くファイル
 _sync = {"fail": 0}
 
 
 def _add_mine():
-    git("add", *[d for d in MINE if (ROOT / d).exists()], check=True)   # 無いフォルダを混ぜると全部まとめて失敗する
+    git("add", *[d for d in MINE + SHARED if (ROOT / d).exists()], check=True)   # 無いフォルダを混ぜると全部まとめて失敗する
+
+
+def _merge_shared(ours, theirs, name):
+    """ぶつかった時の、展示・予想・締切のファイルの合わせ方。どちらにもある記録は消さない"""
+    if name.startswith("data/entries/") or name.startswith("data/deadlines/"):
+        return {**theirs, **ours}
+    if name.startswith("data/predictions/"):
+        out = dict(theirs)
+        races = dict(theirs.get("races", {}))
+        for k, x in ours.get("races", {}).items():
+            t = races.get(k)
+            if t is None or (x.get("version") == "final" and t.get("version") != "final"):
+                races[k] = x
+        out["races"] = races
+        return out
+    return ours
 
 
 def _repair():
     """GitHubへの保存が通らなくなった時の立て直し(11/8 12:53〜14:08、保存だけが1時間以上止まった)。
     途中の rebase やぶつかったままのファイルを片付け、mainの最新に合わせてから、購入係のファイルだけ手元の内容で戻す"""
-    files = {}
+    files, shared = {}, {}
+    for d in SHARED:
+        for f in (ROOT / d).glob("*.json"):
+            r = subprocess.run(["git", "diff", "--quiet", "origin/main", "--", str(f.relative_to(ROOT))], cwd=ROOT)
+            if r.returncode:
+                try:
+                    shared[f] = json.loads(f.read_bytes())
+                except (OSError, ValueError):
+                    pass
     for d in MINE:
         for f in (ROOT / d).glob("*.json"):
             r = subprocess.run(["git", "diff", "--quiet", "origin/main", "--", str(f.relative_to(ROOT))], cwd=ROOT)
@@ -75,7 +104,15 @@ def _repair():
             print("壊れたファイルは戻しません:", f.relative_to(ROOT), file=sys.stderr, flush=True)
             continue
         f.write_bytes(b)
-    print(f"GitHubへの保存を立て直しました(購入係のファイル{len(files)}件を戻した)", file=sys.stderr, flush=True)
+    for f, ours in shared.items():   # 展示・予想は、mainの内容と手元の内容を合わせる
+        try:
+            theirs = json.loads(f.read_bytes()) if f.exists() else {}
+        except ValueError:
+            theirs = {}
+        rel = str(f.relative_to(ROOT))
+        f.write_text(json.dumps(_merge_shared(ours, theirs, rel), ensure_ascii=False,
+                                indent=0 if rel.startswith("data/predictions/") else None))
+    print(f"GitHubへの保存を立て直しました(購入係のファイル{len(files)}件、展示・予想{len(shared)}件を合わせた)", file=sys.stderr, flush=True)
     return True
 
 
@@ -89,6 +126,10 @@ def sync(commit_msg=None):
     if not git("pull", "-q", "--rebase", "--autostash", check=True):
         git("rebase", "--abort")
         ok = False
+        if git("fetch", "-q", "origin", "main", check=True) and _repair():   # 展示・予想が予想更新とぶつかった時は、待たずに合わせる
+            _add_mine()
+            git("commit", "-q", "-m", commit_msg or "購入係 合わせ直し")
+            ok = git("push", "-q", check=True)
     if subprocess.run(["git", "diff", "--name-only", "--diff-filter=U"], cwd=ROOT, capture_output=True, text=True).stdout.strip():
         print("ぶつかったままのファイルがあります", file=sys.stderr, flush=True)   # 取り込み時の自動退避が戻せなかった
         ok = False
@@ -114,10 +155,13 @@ def sync(commit_msg=None):
 _deploy = {"proc": None, "again": False}
 
 
+_site = {"ready": False}   # サイト全体を一度作り終えたか。作り終えるまでは出さない(一部のページだけのサイトを出すと、他のページが消える)
+
+
 def deploy():
     """サイトを出す。時間がかかるので裏で動かし、見回りは止めない。出している最中に呼ばれたら、終わってからもう一度出す"""
     project = os.environ.get("CF_PROJECT")
-    if not project:
+    if not project or not _site["ready"]:
         return
     p = _deploy["proc"]
     if p is not None and p.poll() is None:
@@ -138,7 +182,7 @@ def deploy_pending():
         deploy()
 
 
-_rebuild = {"proc": None, "at": 0.0}
+_rebuild = {"proc": None, "at": 0.0, "during": []}
 
 
 def rebuild():
@@ -148,6 +192,7 @@ def rebuild():
         return False
     swapped = False
     if p is not None:
+        _rebuild["done_during"] = list(_rebuild["during"])
         new, cur, old = ROOT / "site_new", ROOT / "site", ROOT / "site_old"
         if p.returncode == 0 and new.exists():
             shutil.rmtree(old, ignore_errors=True)
@@ -156,11 +201,13 @@ def rebuild():
             new.rename(cur)
             shutil.rmtree(old, ignore_errors=True)
             swapped = True
+            _site["ready"] = True
         else:
             print("サイト全体の作り直しに失敗", file=sys.stderr)
         _rebuild["proc"] = None
     if time.time() - _rebuild["at"] >= REBUILD_EVERY:
         _rebuild["at"] = time.time()
+        _rebuild["during"] = []   # 作っている間に展示が出たレース(差し替えた後に作り直す)
         _rebuild["proc"] = subprocess.Popen([sys.executable, str(ROOT / "scripts" / "build_site.py")], cwd=ROOT,
                                             env={**os.environ, "SITE_OUT": str(ROOT / "site_new")},
                                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -222,6 +269,101 @@ def odds_bg(now):
         _loop(ODDS_EVERY, _odds_once, "オッズの取り込み")
 
 
+_ent = {"q": [], "deadlines": {}, "lock": threading.Lock(), "on": False, "next": {}, "prog": (None, None)}
+
+
+def _entry_prog(date):
+    d, prog = _ent["prog"]
+    if d != date:
+        pp = DATA / "programs" / f"{date[:4]}.parquet"
+        prog = None
+        if pp.exists():
+            import pandas as pd
+            x = pd.read_parquet(pp, columns=["date", "jcd", "race", "deadline"])
+            prog = x[x.date == date].drop_duplicates(["jcd", "race"])
+        _ent["prog"] = (date, prog)
+    return prog
+
+
+def _entry_once(now):
+    """締切30分前〜2分前のレースの直前情報を見に行き、展示の進入が出たものを渡す(書き込みは見回りの側でやる)"""
+    date = f"{now:%Y%m%d}"
+    prog0 = _entry_prog(date)
+    if prog0 is None or prog0.empty:
+        return
+    from common import apply_deadlines
+    prog = apply_deadlines(prog0, date)
+    ep = DATA / "entries" / f"{date}.json"
+    try:
+        entries = json.loads(ep.read_text()) if ep.exists() else {}
+    except ValueError:
+        return
+    with _ent["lock"]:
+        queued = {k for k, _ in _ent["q"]}
+    for key, jcd, race, _ in sorted(entry.due(prog, entries, date, now), key=lambda x: x[3]):
+        if key in queued or _ent["next"].get(key, 0) > time.time():
+            continue
+        t0 = time.time()
+        rec, ds = entry.fetch_one(date, jcd, race)
+        with _ent["lock"]:
+            if ds:
+                _ent["deadlines"][jcd] = ds
+            if rec:
+                _ent["q"].append((key, rec))
+        if rec:
+            print(f"{now_jst():%H:%M:%S} 展示 {key}({time.time() - t0:.0f}秒)", flush=True)
+        else:
+            _ent["next"][key] = time.time() + ENTRY_RETRY
+
+
+def entries_bg(now):
+    """展示の見張りは裏の係が15秒おきにやる。取れた展示を返す [(レース, 記録)]"""
+    if not _ent["on"]:
+        _ent["on"] = True
+        _loop(ENTRY_EVERY, _entry_once, "展示の見張り")
+    with _ent["lock"]:
+        got, _ent["q"] = _ent["q"], []
+        ds, _ent["deadlines"] = _ent["deadlines"], {}
+    return got, ds
+
+
+_model = {"date": None, "m": None}
+
+
+def apply_entries(now, got, ds):
+    """取れた展示を保存し、そのレースだけ予想を作り直して、ページを作る。作ったレースを返す"""
+    date = f"{now:%Y%m%d}"
+    keys = []
+    if got:
+        ep = DATA / "entries" / f"{date}.json"
+        ep.parent.mkdir(parents=True, exist_ok=True)
+        entries = json.loads(ep.read_text()) if ep.exists() else {}
+        for key, rec in got:
+            if key not in entries:
+                entries[key] = rec
+                keys.append(key)
+        tmp = ep.with_suffix(".tmp")
+        tmp.write_text(json.dumps(entries))
+        tmp.replace(ep)
+    if ds:
+        try:
+            prog0 = _entry_prog(date)
+            if prog0 is not None:
+                entry.fix_deadlines(date, prog0, ds)
+        except Exception as e:
+            print("締切の変更の反映で失敗:", repr(e), file=sys.stderr)
+    if not keys:
+        return []
+    t0 = time.time()
+    if _model["date"] != date:
+        _model.update(date=date, m=predict.Model(predict.load_results(date), date))
+    predict.run(date, only=set(keys), model=_model["m"])
+    build_site.quick_race_pages(now, keys)
+    _rebuild["during"] += keys
+    print(f"{now_jst():%H:%M:%S} 予想とページ {' '.join(keys)}({time.time() - t0:.0f}秒)", flush=True)
+    return keys
+
+
 _bd = {"th": None, "again": False, "done": False}
 
 
@@ -281,8 +423,10 @@ def main():
         print("今日の最後のレースの締切を過ぎているので何もしません")
         return
     ver = code_version()
-    build_site.main()   # 最初にサイト全体を作っておく。その後は裏で4分おきに作り直して差し替え、決めた時は「これから」だけ差し替えて出す
-    _rebuild["at"] = time.time()
+    # サイト全体は最初から裏で作る(作り終えるまで見回りを止めない。以前は起動のたびに10〜20分オッズを取れなかった)。
+    # 作り終えるまでは出さない(deploy が待つ)
+    _rebuild["at"] = 0.0
+    rebuild()
     pending, last_push = [], time.time()
     while time.time() < end:
         t_tick = time.time()
@@ -305,6 +449,15 @@ def main():
             print("見回りで失敗:", repr(e), file=sys.stderr)
             done = []
         odds_bg(now)
+        try:   # 展示が出たら、そのレースの予想とページをすぐ作って出す(以前は5分おきの別の係+サイト全体の作り直しで10分近くかかった)
+            eg, eds = entries_bg(now)
+            ek = apply_entries(now, eg, eds)
+            if ek:
+                pending += [f"展示 {k}" for k in ek]
+                build_site.quick_upcoming(now)
+                deploy()
+        except Exception as e:
+            print("展示の反映で失敗:", repr(e), file=sys.stderr)
         got = results_bg(now)
         if got:   # 結果が取れたら、そのレースの買い目ページをすぐ作り直し、サイト全体の作り直しも早める
             pending += [f"結果 {k}" for k in got]
@@ -314,6 +467,8 @@ def main():
             deploy()
             _rebuild["at"] = 0.0   # 結果ページなどサイト全体の作り直しも早める
         if rebuild():   # 裏で作り直したサイト全体に差し替えた(成績が新しくなる)
+            if _rebuild.get("done_during"):   # 作っている間に展示が出たレースは、作り直したページで上書きする
+                build_site.quick_race_pages(now, sorted(set(_rebuild["done_during"])))
             build_site.quick_upcoming(now)
             bets_data_bg(now)   # 作り始めた後に出た結果も入れ直す
             deploy()
