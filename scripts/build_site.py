@@ -1635,6 +1635,7 @@ def quick_race_pages(now, keys):
 def quick_lists(now, jcds, day=None, preds=None):
     """購入係用: 場のレース一覧・トップ・今日の注目だけ作り直す(展示待ち→予想公開中、締切→結果の印をすぐ出す)"""
     date = f"{now:%Y%m%d}"
+    OUT.mkdir(parents=True, exist_ok=True)   # 購入係の起動直後はサイト全体がまだ無い
     try:
         if day is None:
             p = DATA / "programs" / f"{date[:4]}.parquet"
