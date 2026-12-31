@@ -37,7 +37,8 @@ REBUILD_EVERY = 240   # サイト全体を裏で作り直す間隔(秒)。成績
 PUSH_EVERY = 60  # 買い目のコミットをまとめる間隔(秒)
 RESULT_EVERY = 30   # 締切を過ぎたレースの結果を見に行く間隔(秒)
 ENTRY_EVERY = 15    # 展示が出たかを見に行く間隔(秒)。出ていないレースは ENTRY_RETRY 秒あけて見直す
-ENTRY_RETRY = 40
+ENTRY_RETRY = 30
+ENTRY_WORKERS = 4   # 展示を同時に見に行くレースの数
 ODDS_EVERY = 120    # サイトの「当てる予想」用に、締切前のオッズを取りに行く間隔(秒)
 
 
@@ -300,9 +301,13 @@ def _entry_once(now):
         return
     with _ent["lock"]:
         queued = {k for k, _ in _ent["q"]}
-    for key, jcd, race, _ in sorted(entry.due(prog, entries, date, now), key=lambda x: x[3]):
-        if key in queued or _ent["next"].get(key, 0) > time.time():
-            continue
+    todo = [(key, jcd, race) for key, jcd, race, _ in sorted(entry.due(prog, entries, date, now), key=lambda x: x[3])
+            if key not in queued and _ent["next"].get(key, 0) <= time.time()]
+    if not todo:
+        return
+
+    def one(x):   # 1レースずつ順に見ると、対象が20〜30レースある時に1周1分以上かかり、展示に気づくのが遅れた
+        key, jcd, race = x
         t0 = time.time()
         rec, ds = entry.fetch_one(date, jcd, race)
         with _ent["lock"]:
@@ -314,6 +319,9 @@ def _entry_once(now):
             print(f"{now_jst():%H:%M:%S} 展示 {key}({time.time() - t0:.0f}秒)", flush=True)
         else:
             _ent["next"][key] = time.time() + ENTRY_RETRY
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(ENTRY_WORKERS) as ex:   # 同時に見るのは数レースまで(公式サイトに負担をかけない)
+        list(ex.map(one, todo))
 
 
 def entries_bg(now):
@@ -464,6 +472,7 @@ def main():
             pending += [f"結果 {k}" for k in got]
             build_site.quick_upcoming(now)   # 結果が出たレースを「これから」から外す
             build_site.quick_bet_pages(now, got)
+            build_site.quick_lists(now, sorted({k.split("-")[0] for k in got}))   # 場のレース一覧・トップに結果の印をすぐ出す
             bets_data_bg(now)   # 部屋の成績・採用したレースの一覧にもすぐ出す
             deploy()
             _rebuild["at"] = 0.0   # 結果ページなどサイト全体の作り直しも早める

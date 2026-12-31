@@ -1572,6 +1572,26 @@ def _quick_stats(date):
     return _QSTATS["stats"]
 
 
+def _hub_cached(name, date, fn):
+    """選手のページなど、成績(1日1回の更新)だけで決まるページは1日1回だけ作り、あとは写すだけにする
+    (サイト全体の作り直しが40秒ほど延びて、成績や結果の反映が遅れていた)。コードが変わったら作り直す"""
+    import hashlib
+    ver = hashlib.md5((ROOT / "scripts" / "hub.py").read_bytes() + (ROOT / "scripts" / "build_site.py").read_bytes()).hexdigest()[:8]
+    cache = ROOT / ".cache" / "hub" / f"{name}-{date}-{ver}"
+    meta = cache / "_meta.json"
+    if not meta.exists():
+        shutil.rmtree(cache, ignore_errors=True)
+        cache.mkdir(parents=True)
+        res = fn(cache)
+        meta.write_text(json.dumps(res, ensure_ascii=False))
+        for old in (ROOT / ".cache" / "hub").glob(f"{name}-*"):   # 前の日の分は消す
+            if old != cache:
+                shutil.rmtree(old, ignore_errors=True)
+    res = json.loads(meta.read_text())
+    shutil.copytree(cache, OUT, dirs_exist_ok=True, ignore=shutil.ignore_patterns("_meta.json"))
+    return (res[0], res[1]) if name == "series" else res
+
+
 def quick_race_pages(now, keys):
     """購入係用: 展示が出たレースの予想・出走表・展開・オッズのページだけ作り直す(サイト全体は作り直さない)。
     展示が出てから数十秒でサイトに出すため"""
@@ -1608,7 +1628,42 @@ def quick_race_pages(now, keys):
             n += 1
         except Exception as e:
             print(f"レースのページを作れませんでした({key}): {e!r}")
+    quick_lists(now, sorted({k.split("-")[0] for k in keys}), day, preds)
     return n
+
+
+def quick_lists(now, jcds, day=None, preds=None):
+    """購入係用: 場のレース一覧・トップ・今日の注目だけ作り直す(展示待ち→予想公開中、締切→結果の印をすぐ出す)"""
+    date = f"{now:%Y%m%d}"
+    OUT.mkdir(parents=True, exist_ok=True)   # 購入係の起動直後はサイト全体がまだ無い
+    try:
+        if day is None:
+            p = DATA / "programs" / f"{date[:4]}.parquet"
+            prog = pd.read_parquet(p)
+            day = apply_deadlines(prog[prog.date == date], date)
+        if preds is None:
+            preds = json.loads((DATA / "predictions" / f"{date}.json").read_text())["races"]
+        for jcd in jcds:
+            g = day[day.jcd == jcd]
+            if g.empty:
+                continue
+            infos = [dict(jcd=jcd, race=int(r), rtype=x.rtype.iloc[0], deadline=x.deadline.iloc[0], title=x.title.iloc[0],
+                          day=int(x.day.iloc[0])) for r, x in g.groupby("race")]
+            d = OUT / date / jcd
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(venue_page(date, jcd, infos, preds, now))
+        stats = _quick_stats(date)
+        tomorrow = f"{now + dt.timedelta(days=1):%Y%m%d}"
+        ds = set()
+        for y in {date[:4], tomorrow[:4]}:
+            pp = DATA / "programs" / f"{y}.parquet"
+            if pp.exists():
+                ds |= set(pd.read_parquet(pp, columns=["date"]).date.unique())
+        dates = sorted(x for x in ds if date <= x <= tomorrow)   # サイト全体を作る時と同じ(今日と、番組表があれば明日)
+        (OUT / "index.html").write_text(grid_page(date, dates, day, preds, now, "/", _with_live_payouts(stats.big_payouts(date), date)))
+        (OUT / "today.html").write_text(today_page(date, day, preds, now))
+    except Exception as e:
+        print(f"一覧のページを作れませんでした: {e!r}")
 
 
 def quick_bets_data(now=None):
@@ -4484,7 +4539,7 @@ def main():
     vday = prog[prog.date == top] if top else prog.iloc[0:0]
     vpreds = json.loads((DATA / "predictions" / f"{top}.json").read_text())["races"] if top and (DATA / "predictions" / f"{top}.json").exists() else {}
     try:   # 節のまとめ(終わった節)。場のページにも載せるので先に作る
-        ser_urls, ser_by_v = hub.series_pages(OUT, page, chip, top or today, _venue_stats())
+        ser_urls, ser_by_v = _hub_cached("series", top or today, lambda o: hub.series_pages(o, page, chip, top or today, _venue_stats()))
         urls += ser_urls
     except Exception as e:
         print(f"節のまとめを作れませんでした: {e!r}")
@@ -4504,11 +4559,11 @@ def main():
     if latest:   # 的中実績のページに、終わった節のまとめの新しいものを載せる
         rec_html = rec_html.replace("</main>", _venue_series(latest, "新しい節のまとめ") + "</main>", 1)
     (OUT / "record.html").write_text(rec_html)
-    for fn, args in ((hub.racer_pages, (OUT, page, chip, top or today, vday)), (hub.tool_page, (OUT, page, top or today))):
-        try:   # 選手のページ・条件で集計する道具
-            urls += fn(*args)
+    for name, fn in (("racer", lambda o: hub.racer_pages(o, page, chip, top or today, vday)), ("tool", lambda o: hub.tool_page(o, page, top or today))):
+        try:   # 選手のページ・条件で集計する道具(1日1回作って使い回す)
+            urls += _hub_cached(name, top or today, fn)
         except Exception as e:
-            print(f"{fn.__name__} で失敗: {e!r}")
+            print(f"{name} のページで失敗: {e!r}")
     (OUT / "today.html").write_text(today_page(top or today, vday, vpreds, now))
     urls += ["/venue/", "/record.html", "/today.html"]
     (OUT / "bets-data.json").write_text(json.dumps([x for x in bets_records() if x["d"] >= DISPLAY_SINCE], ensure_ascii=False, separators=(",", ":")))
