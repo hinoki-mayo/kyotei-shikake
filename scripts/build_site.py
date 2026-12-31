@@ -304,7 +304,44 @@ def page(title, body, desc="", path="", noindex=False):
 <header><a href="/">{CFG['site_name']}</a></header>{ENT_NAV if ENT else ""}{_TICKER[0] if ENT else ""}<main>{body}</main>
 <footer>{CFG['site_name']}は、展示の進入をもとにデータから見た1マークの展開の傾向を掲載しています。着順を保証するものではありません。舟券の購入は20歳から。<br>
 <a href="/record">的中実績</a>・<a href="/venue/">全24場の特徴</a>・<a href="/racer/">選手</a>・<a href="/tool/">条件で集計</a>・<a href="/series/">節のまとめ</a>・<a href="/guide/">読み物</a>・<a href="/about">運営者情報</a>・<a href="/privacy">プライバシーポリシー</a>・<a href="/disclaimer">免責事項</a>・<a href="/contact">お問い合わせ</a></footer>
-{tabbar(path)}</body></html>"""
+{tabbar(path)}{live_reload(path)}</body></html>"""
+
+
+def live_reload(path):
+    """ホーム・今日の注目・場のレース一覧は、開いたままでも新しくなったら自分で読み込み直す。
+    作った時刻をページに入れておき、1分おきに stamp.json(作り直すたびに更新)と比べる"""
+    p = clean_url(path or "")
+    if p in ("/", "/today"):
+        key = "home"
+    elif p[1:2].isdigit() and p.count("/") == 3 and p.endswith("/"):
+        key = p.split("/")[2]   # 場のレース一覧は、その場の分だけを見る
+    else:
+        return ""
+    return ("<script>{const t0=%d,k='%s';let busy=false;async function chk(){if(busy||document.hidden)return;busy=true;"
+            "try{const r=await fetch('/stamp.json',{cache:'no-store'});const j=await r.json();if((j[k]||j.all||0)>t0)location.reload()}catch(e){}busy=false}"
+            "setInterval(chk,60000);document.addEventListener('visibilitychange',chk)}</script>") % (_BUILD_T[0], key)
+
+
+_BUILD_T = [int(time.time())]   # ページに入れる時刻と stamp.json の時刻を同じにする(違うと開いたページが読み込み直しを繰り返す)
+
+
+def new_build_time():
+    _BUILD_T[0] = max(int(time.time()), _BUILD_T[0] + 1)
+
+
+def write_stamp(keys=None):
+    """作り直した時刻(開いたままのページが自分で読み込み直す合図)。keys: 作り直したもの("home"や場)。None は全部"""
+    OUT.mkdir(parents=True, exist_ok=True)
+    p = OUT / "stamp.json"
+    try:
+        st = json.loads(p.read_text()) if (keys is not None and p.exists()) else {}
+    except ValueError:
+        st = {}
+    if keys is None:
+        st = {"all": _BUILD_T[0]}
+    for k in keys or []:
+        st[k] = _BUILD_T[0]
+    p.write_text(json.dumps(st))
 
 
 TABS = (("予想", "/", "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"),
@@ -1636,6 +1673,7 @@ def quick_lists(now, jcds, day=None, preds=None):
     """購入係用: 場のレース一覧・トップ・今日の注目だけ作り直す(展示待ち→予想公開中、締切→結果の印をすぐ出す)"""
     date = f"{now:%Y%m%d}"
     OUT.mkdir(parents=True, exist_ok=True)   # 購入係の起動直後はサイト全体がまだ無い
+    new_build_time()
     try:
         if day is None:
             p = DATA / "programs" / f"{date[:4]}.parquet"
@@ -1662,6 +1700,7 @@ def quick_lists(now, jcds, day=None, preds=None):
         dates = sorted(x for x in ds if date <= x <= tomorrow)   # サイト全体を作る時と同じ(今日と、番組表があれば明日)
         (OUT / "index.html").write_text(grid_page(date, dates, day, preds, now, "/", _with_live_payouts(stats.big_payouts(date), date)))
         (OUT / "today.html").write_text(today_page(date, day, preds, now))
+        write_stamp(["home"] + list(jcds))
     except Exception as e:
         print(f"一覧のページを作れませんでした: {e!r}")
 
@@ -4455,6 +4494,7 @@ STATIC = {
 
 
 def main():
+    new_build_time()
     now = now_jst()
     today = f"{now:%Y%m%d}"
     lo = (now - dt.timedelta(days=DAYS_BACK)).strftime("%Y%m%d")
@@ -4617,6 +4657,7 @@ def main():
     for name in CFG.get("gsc_files", []):   # Search Console の所有権の確認ファイル(消さない)
         (OUT / name).write_text(f"google-site-verification: {name}")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {CFG['base_url']}/sitemap.xml\n")
+    write_stamp()
     if CFG.get("ads_txt"):
         (OUT / "ads.txt").write_text(CFG["ads_txt"] + "\n")
     print(f"{len(urls)}ページ生成")
