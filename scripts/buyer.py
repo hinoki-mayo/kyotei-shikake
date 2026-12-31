@@ -433,10 +433,13 @@ def main():
     ver = code_version()
     # サイト全体は最初から裏で作る(作り終えるまで見回りを止めない。以前は起動のたびに10〜20分オッズを取れなかった)。
     # 作り終えるまでは出さない(deploy が待つ)
-    try:   # 新しいコードで起動し直した時は、前に作り終えたサイトが残っている。それを出し続ける(作り直しに15分ほどかかり、その間何も出せなかった)
-        _site["ready"] = "all" in json.loads((build_site.OUT / "stamp.json").read_text())
+    try:   # 前に作り終えたサイトが残っていれば(同じ機械で起動し直した時、または前の回から受け取った時)、それを土台にすぐ出す。
+        # 作り直しに15分ほどかかり、その間何も出せなかった。3時間より古いもの(前の日など)は出さずに作り終えるのを待つ
+        t_all = json.loads((build_site.OUT / "stamp.json").read_text()).get("all", 0)
+        _site["ready"] = time.time() - t_all < 3 * 3600
     except (OSError, ValueError):
         _site["ready"] = False
+    print(f"前に作り終えたサイト: {'使う' if _site['ready'] else '使わない(作り終えるまで公開を待つ)'}", flush=True)
     _rebuild["at"] = 0.0
     rebuild()
     build_site.OUT.mkdir(parents=True, exist_ok=True)   # 作り終える前に書くページの置き場(作り終えたら差し替わる)

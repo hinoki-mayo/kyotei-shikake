@@ -27,6 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip   # 起動を速くする(入れ替わりの時の空白を縮める)
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -35,6 +36,14 @@ jobs:
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
+      - name: 前の回が作り終えたサイトを受け取る(入れ替わった直後もすぐ公開できるように。新しすぎるか古すぎるかは buyer.py が見る)
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            site
+            .cache/hub
+          key: site-${{ github.run_id }}
+          restore-keys: site-
       - run: python scripts/buyer.py --max-minutes 315
         env:
           OMP_NUM_THREADS: "1"
@@ -43,3 +52,11 @@ jobs:
           CF_PROJECT: ${{ vars.CF_PROJECT }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: 作り終えたサイトを次の回に渡す
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            site
+            .cache/hub
+          key: site-${{ github.run_id }}-${{ github.run_attempt }}
