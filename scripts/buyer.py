@@ -427,6 +427,7 @@ def main():
     # 作り終えるまでは出さない(deploy が待つ)
     _rebuild["at"] = 0.0
     rebuild()
+    build_site.OUT.mkdir(parents=True, exist_ok=True)   # 作り終える前に書くページの置き場(作り終えたら差し替わる)
     pending, last_push = [], time.time()
     while time.time() < end:
         t_tick = time.time()

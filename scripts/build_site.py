@@ -1695,6 +1695,7 @@ def flow_data(now=None):
 
 def quick_upcoming(now=None):
     """購入係用: 「これから」と流れ図のデータだけ作り直す(サイト全体は作り直さない)"""
+    OUT.mkdir(parents=True, exist_ok=True)   # 購入係の起動直後はサイト全体がまだ無い(12/31 これで購入係が毎回落ちた)
     (OUT / "bets-upcoming.json").write_text(json.dumps(bets_upcoming(now), ensure_ascii=False, separators=(",", ":")))
     try:
         (OUT / "flow.json").write_text(json.dumps(flow_data(now), ensure_ascii=False, separators=(",", ":")))
