@@ -158934,5 +158934,597 @@ null
 }
 },
 "pred_version": "final"
+},
+"19-12": {
+"plans": {
+"balance": {
+"skip": true
+},
+"in_hit": {
+"skip": false,
+"head": 1,
+"himo": [
+2,
+4,
+5
+],
+"ev": 0.822,
+"hit": 0.625,
+"stake": 1100,
+"scenario": "1号艇(1コース)が逃げる展開(1コースが勝つ確率85%)。2・3着は2・4・5号艇の争い",
+"tickets": [
+{
+"combo": "1-2-4",
+"units": 4,
+"odds": 3.1,
+"prob": 0.2795,
+"model": 0.0233
+},
+{
+"combo": "1-2-5",
+"units": 2,
+"odds": 7.2,
+"prob": 0.1172,
+"model": 0.0179
+},
+{
+"combo": "1-4-2",
+"units": 2,
+"odds": 7.9,
+"prob": 0.1018,
+"model": 0.0122
+},
+{
+"combo": "1-4-5",
+"units": 1,
+"odds": 15.1,
+"prob": 0.0449,
+"model": 0.0031
+},
+{
+"combo": "1-5-2",
+"units": 1,
+"odds": 15.0,
+"prob": 0.0525,
+"model": 0.0098
+},
+{
+"combo": "1-5-4",
+"units": 1,
+"odds": 22.6,
+"prob": 0.0293,
+"model": 0.0025
+}
+]
+},
+"in_ev": {
+"skip": false,
+"head": 1,
+"himo": [
+2,
+4,
+5
+],
+"ev": 0.822,
+"hit": 0.625,
+"stake": 1100,
+"scenario": "1号艇(1コース)が逃げる展開(1コースが勝つ確率85%)。2・3着は2・4・5号艇の争い",
+"tickets": [
+{
+"combo": "1-2-4",
+"units": 4,
+"odds": 3.1,
+"prob": 0.2795,
+"model": 0.0233
+},
+{
+"combo": "1-2-5",
+"units": 2,
+"odds": 7.2,
+"prob": 0.1172,
+"model": 0.0179
+},
+{
+"combo": "1-4-2",
+"units": 2,
+"odds": 7.9,
+"prob": 0.1018,
+"model": 0.0122
+},
+{
+"combo": "1-4-5",
+"units": 1,
+"odds": 15.1,
+"prob": 0.0449,
+"model": 0.0031
+},
+{
+"combo": "1-5-2",
+"units": 1,
+"odds": 15.0,
+"prob": 0.0525,
+"model": 0.0098
+},
+{
+"combo": "1-5-4",
+"units": 1,
+"odds": 22.6,
+"prob": 0.0293,
+"model": 0.0025
+}
+]
+},
+"out_hit": {
+"skip": true
+},
+"out_ana": {
+"skip": false,
+"head": null,
+"himo": null,
+"ev": 0.637,
+"hit": 0.067,
+"stake": 1500,
+"scenario": "1コースが崩れる波乱を想定。2号艇(2コース)の差しが決まる展開(この艇が勝つ確率6%)。1コースは流れても2・3着に残りやすい",
+"tickets": [
+{
+"combo": "2-1-5",
+"units": 2,
+"odds": 73.3,
+"prob": 0.0096,
+"model": 0.0037
+},
+{
+"combo": "2-1-6",
+"units": 2,
+"odds": 70.0,
+"prob": 0.0099,
+"model": 0.0033
+},
+{
+"combo": "5-1-2",
+"units": 2,
+"odds": 76.1,
+"prob": 0.0087,
+"model": 0.0024
+},
+{
+"combo": "4-1-2",
+"units": 2,
+"odds": 66.0,
+"prob": 0.0098,
+"model": 0.0019
+},
+{
+"combo": "2-4-1",
+"units": 2,
+"odds": 107.8,
+"prob": 0.0056,
+"model": 0.001
+},
+{
+"combo": "5-2-1",
+"units": 1,
+"odds": 172.1,
+"prob": 0.0034,
+"model": 0.0009
+},
+{
+"combo": "5-1-6",
+"units": 1,
+"odds": 83.2,
+"prob": 0.0071,
+"model": 0.0009
+},
+{
+"combo": "2-5-1",
+"units": 1,
+"odds": 182.7,
+"prob": 0.0032,
+"model": 0.0008
+},
+{
+"combo": "6-1-2",
+"units": 1,
+"odds": 133.7,
+"prob": 0.0044,
+"model": 0.0009
+},
+{
+"combo": "4-1-5",
+"units": 1,
+"odds": 111.9,
+"prob": 0.0052,
+"model": 0.0008
+}
+]
+},
+"e2_top1": {
+"skip": true,
+"bet": "2t"
+},
+"pickbinx": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickura": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickbinc": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickbint": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickgen": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickfav": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickoutfav": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickwin": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickinwin": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"sankabin": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"sankagap": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pick2": {
+"skip": true
+},
+"pickin": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pick2tan": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickbin": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pick6a": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pick21": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pick21t": {
+"skip": true,
+"logic": "2026-10-14c"
+}
+},
+"odds": [
+null,
+null,
+null,
+66.0,
+76.1,
+133.7,
+3.1,
+41.1,
+null,
+null,
+null,
+null,
+7.2,
+73.3,
+null,
+111.9,
+122.1,
+217.2,
+9.0,
+70.0,
+null,
+125.6,
+83.2,
+161.9,
+null,
+null,
+null,
+121.6,
+172.1,
+224.1,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+323.9,
+361.3,
+496.6,
+null,
+null,
+null,
+330.6,
+296.7,
+450.9,
+7.9,
+107.8,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+15.1,
+280.4,
+null,
+null,
+null,
+null,
+18.3,
+286.8,
+null,
+null,
+null,
+null,
+15.0,
+182.7,
+null,
+201.3,
+226.3,
+383.4,
+null,
+null,
+null,
+311.4,
+366.0,
+584.1,
+22.6,
+361.3,
+null,
+null,
+null,
+null,
+22.4,
+405.5,
+null,
+299.8,
+387.4,
+569.4,
+23.2,
+211.9,
+null,
+299.8,
+154.0,
+252.7,
+null,
+null,
+null,
+417.5,
+242.4,
+407.0,
+34.4,
+362.5,
+null,
+null,
+null,
+null,
+33.3,
+503.3,
+null,
+473.7,
+346.9,
+467.8
+],
+"cond": {
+"g1": "A2",
+"na1": 0,
+"wingap": 0.2,
+"p1": 0.735,
+"head": [
+1
+],
+"pressed": false,
+"stgap": 0.0
+},
+"odds_at": "20:33",
+"stage": "候補",
+"stages": {
+"候補": {
+"t": "20:33:00",
+"mins": 5.0,
+"o3": [
+null,
+null,
+null,
+66.0,
+76.1,
+133.7,
+3.1,
+41.1,
+null,
+null,
+null,
+null,
+7.2,
+73.3,
+null,
+111.9,
+122.1,
+217.2,
+9.0,
+70.0,
+null,
+125.6,
+83.2,
+161.9,
+null,
+null,
+null,
+121.6,
+172.1,
+224.1,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+323.9,
+361.3,
+496.6,
+null,
+null,
+null,
+330.6,
+296.7,
+450.9,
+7.9,
+107.8,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+15.1,
+280.4,
+null,
+null,
+null,
+null,
+18.3,
+286.8,
+null,
+null,
+null,
+null,
+15.0,
+182.7,
+null,
+201.3,
+226.3,
+383.4,
+null,
+null,
+null,
+311.4,
+366.0,
+584.1,
+22.6,
+361.3,
+null,
+null,
+null,
+null,
+22.4,
+405.5,
+null,
+299.8,
+387.4,
+569.4,
+23.2,
+211.9,
+null,
+299.8,
+154.0,
+252.7,
+null,
+null,
+null,
+417.5,
+242.4,
+407.0,
+34.4,
+362.5,
+null,
+null,
+null,
+null,
+33.3,
+503.3,
+null,
+473.7,
+346.9,
+467.8
+],
+"o2": [
+1.6,
+12.7,
+null,
+32.5,
+38.6,
+40.4,
+null,
+null,
+null,
+62.0,
+121.2,
+98.7,
+4.6,
+37.0,
+null,
+null,
+null,
+null,
+7.9,
+57.9,
+null,
+86.0,
+95.2,
+177.8,
+11.0,
+59.2,
+null,
+133.3,
+102.5,
+133.3
+]
+}
+},
+"pred_version": "pre"
 }
 }
