@@ -132992,5 +132992,694 @@ null,
 }
 },
 "pred_version": "final"
+},
+"17-12": {
+"plans": {
+"balance": {
+"skip": true
+},
+"in_hit": {
+"skip": false,
+"head": 1,
+"himo": [
+2,
+4,
+5
+],
+"ev": 0.884,
+"hit": 0.377,
+"stake": 900,
+"scenario": "1号艇(1コース)が逃げる展開(1コースが勝つ確率54%)。2・3着は2・4・5号艇の争い",
+"tickets": [
+{
+"combo": "1-2-4",
+"units": 1,
+"odds": 18.1,
+"prob": 0.052,
+"model": 0.0799
+},
+{
+"combo": "1-2-5",
+"units": 3,
+"odds": 8.3,
+"prob": 0.1155,
+"model": 0.0978
+},
+{
+"combo": "1-4-2",
+"units": 1,
+"odds": 26.9,
+"prob": 0.0318,
+"model": 0.0373
+},
+{
+"combo": "1-4-5",
+"units": 1,
+"odds": 15.0,
+"prob": 0.0523,
+"model": 0.02
+},
+{
+"combo": "1-5-2",
+"units": 2,
+"odds": 10.9,
+"prob": 0.0809,
+"model": 0.0503
+},
+{
+"combo": "1-5-4",
+"units": 1,
+"odds": 17.3,
+"prob": 0.0444,
+"model": 0.0169
+}
+]
+},
+"in_ev": {
+"skip": false,
+"head": 1,
+"himo": [
+2,
+5,
+6
+],
+"ev": 0.887,
+"hit": 0.326,
+"stake": 1100,
+"scenario": "1号艇(1コース)が逃げる展開(1コースが勝つ確率54%)。2・3着は2・5・6号艇の争い",
+"tickets": [
+{
+"combo": "1-2-5",
+"units": 4,
+"odds": 8.3,
+"prob": 0.1155,
+"model": 0.0978
+},
+{
+"combo": "1-2-6",
+"units": 1,
+"odds": 22.9,
+"prob": 0.0408,
+"model": 0.0742
+},
+{
+"combo": "1-5-2",
+"units": 2,
+"odds": 10.9,
+"prob": 0.0809,
+"model": 0.0503
+},
+{
+"combo": "1-5-6",
+"units": 2,
+"odds": 14.4,
+"prob": 0.0546,
+"model": 0.0204
+},
+{
+"combo": "1-6-2",
+"units": 1,
+"odds": 51.2,
+"prob": 0.0159,
+"model": 0.0239
+},
+{
+"combo": "1-6-5",
+"units": 1,
+"odds": 39.1,
+"prob": 0.0185,
+"model": 0.0098
+}
+]
+},
+"out_hit": {
+"skip": false,
+"head": 2,
+"himo": [
+1,
+4,
+5,
+6
+],
+"ev": 0.717,
+"hit": 0.218,
+"stake": 1800,
+"scenario": "2号艇(2コース)の差しが決まる展開(この艇が勝つ確率22%)。1コースは流れても2・3着に残りやすい",
+"tickets": [
+{
+"combo": "2-1-4",
+"units": 2,
+"odds": 28.1,
+"prob": 0.0277,
+"model": 0.018
+},
+{
+"combo": "2-1-5",
+"units": 4,
+"odds": 13.1,
+"prob": 0.0605,
+"model": 0.022
+},
+{
+"combo": "2-1-6",
+"units": 2,
+"odds": 28.6,
+"prob": 0.027,
+"model": 0.0167
+},
+{
+"combo": "2-4-1",
+"units": 1,
+"odds": 55.9,
+"prob": 0.0119,
+"model": 0.0052
+},
+{
+"combo": "2-4-5",
+"units": 1,
+"odds": 55.7,
+"prob": 0.0112,
+"model": 0.0032
+},
+{
+"combo": "2-4-6",
+"units": 1,
+"odds": 107.9,
+"prob": 0.0056,
+"model": 0.0024
+},
+{
+"combo": "2-5-1",
+"units": 2,
+"odds": 22.2,
+"prob": 0.0309,
+"model": 0.007
+},
+{
+"combo": "2-5-4",
+"units": 1,
+"odds": 54.8,
+"prob": 0.0112,
+"model": 0.0027
+},
+{
+"combo": "2-5-6",
+"units": 1,
+"odds": 40.5,
+"prob": 0.0155,
+"model": 0.0033
+},
+{
+"combo": "2-6-1",
+"units": 1,
+"odds": 94.0,
+"prob": 0.0067,
+"model": 0.0033
+},
+{
+"combo": "2-6-4",
+"units": 1,
+"odds": 170.9,
+"prob": 0.0033,
+"model": 0.0013
+},
+{
+"combo": "2-6-5",
+"units": 1,
+"odds": 86.9,
+"prob": 0.0066,
+"model": 0.0016
+}
+]
+},
+"out_ana": {
+"skip": false,
+"head": null,
+"himo": null,
+"ev": 0.635,
+"hit": 0.071,
+"stake": 1500,
+"scenario": "1コースが崩れる波乱を想定。4号艇(4コース)のまくり差しが決まる展開(この艇が勝つ確率8%)。内と外の間を割って抜ける形",
+"tickets": [
+{
+"combo": "4-1-2",
+"units": 2,
+"odds": 88.2,
+"prob": 0.0077,
+"model": 0.0058
+},
+{
+"combo": "5-2-6",
+"units": 2,
+"odds": 63.1,
+"prob": 0.0103,
+"model": 0.0041
+},
+{
+"combo": "4-1-6",
+"units": 2,
+"odds": 93.2,
+"prob": 0.007,
+"model": 0.004
+},
+{
+"combo": "2-6-1",
+"units": 2,
+"odds": 94.0,
+"prob": 0.0067,
+"model": 0.0033
+},
+{
+"combo": "4-2-1",
+"units": 2,
+"odds": 111.9,
+"prob": 0.0056,
+"model": 0.003
+},
+{
+"combo": "6-1-2",
+"units": 1,
+"odds": 165.6,
+"prob": 0.0038,
+"model": 0.0028
+},
+{
+"combo": "4-5-1",
+"units": 1,
+"odds": 74.1,
+"prob": 0.0083,
+"model": 0.0027
+},
+{
+"combo": "4-2-5",
+"units": 1,
+"odds": 96.6,
+"prob": 0.0063,
+"model": 0.0026
+},
+{
+"combo": "2-4-6",
+"units": 1,
+"odds": 107.9,
+"prob": 0.0056,
+"model": 0.0024
+},
+{
+"combo": "4-5-6",
+"units": 1,
+"odds": 62.7,
+"prob": 0.0096,
+"model": 0.0022
+}
+]
+},
+"e2_top1": {
+"skip": true,
+"bet": "2t"
+},
+"pickbinx": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickura": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickbinc": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickbint": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickgen": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickfav": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickoutfav": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickwin": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickinwin": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"sankabin": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"sankagap": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pick2": {
+"skip": true
+},
+"pickin": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pick2tan": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pickbin": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pick6a": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pick21": {
+"skip": true,
+"bet": "2t",
+"logic": "2026-10-14c"
+},
+"pick21t": {
+"skip": true,
+"logic": "2026-10-14c"
+}
+},
+"odds": [
+null,
+null,
+null,
+88.2,
+29.3,
+165.6,
+18.1,
+28.1,
+null,
+null,
+null,
+null,
+8.3,
+13.1,
+null,
+54.7,
+48.8,
+213.6,
+22.9,
+28.6,
+null,
+93.2,
+36.8,
+115.9,
+null,
+null,
+null,
+111.9,
+38.7,
+210.8,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+96.6,
+87.9,
+271.4,
+null,
+null,
+null,
+183.8,
+63.1,
+188.1,
+26.9,
+55.9,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+15.0,
+55.7,
+null,
+null,
+null,
+null,
+33.7,
+107.9,
+null,
+null,
+null,
+null,
+10.9,
+22.2,
+null,
+74.1,
+76.9,
+293.2,
+null,
+null,
+null,
+101.5,
+114.4,
+371.9,
+17.3,
+54.8,
+null,
+null,
+null,
+null,
+14.4,
+40.5,
+null,
+62.7,
+93.3,
+245.7,
+51.2,
+94.0,
+null,
+168.0,
+51.8,
+116.7,
+null,
+null,
+null,
+234.9,
+65.1,
+167.0,
+69.9,
+170.9,
+null,
+null,
+null,
+null,
+39.1,
+86.9,
+null,
+133.0,
+93.3,
+213.6
+],
+"cond": {
+"g1": "A1",
+"na1": 3,
+"wingap": -0.21,
+"p1": 0.723,
+"head": [
+1
+],
+"pressed": false,
+"stgap": 0.036
+},
+"odds_at": "15:26",
+"stage": "候補",
+"stages": {
+"候補": {
+"t": "15:26:00",
+"mins": 5.0,
+"o3": [
+null,
+null,
+null,
+88.2,
+29.3,
+165.6,
+18.1,
+28.1,
+null,
+null,
+null,
+null,
+8.3,
+13.1,
+null,
+54.7,
+48.8,
+213.6,
+22.9,
+28.6,
+null,
+93.2,
+36.8,
+115.9,
+null,
+null,
+null,
+111.9,
+38.7,
+210.8,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+96.6,
+87.9,
+271.4,
+null,
+null,
+null,
+183.8,
+63.1,
+188.1,
+26.9,
+55.9,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+15.0,
+55.7,
+null,
+null,
+null,
+null,
+33.7,
+107.9,
+null,
+null,
+null,
+null,
+10.9,
+22.2,
+null,
+74.1,
+76.9,
+293.2,
+null,
+null,
+null,
+101.5,
+114.4,
+371.9,
+17.3,
+54.8,
+null,
+null,
+null,
+null,
+14.4,
+40.5,
+null,
+62.7,
+93.3,
+245.7,
+51.2,
+94.0,
+null,
+168.0,
+51.8,
+116.7,
+null,
+null,
+null,
+234.9,
+65.1,
+167.0,
+69.9,
+170.9,
+null,
+null,
+null,
+null,
+39.1,
+86.9,
+null,
+133.0,
+93.3,
+213.6
+],
+"o2": [
+6.3,
+6.4,
+null,
+26.0,
+17.9,
+59.9,
+null,
+null,
+null,
+46.0,
+16.6,
+70.6,
+5.1,
+17.0,
+null,
+null,
+null,
+null,
+5.1,
+10.3,
+null,
+30.4,
+41.2,
+98.9,
+17.2,
+21.9,
+null,
+59.9,
+15.4,
+54.9
+]
+}
+},
+"pred_version": "pre"
 }
 }
