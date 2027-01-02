@@ -8,7 +8,7 @@
 "rtype": "予選",
 "deadline": "15:26",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -556,7 +556,7 @@
 "rtype": "予選",
 "deadline": "15:52",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -1074,7 +1074,7 @@
 "rtype": "予選",
 "deadline": "16:21",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -1638,7 +1638,7 @@
 "rtype": "予選",
 "deadline": "16:50",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -2187,7 +2187,7 @@
 "rtype": "予選",
 "deadline": "17:19",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -2743,7 +2743,7 @@
 "rtype": "ドラドキ目玉",
 "deadline": "17:47",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -3129,7 +3129,7 @@
 "rtype": "ドラドキ3",
 "deadline": "18:15",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -3656,7 +3656,7 @@
 "rtype": "ドラドキ5",
 "deadline": "18:46",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -3845,7 +3845,7 @@
 0.02626,
 0.03983,
 0.01657,
-0.0206,
+0.02059,
 0.05356,
 0.07819,
 0.03253,
@@ -4072,7 +4072,7 @@
 "rtype": "予選",
 "deadline": "19:18",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -4622,7 +4622,7 @@
 "rtype": "予選特別",
 "deadline": "19:49",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -5144,7 +5144,7 @@
 "rtype": "予選特別",
 "deadline": "20:18",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -5599,7 +5599,7 @@
 "rtype": "桐生特選",
 "deadline": "20:45",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -6091,7 +6091,7 @@
 "rtype": "予選",
 "deadline": "10:45",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -6650,7 +6650,7 @@
 "rtype": "予選",
 "deadline": "11:12",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -7207,7 +7207,7 @@
 "rtype": "予選",
 "deadline": "11:39",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -7668,7 +7668,7 @@
 "rtype": "予選",
 "deadline": "12:06",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -8188,7 +8188,7 @@
 "rtype": "ウインウイン",
 "deadline": "12:33",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -8751,7 +8751,7 @@
 "rtype": "予選",
 "deadline": "13:00",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -9312,7 +9312,7 @@
 "rtype": "ウインウイン",
 "deadline": "13:28",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -9703,7 +9703,7 @@
 "rtype": "予選",
 "deadline": "13:57",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -10264,7 +10264,7 @@
 "rtype": "予選",
 "deadline": "14:27",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -10753,7 +10753,7 @@
 "rtype": "予選特別",
 "deadline": "14:57",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -11268,7 +11268,7 @@
 "rtype": "予選特別",
 "deadline": "15:28",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -11757,7 +11757,7 @@
 "rtype": "ウインビー選",
 "deadline": "16:00",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -12213,7 +12213,7 @@
 "rtype": "予選",
 "deadline": "10:30",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -12728,7 +12728,7 @@
 "rtype": "予選",
 "deadline": "10:57",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -13292,7 +13292,7 @@
 "rtype": "予選",
 "deadline": "11:24",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -13853,7 +13853,7 @@
 "rtype": "予選",
 "deadline": "11:52",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -14382,7 +14382,7 @@
 "rtype": "予選",
 "deadline": "12:20",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -14934,7 +14934,7 @@
 "rtype": "予選",
 "deadline": "12:49",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -15497,7 +15497,7 @@
 "rtype": "予選",
 "deadline": "13:19",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -15989,7 +15989,7 @@
 "rtype": "予選",
 "deadline": "13:49",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -16549,7 +16549,7 @@
 "rtype": "予選",
 "deadline": "14:20",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -16976,7 +16976,7 @@
 "rtype": "予選ラリー選",
 "deadline": "14:51",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -17401,7 +17401,7 @@
 "rtype": "予選バディ選",
 "deadline": "15:24",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -17854,7 +17854,7 @@
 "rtype": "予選特別選抜",
 "deadline": "16:00",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -18382,7 +18382,7 @@
 "rtype": "予選",
 "deadline": "10:54",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -18944,7 +18944,7 @@
 "rtype": "予選",
 "deadline": "11:21",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -19508,7 +19508,7 @@
 "rtype": "予選",
 "deadline": "11:48",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -20060,7 +20060,7 @@
 "rtype": "予選",
 "deadline": "12:15",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -20617,7 +20617,7 @@
 "rtype": "東京ベイラン",
 "deadline": "12:42",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -21037,7 +21037,7 @@
 "rtype": "予選",
 "deadline": "13:09",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -21593,7 +21593,7 @@
 "rtype": "予選",
 "deadline": "13:37",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -22078,7 +22078,7 @@
 "rtype": "ベイブレイク",
 "deadline": "14:06",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -22570,7 +22570,7 @@
 "rtype": "予選",
 "deadline": "14:38",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -23059,7 +23059,7 @@
 "rtype": "予選特別",
 "deadline": "15:08",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -23552,7 +23552,7 @@
 "rtype": "東京ベイ選抜",
 "deadline": "15:38",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -24077,7 +24077,7 @@
 "rtype": "新春特別選抜",
 "deadline": "16:10",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -24529,7 +24529,7 @@
 "rtype": "予選",
 "deadline": "10:33",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -25089,7 +25089,7 @@
 "rtype": "予選",
 "deadline": "11:02",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -25646,7 +25646,7 @@
 "rtype": "予選",
 "deadline": "11:32",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -26203,7 +26203,7 @@
 "rtype": "予選",
 "deadline": "12:00",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -26764,7 +26764,7 @@
 "rtype": "予選",
 "deadline": "12:26",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -27220,7 +27220,7 @@
 "rtype": "予選",
 "deadline": "12:52",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -27708,7 +27708,7 @@
 "rtype": "予選",
 "deadline": "13:20",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -28264,7 +28264,7 @@
 "rtype": "予選",
 "deadline": "13:46",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -28755,7 +28755,7 @@
 "rtype": "予選",
 "deadline": "14:18",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -29302,7 +29302,7 @@
 "rtype": "新春選抜戦",
 "deadline": "14:47",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -29852,7 +29852,7 @@
 "rtype": "新春選抜戦",
 "deadline": "15:22",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -30273,7 +30273,7 @@
 "rtype": "多摩川選抜戦",
 "deadline": "15:53",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -30759,7 +30759,7 @@
 "rtype": "一般",
 "deadline": "10:27",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -31321,7 +31321,7 @@
 "rtype": "一般",
 "deadline": "10:52",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -31881,7 +31881,7 @@
 "rtype": "一般",
 "deadline": "11:18",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -32437,7 +32437,7 @@
 "rtype": "一般",
 "deadline": "11:46",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -33004,7 +33004,7 @@
 "rtype": "一般",
 "deadline": "12:18",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -33529,7 +33529,7 @@
 "rtype": "ランチタイム",
 "deadline": "12:47",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -33949,7 +33949,7 @@
 "rtype": "一般",
 "deadline": "13:22",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -34403,7 +34403,7 @@
 "rtype": "一般",
 "deadline": "14:03",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -34824,7 +34824,7 @@
 "rtype": "一般",
 "deadline": "14:35",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -35311,7 +35311,7 @@
 "rtype": "特別選抜戦",
 "deadline": "15:02",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -35704,7 +35704,7 @@
 "rtype": "特別選抜戦",
 "deadline": "15:35",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -36224,7 +36224,7 @@
 "rtype": "優勝戦",
 "deadline": "16:05",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -36786,7 +36786,7 @@
 "rtype": "予選",
 "deadline": "15:17",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -37307,7 +37307,7 @@
 "rtype": "予選",
 "deadline": "15:42",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -37870,7 +37870,7 @@
 "rtype": "予選",
 "deadline": "16:07",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -38429,7 +38429,7 @@
 "rtype": "予選",
 "deadline": "16:32",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -38979,7 +38979,7 @@
 "rtype": "予選",
 "deadline": "17:01",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -39536,7 +39536,7 @@
 "rtype": "予選",
 "deadline": "17:25",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -40026,7 +40026,7 @@
 "rtype": "予選",
 "deadline": "17:52",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -40486,7 +40486,7 @@
 "rtype": "予選",
 "deadline": "18:22",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -41002,7 +41002,7 @@
 "rtype": "予選",
 "deadline": "18:52",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -41459,7 +41459,7 @@
 "rtype": "予選",
 "deadline": "19:24",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -41884,7 +41884,7 @@
 "rtype": "予選特賞",
 "deadline": "20:02",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -42340,7 +42340,7 @@
 "rtype": "予選特選",
 "deadline": "20:31",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -42832,7 +42832,7 @@
 "rtype": "朝トコ小判R",
 "deadline": "10:16",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -43258,7 +43258,7 @@
 "rtype": "予選",
 "deadline": "10:42",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -43786,7 +43786,7 @@
 "rtype": "予選",
 "deadline": "11:08",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -44351,7 +44351,7 @@
 "rtype": "予選",
 "deadline": "11:34",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -44875,7 +44875,7 @@
 "rtype": "三A傑戦",
 "deadline": "12:01",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -45371,7 +45371,7 @@
 "rtype": "昼トコ小判R",
 "deadline": "12:32",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -45830,7 +45830,7 @@
 "rtype": "予選",
 "deadline": "13:00",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -46392,7 +46392,7 @@
 "rtype": "予選",
 "deadline": "13:27",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -46948,7 +46948,7 @@
 "rtype": "予選",
 "deadline": "13:55",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -47444,7 +47444,7 @@
 "rtype": "予選",
 "deadline": "14:28",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -47969,7 +47969,7 @@
 "rtype": "予選",
 "deadline": "15:02",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -48430,7 +48430,7 @@
 "rtype": "予選トコタン",
 "deadline": "15:40",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -48990,7 +48990,7 @@
 "rtype": "ツッキーレー",
 "deadline": "10:29",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -49376,7 +49376,7 @@
 "rtype": "予選",
 "deadline": "10:59",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -49904,7 +49904,7 @@
 "rtype": "予選",
 "deadline": "11:28",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -50459,7 +50459,7 @@
 "rtype": "予選",
 "deadline": "11:55",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -51020,7 +51020,7 @@
 "rtype": "5ールドレー",
 "deadline": "12:22",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -51508,7 +51508,7 @@
 "rtype": "予選",
 "deadline": "12:51",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -52033,7 +52033,7 @@
 "rtype": "予選",
 "deadline": "13:20",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -52226,7 +52226,7 @@
 },
 "tri": [
 0.03415,
-0.04216,
+0.04215,
 0.01613,
 0.00789,
 0.03528,
@@ -52562,7 +52562,7 @@
 "rtype": "予選",
 "deadline": "13:49",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -53020,7 +53020,7 @@
 "rtype": "予選",
 "deadline": "14:23",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -53508,7 +53508,7 @@
 "rtype": "予選",
 "deadline": "14:57",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -53920,7 +53920,7 @@
 "rtype": "新春特選",
 "deadline": "15:34",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -54373,7 +54373,7 @@
 "rtype": "ツッキー選抜",
 "deadline": "16:13",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -54820,7 +54820,7 @@
 "rtype": "みくにあさイ",
 "deadline": "08:47",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -55246,7 +55246,7 @@
 "rtype": "みくにあさガ",
 "deadline": "09:13",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -55699,7 +55699,7 @@
 "rtype": "みくにあさズ",
 "deadline": "09:39",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -56188,7 +56188,7 @@
 "rtype": "みくにあさ推",
 "deadline": "10:05",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -56609,7 +56609,7 @@
 "rtype": "予選",
 "deadline": "10:35",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -57130,7 +57130,7 @@
 "rtype": "予選",
 "deadline": "11:04",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -57688,7 +57688,7 @@
 "rtype": "予選",
 "deadline": "11:35",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -58240,7 +58240,7 @@
 "rtype": "予選",
 "deadline": "12:08",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -58802,7 +58802,7 @@
 "rtype": "予選",
 "deadline": "12:39",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -59363,7 +59363,7 @@
 "rtype": "予選特賞",
 "deadline": "13:11",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -59850,7 +59850,7 @@
 "rtype": "記者特選",
 "deadline": "13:44",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -60336,7 +60336,7 @@
 "rtype": "カニ坊選抜",
 "deadline": "14:21",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -60753,7 +60753,7 @@
 "rtype": "予選",
 "deadline": "10:32",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -61276,7 +61276,7 @@
 "rtype": "予選",
 "deadline": "11:01",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -61694,7 +61694,7 @@
 "rtype": "予選",
 "deadline": "11:28",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -62259,7 +62259,7 @@
 "rtype": "予選",
 "deadline": "11:59",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -62748,7 +62748,7 @@
 "rtype": "予選",
 "deadline": "12:27",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -63266,7 +63266,7 @@
 "rtype": "予選",
 "deadline": "12:56",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -63821,7 +63821,7 @@
 "rtype": "予選",
 "deadline": "13:24",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -64383,7 +64383,7 @@
 "rtype": "予選",
 "deadline": "13:51",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -64880,7 +64880,7 @@
 "rtype": "予選",
 "deadline": "14:23",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -65432,7 +65432,7 @@
 "rtype": "予選特賞",
 "deadline": "14:56",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -65917,7 +65917,7 @@
 "rtype": "予選特選",
 "deadline": "15:23",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -66363,7 +66363,7 @@
 "rtype": "びわこドリー",
 "deadline": "15:58",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -66821,7 +66821,7 @@
 "rtype": "予選",
 "deadline": "11:06",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -67314,7 +67314,7 @@
 "rtype": "予選",
 "deadline": "11:37",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -67872,7 +67872,7 @@
 "rtype": "予選",
 "deadline": "12:05",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -68428,7 +68428,7 @@
 "rtype": "予選",
 "deadline": "12:36",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -68977,7 +68977,7 @@
 "rtype": "住之江ファイ",
 "deadline": "13:06",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -69402,7 +69402,7 @@
 "rtype": "予選",
 "deadline": "13:39",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -69963,7 +69963,7 @@
 "rtype": "予選",
 "deadline": "14:10",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -70524,7 +70524,7 @@
 "rtype": "予選",
 "deadline": "14:41",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -71045,7 +71045,7 @@
 "rtype": "予選特別B戦",
 "deadline": "15:12",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -71572,7 +71572,7 @@
 "rtype": "予選特別B戦",
 "deadline": "15:44",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -72052,7 +72052,7 @@
 "rtype": "予選特別A戦",
 "deadline": "16:15",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -72503,7 +72503,7 @@
 "rtype": "大阪ドリーム",
 "deadline": "16:45",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -73054,7 +73054,7 @@
 "rtype": "予選",
 "deadline": "15:19",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -73542,7 +73542,7 @@
 "rtype": "予選",
 "deadline": "15:48",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -74103,7 +74103,7 @@
 "rtype": "予選",
 "deadline": "16:18",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -74665,7 +74665,7 @@
 "rtype": "予選",
 "deadline": "16:43",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -75229,7 +75229,7 @@
 "rtype": "予選",
 "deadline": "17:11",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -75779,7 +75779,7 @@
 "rtype": "かけうどん6",
 "deadline": "17:36",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -76305,7 +76305,7 @@
 "rtype": "ざるうどん7",
 "deadline": "18:03",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -76824,7 +76824,7 @@
 "rtype": "釜揚げ8",
 "deadline": "18:40",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -77248,7 +77248,7 @@
 "rtype": "予選",
 "deadline": "19:11",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -77635,7 +77635,7 @@
 "rtype": "予選",
 "deadline": "19:42",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -78189,7 +78189,7 @@
 "rtype": "一般選抜",
 "deadline": "20:13",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -78738,7 +78738,7 @@
 "rtype": "一般選抜",
 "deadline": "20:41",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -79227,7 +79227,7 @@
 "rtype": "ファーストB",
 "deadline": "10:15",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -79606,7 +79606,7 @@
 "rtype": "予選",
 "deadline": "10:39",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -80130,7 +80130,7 @@
 "rtype": "予選",
 "deadline": "11:05",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -80686,7 +80686,7 @@
 "rtype": "予選",
 "deadline": "11:31",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -81213,7 +81213,7 @@
 "rtype": "予選",
 "deadline": "11:56",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -81761,7 +81761,7 @@
 "rtype": "予選",
 "deadline": "12:23",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -82324,7 +82324,7 @@
 "rtype": "ランチタイム",
 "deadline": "12:51",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -82718,7 +82718,7 @@
 "rtype": "予選",
 "deadline": "13:17",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -83110,7 +83110,7 @@
 "rtype": "予選",
 "deadline": "13:42",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -83637,7 +83637,7 @@
 "rtype": "予選",
 "deadline": "14:20",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -84190,7 +84190,7 @@
 "rtype": "予選特選",
 "deadline": "14:45",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -84706,7 +84706,7 @@
 "rtype": "ニッカン特選",
 "deadline": "15:15",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -85165,7 +85165,7 @@
 "rtype": "朝トク予選",
 "deadline": "08:35",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -85617,7 +85617,7 @@
 "rtype": "正月選抜",
 "deadline": "09:01",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -86036,7 +86036,7 @@
 "rtype": "決めトク予選",
 "deadline": "09:27",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -86426,7 +86426,7 @@
 "rtype": "ガチトク予選",
 "deadline": "09:53",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -86918,7 +86918,7 @@
 "rtype": "予選",
 "deadline": "10:20",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -87480,7 +87480,7 @@
 "rtype": "予選",
 "deadline": "10:50",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -87737,7 +87737,7 @@
 0.00084,
 0.00179,
 0.00204,
-0.00167,
+0.00168,
 0.00036,
 0.00371,
 0.00242,
@@ -87972,7 +87972,7 @@
 "rtype": "予選",
 "deadline": "11:22",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -88529,7 +88529,7 @@
 "rtype": "予選",
 "deadline": "11:54",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -89083,7 +89083,7 @@
 "rtype": "推しトク予選",
 "deadline": "12:25",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -89637,7 +89637,7 @@
 "rtype": "予選",
 "deadline": "12:58",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -90119,7 +90119,7 @@
 "rtype": "予選",
 "deadline": "13:31",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -90674,7 +90674,7 @@
 "rtype": "正月選抜",
 "deadline": "14:08",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -91125,7 +91125,7 @@
 "rtype": "一般",
 "deadline": "15:21",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -91616,7 +91616,7 @@
 "rtype": "一般",
 "deadline": "15:46",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -92104,7 +92104,7 @@
 "rtype": "一般",
 "deadline": "16:11",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -92662,7 +92662,7 @@
 "rtype": "一般",
 "deadline": "16:38",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -93142,7 +93142,7 @@
 "rtype": "巌流",
 "deadline": "17:06",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -93669,7 +93669,7 @@
 "rtype": "一般",
 "deadline": "17:31",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -94157,7 +94157,7 @@
 "rtype": "ふく~る",
 "deadline": "17:58",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -94614,7 +94614,7 @@
 "rtype": "一般",
 "deadline": "18:28",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -95177,7 +95177,7 @@
 "rtype": "準優勝戦",
 "deadline": "18:58",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -95598,7 +95598,7 @@
 "rtype": "準優勝戦",
 "deadline": "19:36",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -96010,7 +96010,7 @@
 "rtype": "準優勝戦",
 "deadline": "20:08",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -96496,7 +96496,7 @@
 "rtype": "一般",
 "deadline": "20:36",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -96992,7 +96992,7 @@
 "rtype": "サンライズV",
 "deadline": "08:41",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -97415,7 +97415,7 @@
 "rtype": "サンライズW",
 "deadline": "09:07",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -97872,7 +97872,7 @@
 "rtype": "サンライズX",
 "deadline": "09:33",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -98360,7 +98360,7 @@
 "rtype": "サンライズY",
 "deadline": "09:59",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -98772,7 +98772,7 @@
 "rtype": "サンライズZ",
 "deadline": "10:25",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -99150,7 +99150,7 @@
 "rtype": "一般",
 "deadline": "10:56",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -99383,7 +99383,7 @@
 0.00457,
 0.00424,
 0.00273,
-0.00316,
+0.00315,
 0.00422,
 0.00604,
 0.00664,
@@ -99714,7 +99714,7 @@
 "rtype": "一般",
 "deadline": "11:26",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -100203,7 +100203,7 @@
 "rtype": "一般",
 "deadline": "11:58",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -100757,7 +100757,7 @@
 "rtype": "一般",
 "deadline": "12:28",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -101208,7 +101208,7 @@
 "rtype": "特別選抜戦",
 "deadline": "13:03",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -101589,7 +101589,7 @@
 "rtype": "特別選抜戦",
 "deadline": "13:34",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -102009,7 +102009,7 @@
 "rtype": "優勝戦",
 "deadline": "14:13",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -102498,7 +102498,7 @@
 "rtype": "カタメン1予",
 "deadline": "11:15",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -102955,7 +102955,7 @@
 "rtype": "予選",
 "deadline": "11:44",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -103486,7 +103486,7 @@
 "rtype": "カタメン3予",
 "deadline": "12:13",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -104043,7 +104043,7 @@
 "rtype": "予選",
 "deadline": "12:40",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -104529,7 +104529,7 @@
 "rtype": "予選",
 "deadline": "13:07",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -105052,7 +105052,7 @@
 "rtype": "予選",
 "deadline": "13:35",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -105579,7 +105579,7 @@
 "rtype": "予選",
 "deadline": "14:00",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -106101,7 +106101,7 @@
 "rtype": "予選",
 "deadline": "14:25",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -106523,7 +106523,7 @@
 "rtype": "予選",
 "deadline": "15:00",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -106974,7 +106974,7 @@
 "rtype": "予選特賞",
 "deadline": "15:30",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -107423,7 +107423,7 @@
 "rtype": "福岡選抜",
 "deadline": "16:03",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -107876,7 +107876,7 @@
 "rtype": "ドリームレー",
 "deadline": "16:35",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -108368,7 +108368,7 @@
 "rtype": "朝1戦",
 "deadline": "08:53",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -108758,7 +108758,7 @@
 "rtype": "モー2ング戦",
 "deadline": "09:19",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -109316,7 +109316,7 @@
 "rtype": "3ライズ戦",
 "deadline": "09:45",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -109841,7 +109841,7 @@
 "rtype": "一般",
 "deadline": "10:11",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -110361,7 +110361,7 @@
 "rtype": "一般",
 "deadline": "10:41",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -110808,7 +110808,7 @@
 "rtype": "一般",
 "deadline": "11:10",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -111323,7 +111323,7 @@
 "rtype": "一般",
 "deadline": "11:41",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -111818,7 +111818,7 @@
 "rtype": "一般",
 "deadline": "12:11",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -112341,7 +112341,7 @@
 "rtype": "一般",
 "deadline": "12:45",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -112896,7 +112896,7 @@
 "rtype": "特別選抜戦",
 "deadline": "13:14",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -113392,7 +113392,7 @@
 "rtype": "特別選抜戦",
 "deadline": "13:52",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -113625,7 +113625,7 @@
 0.00377,
 0.00357,
 0.00539,
-0.00229,
+0.0023,
 0.00259,
 0.00247,
 0.00337,
@@ -113874,7 +113874,7 @@
 "rtype": "優勝戦",
 "deadline": "14:30",
 "version": "pre",
-"predicted_at": "2027-01-02 21:13",
+"predicted_at": "2027-01-03 00:32",
 "boats": [
 {
 "course": 1,
@@ -114311,6 +114311,5684 @@
 "w": 4,
 "m": "まくり差し",
 "prob": 0.012
+},
+{
+"w": 5,
+"m": "まくり差し",
+"prob": 0.003
+}
+]
+}
+},
+"24-01": {
+"jcd": "24",
+"venue": "大村",
+"race": 1,
+"rtype": "予選",
+"deadline": "17:41",
+"version": "pre",
+"predicted_at": "2027-01-03 00:32",
+"boats": [
+{
+"course": 1,
+"waku": 1,
+"toban": "5011",
+"name": "高木圭大",
+"grade": "B1",
+"age": 29,
+"branch": "長崎",
+"nat_win": 4.12,
+"motor_2r": 33.58
+},
+{
+"course": 2,
+"waku": 2,
+"toban": "3527",
+"name": "中嶋誠一",
+"grade": "B1",
+"age": 55,
+"branch": "長崎",
+"nat_win": 4.48,
+"motor_2r": 36.76
+},
+{
+"course": 3,
+"waku": 3,
+"toban": "3964",
+"name": "宮地博士",
+"grade": "B1",
+"age": 47,
+"branch": "長崎",
+"nat_win": 3.4,
+"motor_2r": 28.89
+},
+{
+"course": 4,
+"waku": 4,
+"toban": "5384",
+"name": "八戸琉楓",
+"grade": "B2",
+"age": 22,
+"branch": "長崎",
+"nat_win": 1.86,
+"motor_2r": 42.24
+},
+{
+"course": 5,
+"waku": 5,
+"toban": "4034",
+"name": "西原明生",
+"grade": "B1",
+"age": 48,
+"branch": "香川",
+"nat_win": 3.92,
+"motor_2r": 33.33
+},
+{
+"course": 6,
+"waku": 6,
+"toban": "4213",
+"name": "重富伸也",
+"grade": "B1",
+"age": 42,
+"branch": "長崎",
+"nat_win": 3.85,
+"motor_2r": 39.17
+}
+],
+"st": [
+0.136,
+0.159,
+0.193,
+0.209,
+0.195,
+0.158
+],
+"fcnt": [
+0,
+0,
+0,
+0,
+0,
+0
+],
+"prob": [
+[
+0.5462,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+0.0461,
+0.2286,
+0.0007
+],
+[
+0.0,
+0.0229,
+0.0128,
+0.0307
+],
+[
+0.0,
+0.012,
+0.0034,
+0.0079
+],
+[
+0.0,
+0.0151,
+0.0021,
+0.0252
+],
+[
+0.0,
+0.023,
+0.0014,
+0.022
+]
+],
+"scene": {
+"pressed": false,
+"nige": 0.546,
+"shu": 1,
+"move": "差し",
+"sub": 5,
+"sub_move": "まくり",
+"roles": {
+"0": "先マイ",
+"1": "差し",
+"5": "まくり"
+},
+"tags": {},
+"late": [
+2,
+3,
+4
+],
+"head": [
+0
+],
+"ren": [
+1,
+5
+],
+"bad": [
+2,
+3,
+4
+],
+"lines": {
+"0": "スリットで並ばれず、先に回れる形",
+"1": "内でじっと差し場を待つ",
+"5": "外から攻めに行く",
+"2": "スリットで遅れ、届かない形",
+"3": "スリットで遅れ、届かない形",
+"4": "スリットで遅れ、届かない形"
+},
+"head_prob": [
+0.546,
+0.275,
+0.066,
+0.023,
+0.042,
+0.046
+],
+"trifecta": [
+[
+0,
+1,
+2,
+0.1235
+],
+[
+0,
+1,
+5,
+0.0861
+],
+[
+0,
+1,
+4,
+0.0785
+]
+]
+},
+"tri": [
+0.11625,
+0.04373,
+0.08298,
+0.06502,
+0.05032,
+0.011,
+0.0201,
+0.01575,
+0.01465,
+0.00655,
+0.00631,
+0.00476,
+0.03041,
+0.01309,
+0.00531,
+0.01027,
+0.02573,
+0.01107,
+0.00433,
+0.00853,
+0.05551,
+0.02339,
+0.04439,
+0.03478,
+0.01845,
+0.00657,
+0.01199,
+0.0094,
+0.00589,
+0.00361,
+0.00383,
+0.00289,
+0.01248,
+0.00744,
+0.00333,
+0.00644,
+0.01057,
+0.00631,
+0.00272,
+0.00536,
+0.00886,
+0.00253,
+0.00481,
+0.00377,
+0.00765,
+0.00412,
+0.00793,
+0.00621,
+0.00102,
+0.00153,
+0.00144,
+0.00108,
+0.00204,
+0.00306,
+0.00107,
+0.00227,
+0.00173,
+0.0026,
+0.00088,
+0.00189,
+0.00239,
+0.00103,
+0.00169,
+0.00138,
+0.00173,
+0.00123,
+0.00193,
+0.00157,
+0.00062,
+0.00078,
+0.00069,
+0.00057,
+0.0011,
+0.00134,
+0.00058,
+0.00131,
+0.0009,
+0.00109,
+0.00047,
+0.00093,
+0.00694,
+0.00237,
+0.00114,
+0.00414,
+0.00526,
+0.00294,
+0.00136,
+0.00495,
+0.00127,
+0.0016,
+0.00036,
+0.00124,
+0.00051,
+0.00061,
+0.00023,
+0.00049,
+0.00242,
+0.00294,
+0.00104,
+0.00049,
+0.00985,
+0.00336,
+0.00131,
+0.00303,
+0.00775,
+0.00433,
+0.00163,
+0.00376,
+0.0018,
+0.00227,
+0.00041,
+0.00091,
+0.00056,
+0.00068,
+0.00025,
+0.00029,
+0.00148,
+0.0018,
+0.00064,
+0.00026
+],
+"scenarios": {
+"list": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.546,
+"lines": [
+"1がスリットを決めて先マイ、そのまま逃げ切り",
+"3の攻めは届かず、2着は2・3の争い"
+],
+"combo": "1-23-325",
+"scene": {
+"pressed": false,
+"shu": 1,
+"move": "差し",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "逃げ",
+"1": "差し",
+"2": "まくり差し"
+},
+"tags": {},
+"head": [
+0
+],
+"ren": [
+1,
+2
+],
+"bad": [
+3,
+5
+]
+}
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.229,
+"lines": [
+"1が先マイを狙うがターンが膨らみ、2が内側を差して先頭へ",
+"1は流れても2着に残す形"
+],
+"combo": "2-13-356",
+"scene": {
+"pressed": true,
+"shu": 1,
+"move": "差し",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "流れる",
+"1": "差し",
+"2": "まくり差し"
+},
+"tags": {},
+"head": [
+1
+],
+"ren": [
+0,
+2
+],
+"bad": [
+3
+]
+}
+},
+{
+"w": 1,
+"m": "まくり",
+"prob": 0.046,
+"lines": [
+"2がスリットで内より出て、そのまままくり",
+"1は抵抗するも流れる",
+"3が2の後ろについて続く"
+],
+"combo": "2-31-563",
+"scene": {
+"pressed": true,
+"shu": 1,
+"move": "まくり",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "叩かれ",
+"1": "まくり",
+"2": "まくり差し"
+},
+"tags": {},
+"head": [
+1
+],
+"ren": [
+2,
+0
+],
+"bad": [
+3
+]
+}
+}
+],
+"heads": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.546
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.275
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.066
+},
+{
+"w": 3,
+"m": "まくり",
+"prob": 0.023
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.042
+},
+{
+"w": 5,
+"m": "まくり",
+"prob": 0.046
+}
+]
+}
+},
+"24-02": {
+"jcd": "24",
+"venue": "大村",
+"race": 2,
+"rtype": "予選",
+"deadline": "18:08",
+"version": "pre",
+"predicted_at": "2027-01-03 00:32",
+"boats": [
+{
+"course": 1,
+"waku": 1,
+"toban": "4919",
+"name": "吉田翔悟",
+"grade": "B1",
+"age": 35,
+"branch": "長崎",
+"nat_win": 4.87,
+"motor_2r": 23.7
+},
+{
+"course": 2,
+"waku": 2,
+"toban": "4241",
+"name": "大串重幸",
+"grade": "A2",
+"age": 41,
+"branch": "長崎",
+"nat_win": 6.03,
+"motor_2r": 39.55
+},
+{
+"course": 3,
+"waku": 3,
+"toban": "3574",
+"name": "大神康司",
+"grade": "A1",
+"age": 54,
+"branch": "福岡",
+"nat_win": 6.0,
+"motor_2r": 29.41
+},
+{
+"course": 4,
+"waku": 4,
+"toban": "4299",
+"name": "中島浩哉",
+"grade": "B1",
+"age": 44,
+"branch": "長崎",
+"nat_win": 5.01,
+"motor_2r": 33.81
+},
+{
+"course": 5,
+"waku": 5,
+"toban": "5370",
+"name": "日隈茜",
+"grade": "B2",
+"age": 24,
+"branch": "福岡",
+"nat_win": 1.51,
+"motor_2r": 22.66
+},
+{
+"course": 6,
+"waku": 6,
+"toban": "5261",
+"name": "岡暢祐",
+"grade": "B1",
+"age": 28,
+"branch": "長崎",
+"nat_win": 4.84,
+"motor_2r": 36.96
+}
+],
+"st": [
+0.125,
+0.172,
+0.142,
+0.133,
+0.173,
+0.216
+],
+"fcnt": [
+0,
+0,
+0,
+0,
+0,
+1
+],
+"prob": [
+[
+0.6094,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+0.0156,
+0.0968,
+0.0003
+],
+[
+0.0,
+0.0855,
+0.0272,
+0.0862
+],
+[
+0.0,
+0.029,
+0.0197,
+0.0186
+],
+[
+0.0,
+0.0007,
+0.0002,
+0.0022
+],
+[
+0.0,
+0.0041,
+0.0006,
+0.0039
+]
+],
+"scene": {
+"pressed": false,
+"nige": 0.609,
+"shu": 2,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "差し",
+"roles": {
+"0": "先マイ",
+"2": "まくり差し",
+"1": "差し"
+},
+"tags": {
+"1": "凹み"
+},
+"late": [
+5
+],
+"head": [
+0
+],
+"ren": [
+2,
+1
+],
+"bad": [
+5
+],
+"lines": {
+"0": "スリットで並ばれず、先に回れる形",
+"2": "外から内側の隙間を突く",
+"1": "内でじっと差し場を待つ",
+"5": "スリットで遅れ、届かない形（F1持ち）"
+},
+"head_prob": [
+0.609,
+0.113,
+0.199,
+0.067,
+0.003,
+0.009
+],
+"trifecta": [
+[
+0,
+2,
+1,
+0.1825
+],
+[
+0,
+1,
+2,
+0.1258
+],
+[
+0,
+2,
+3,
+0.1091
+]
+]
+},
+"tri": [
+0.11678,
+0.05097,
+0.00664,
+0.0194,
+0.12623,
+0.10803,
+0.01356,
+0.03959,
+0.03221,
+0.04857,
+0.00373,
+0.01049,
+0.00256,
+0.00371,
+0.00175,
+0.00087,
+0.00762,
+0.01106,
+0.00501,
+0.00068,
+0.03566,
+0.01742,
+0.00227,
+0.00663,
+0.01697,
+0.01165,
+0.00146,
+0.00427,
+0.00513,
+0.00525,
+0.00044,
+0.00125,
+0.00041,
+0.0004,
+0.00021,
+0.0001,
+0.00122,
+0.0012,
+0.0006,
+8e-05,
+0.03044,
+0.03515,
+0.00465,
+0.01357,
+0.0172,
+0.01971,
+0.00264,
+0.0077,
+0.02016,
+0.01548,
+0.00415,
+0.01167,
+0.00127,
+0.00098,
+0.00139,
+0.00076,
+0.00404,
+0.00312,
+0.00428,
+0.00064,
+0.00806,
+0.01196,
+0.00148,
+0.00459,
+0.00394,
+0.00496,
+0.00059,
+0.00183,
+0.01024,
+0.00669,
+0.00151,
+0.0047,
+0.00059,
+0.00037,
+0.00055,
+0.00037,
+0.00181,
+0.00114,
+0.00167,
+0.00026,
+0.00038,
+0.00043,
+0.00024,
+0.00022,
+0.00019,
+0.00018,
+0.0001,
+9e-05,
+0.00029,
+0.00019,
+0.00017,
+0.00015,
+0.00011,
+7e-05,
+9e-05,
+6e-05,
+6e-05,
+4e-05,
+5e-05,
+3e-05,
+0.00135,
+0.00155,
+0.0007,
+0.00011,
+0.00065,
+0.00064,
+0.00028,
+4e-05,
+0.00107,
+0.0007,
+0.00049,
+8e-05,
+0.00031,
+0.0002,
+0.00024,
+2e-05,
+3e-05,
+2e-05,
+3e-05,
+1e-05
+],
+"scenarios": {
+"list": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.609,
+"lines": [
+"1がスリットを決めて先マイ、そのまま逃げ切り",
+"3の攻めは届かず、2着は3・2の争い"
+],
+"combo": "1-32-324",
+"scene": {
+"pressed": false,
+"shu": 2,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "差し",
+"roles": {
+"0": "逃げ",
+"2": "まくり差し",
+"1": "差し"
+},
+"tags": {},
+"head": [
+0
+],
+"ren": [
+2,
+1
+],
+"bad": [
+4,
+5
+]
+}
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.097,
+"lines": [
+"1が先マイを狙うがターンが膨らみ、2が内側を差して先頭へ",
+"1は流れても2着に残す形"
+],
+"combo": "2-13-341",
+"scene": {
+"pressed": true,
+"shu": 1,
+"move": "差し",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "流れる",
+"1": "差し",
+"2": "まくり差し"
+},
+"tags": {},
+"head": [
+1
+],
+"ren": [
+0,
+2
+],
+"bad": [
+4,
+5
+]
+}
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.086,
+"lines": [
+"2がまくりに行き、1との間が開く",
+"その間を3が割って先頭へ",
+"攻めた2も2着に残る形"
+],
+"combo": "3-12-421",
+"scene": {
+"pressed": true,
+"shu": 2,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "まくり",
+"roles": {
+"0": "膨らむ",
+"2": "まくり差し",
+"1": "まくり"
+},
+"tags": {},
+"head": [
+2
+],
+"ren": [
+0,
+1
+],
+"bad": [
+4,
+5
+]
+}
+},
+{
+"w": 2,
+"m": "まくり",
+"prob": 0.086,
+"lines": [
+"3がスリットで内より出て、そのまままくり",
+"1は抵抗するも流れる、2は叩かれる",
+"4が3の後ろについて続く"
+],
+"combo": "3-41-142",
+"scene": {
+"pressed": true,
+"shu": 2,
+"move": "まくり",
+"sub": 3,
+"sub_move": "まくり差し",
+"roles": {
+"0": "叩かれ",
+"2": "まくり",
+"3": "まくり差し"
+},
+"tags": {},
+"head": [
+2
+],
+"ren": [
+3,
+0
+],
+"bad": [
+4,
+5
+]
+}
+}
+],
+"heads": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.609
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.113
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.199
+},
+{
+"w": 3,
+"m": "まくり",
+"prob": 0.067
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.003
+},
+{
+"w": 5,
+"m": "まくり",
+"prob": 0.009
+}
+]
+}
+},
+"24-03": {
+"jcd": "24",
+"venue": "大村",
+"race": 3,
+"rtype": "予選",
+"deadline": "18:34",
+"version": "pre",
+"predicted_at": "2027-01-03 00:32",
+"boats": [
+{
+"course": 1,
+"waku": 1,
+"toban": "4739",
+"name": "中村晃朋",
+"grade": "A1",
+"age": 35,
+"branch": "香川",
+"nat_win": 6.74,
+"motor_2r": 39.55
+},
+{
+"course": 2,
+"waku": 2,
+"toban": "4603",
+"name": "谷川将太",
+"grade": "B1",
+"age": 38,
+"branch": "長崎",
+"nat_win": 5.81,
+"motor_2r": 30.88
+},
+{
+"course": 3,
+"waku": 3,
+"toban": "4171",
+"name": "榎幸司",
+"grade": "A2",
+"age": 44,
+"branch": "長崎",
+"nat_win": 6.38,
+"motor_2r": 32.82
+},
+{
+"course": 4,
+"waku": 4,
+"toban": "4248",
+"name": "岡本大",
+"grade": "B1",
+"age": 44,
+"branch": "長崎",
+"nat_win": 4.77,
+"motor_2r": 31.91
+},
+{
+"course": 5,
+"waku": 5,
+"toban": "5446",
+"name": "長嶺真李",
+"grade": "B2",
+"age": 24,
+"branch": "福岡",
+"nat_win": 1.12,
+"motor_2r": 47.93
+},
+{
+"course": 6,
+"waku": 6,
+"toban": "4523",
+"name": "中村辰也",
+"grade": "A2",
+"age": 38,
+"branch": "長崎",
+"nat_win": 6.11,
+"motor_2r": 32.61
+}
+],
+"st": [
+0.147,
+0.141,
+0.167,
+0.17,
+0.205,
+0.148
+],
+"fcnt": [
+0,
+0,
+0,
+0,
+0,
+0
+],
+"prob": [
+[
+0.7664,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+0.0145,
+0.0564,
+0.0002
+],
+[
+0.0,
+0.0396,
+0.0188,
+0.0518
+],
+[
+0.0,
+0.0068,
+0.0041,
+0.0132
+],
+[
+0.0,
+0.0015,
+0.0003,
+0.0036
+],
+[
+0.0,
+0.0083,
+0.0011,
+0.0136
+]
+],
+"scene": {
+"pressed": false,
+"nige": 0.766,
+"shu": 2,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "差し",
+"roles": {
+"0": "先マイ",
+"2": "まくり差し",
+"1": "差し"
+},
+"tags": {
+"4": "凹み"
+},
+"late": [
+4
+],
+"head": [
+0
+],
+"ren": [
+2,
+1
+],
+"bad": [
+4
+],
+"lines": {
+"0": "スリットで並ばれず、先に回れる形",
+"2": "外から内側の隙間を突く",
+"1": "内でじっと差し場を待つ",
+"4": "スリットで凹み、展開待ち"
+},
+"head_prob": [
+0.766,
+0.071,
+0.11,
+0.024,
+0.005,
+0.023
+],
+"trifecta": [
+[
+0,
+2,
+1,
+0.2078
+],
+[
+0,
+1,
+2,
+0.1579
+],
+[
+0,
+2,
+3,
+0.0707
+]
+]
+},
+"tri": [
+0.13393,
+0.05198,
+0.01293,
+0.04944,
+0.12899,
+0.09,
+0.02154,
+0.08241,
+0.02804,
+0.03877,
+0.00505,
+0.01861,
+0.00622,
+0.00827,
+0.00346,
+0.00429,
+0.02742,
+0.03649,
+0.01471,
+0.0038,
+0.02313,
+0.01008,
+0.00251,
+0.00959,
+0.00813,
+0.00357,
+0.00085,
+0.00327,
+0.00209,
+0.0015,
+0.00022,
+0.0008,
+0.00047,
+0.00032,
+0.00015,
+0.00019,
+0.00201,
+0.0014,
+0.00063,
+0.00016,
+0.01997,
+0.01815,
+0.00455,
+0.01741,
+0.00854,
+0.00512,
+0.0013,
+0.00497,
+0.00593,
+0.00302,
+0.00122,
+0.00448,
+0.00115,
+0.00059,
+0.00066,
+0.0009,
+0.00547,
+0.00279,
+0.00306,
+0.00087,
+0.00333,
+0.00446,
+0.00099,
+0.0038,
+0.00126,
+0.00094,
+0.0002,
+0.00078,
+0.00237,
+0.00102,
+0.00038,
+0.00147,
+0.00026,
+0.00011,
+0.00015,
+0.00021,
+0.00116,
+0.00048,
+0.00064,
+0.00017,
+0.00075,
+0.00079,
+0.00039,
+0.00091,
+0.00028,
+0.00017,
+8e-05,
+0.00019,
+0.00038,
+0.00016,
+0.00012,
+0.00026,
+0.00012,
+5e-05,
+6e-05,
+8e-05,
+0.0003,
+0.00012,
+0.00014,
+7e-05,
+0.00518,
+0.00546,
+0.0022,
+0.00067,
+0.00182,
+0.00107,
+0.00042,
+0.00013,
+0.00249,
+0.00107,
+0.00061,
+0.00018,
+0.00062,
+0.00026,
+0.00029,
+5e-05,
+0.00018,
+8e-05,
+8e-05,
+3e-05
+],
+"scenarios": {
+"list": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.766,
+"lines": [
+"1がスリットを決めて先マイ、そのまま逃げ切り",
+"3の攻めは届かず、2着は3・2の争い"
+],
+"combo": "1-32-324",
+"scene": {
+"pressed": false,
+"shu": 2,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "差し",
+"roles": {
+"0": "逃げ",
+"2": "まくり差し",
+"1": "差し"
+},
+"tags": {},
+"head": [
+0
+],
+"ren": [
+2,
+1
+],
+"bad": [
+4,
+5
+]
+}
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.056,
+"lines": [
+"1が先マイを狙うがターンが膨らみ、2が内側を差して先頭へ",
+"1は流れても2着に残す形"
+],
+"combo": "2-13-346",
+"scene": {
+"pressed": true,
+"shu": 1,
+"move": "差し",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "流れる",
+"1": "差し",
+"2": "まくり差し"
+},
+"tags": {},
+"head": [
+1
+],
+"ren": [
+0,
+2
+],
+"bad": [
+4
+]
+}
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.052,
+"lines": [
+"2がまくりに行き、1との間が開く",
+"その間を3が割って先頭へ",
+"攻めた2も2着に残る形"
+],
+"combo": "3-12-462",
+"scene": {
+"pressed": true,
+"shu": 2,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "まくり",
+"roles": {
+"0": "膨らむ",
+"2": "まくり差し",
+"1": "まくり"
+},
+"tags": {},
+"head": [
+2
+],
+"ren": [
+0,
+1
+],
+"bad": [
+4
+]
+}
+}
+],
+"heads": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.766
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.071
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.11
+},
+{
+"w": 3,
+"m": "まくり差し",
+"prob": 0.024
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.005
+},
+{
+"w": 5,
+"m": "まくり差し",
+"prob": 0.023
+}
+]
+}
+},
+"24-04": {
+"jcd": "24",
+"venue": "大村",
+"race": 4,
+"rtype": "予選",
+"deadline": "19:03",
+"version": "pre",
+"predicted_at": "2027-01-03 00:32",
+"boats": [
+{
+"course": 1,
+"waku": 1,
+"toban": "4553",
+"name": "坪口竜也",
+"grade": "A2",
+"age": 37,
+"branch": "長崎",
+"nat_win": 5.71,
+"motor_2r": 32.35
+},
+{
+"course": 2,
+"waku": 2,
+"toban": "4020",
+"name": "川上清人",
+"grade": "B1",
+"age": 46,
+"branch": "香川",
+"nat_win": 3.72,
+"motor_2r": 38.76
+},
+{
+"course": 3,
+"waku": 3,
+"toban": "4315",
+"name": "山崎昂介",
+"grade": "B1",
+"age": 42,
+"branch": "長崎",
+"nat_win": 4.8,
+"motor_2r": 53.97
+},
+{
+"course": 4,
+"waku": 4,
+"toban": "4408",
+"name": "仁科さや",
+"grade": "B1",
+"age": 40,
+"branch": "長崎",
+"nat_win": 3.64,
+"motor_2r": 33.86
+},
+{
+"course": 5,
+"waku": 5,
+"toban": "3473",
+"name": "石川真二",
+"grade": "A1",
+"age": 56,
+"branch": "福岡",
+"nat_win": 7.07,
+"motor_2r": 29.17
+},
+{
+"course": 6,
+"waku": 6,
+"toban": "5284",
+"name": "嘉手苅徹",
+"grade": "B2",
+"age": 28,
+"branch": "福岡",
+"nat_win": 4.38,
+"motor_2r": 35.0
+}
+],
+"st": [
+0.14,
+0.185,
+0.158,
+0.192,
+0.17,
+0.174
+],
+"fcnt": [
+0,
+0,
+0,
+0,
+0,
+0
+],
+"prob": [
+[
+0.7106,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+0.0129,
+0.047,
+0.0002
+],
+[
+0.0,
+0.0343,
+0.0137,
+0.0531
+],
+[
+0.0,
+0.0122,
+0.0053,
+0.0126
+],
+[
+0.0,
+0.0312,
+0.0043,
+0.0604
+],
+[
+0.0,
+0.0006,
+0.0003,
+0.0013
+]
+],
+"scene": {
+"pressed": false,
+"nige": 0.711,
+"shu": 4,
+"move": "まくり差し",
+"sub": 2,
+"sub_move": "差し",
+"roles": {
+"0": "先マイ",
+"4": "まくり差し",
+"2": "差し"
+},
+"tags": {
+"1": "凹み",
+"3": "凹み"
+},
+"late": [
+3
+],
+"head": [
+0
+],
+"ren": [
+4,
+2
+],
+"bad": [
+1,
+3
+],
+"lines": {
+"0": "スリットで並ばれず、先に回れる形",
+"4": "外から内側の隙間を突く",
+"2": "内でじっと差し場を待つ",
+"1": "スリットで凹み、展開待ち",
+"3": "スリットで凹み、展開待ち"
+},
+"head_prob": [
+0.711,
+0.06,
+0.101,
+0.03,
+0.096,
+0.002
+],
+"trifecta": [
+[
+0,
+2,
+4,
+0.1264
+],
+[
+0,
+4,
+2,
+0.1231
+],
+[
+0,
+2,
+1,
+0.0791
+]
+]
+},
+"tri": [
+0.06905,
+0.0321,
+0.06262,
+0.01138,
+0.0646,
+0.05309,
+0.09967,
+0.01812,
+0.01989,
+0.02704,
+0.03312,
+0.00579,
+0.06022,
+0.07882,
+0.03954,
+0.01823,
+0.00411,
+0.00538,
+0.0026,
+0.00526,
+0.01246,
+0.0065,
+0.01267,
+0.0023,
+0.00448,
+0.00209,
+0.00393,
+0.00071,
+0.00159,
+0.00103,
+0.00139,
+0.00024,
+0.00454,
+0.00288,
+0.0016,
+0.00074,
+0.00033,
+0.0002,
+0.00011,
+0.00022,
+0.01035,
+0.01123,
+0.02167,
+0.00394,
+0.0044,
+0.00298,
+0.00582,
+0.00106,
+0.00349,
+0.00169,
+0.00604,
+0.00106,
+0.01029,
+0.00498,
+0.00659,
+0.00329,
+0.00065,
+0.00031,
+0.00039,
+0.00086,
+0.00223,
+0.00297,
+0.00592,
+0.0011,
+0.00088,
+0.00062,
+0.00119,
+0.00022,
+0.00169,
+0.00069,
+0.00226,
+0.00042,
+0.00407,
+0.0016,
+0.00211,
+0.00135,
+0.00023,
+9e-05,
+0.00012,
+0.00029,
+0.01704,
+0.01768,
+0.01048,
+0.00919,
+0.00606,
+0.00333,
+0.0019,
+0.00166,
+0.00836,
+0.0034,
+0.00283,
+0.00239,
+0.00362,
+0.00142,
+0.00159,
+0.00103,
+0.00191,
+0.00075,
+0.00081,
+0.00047,
+0.00031,
+0.00032,
+0.00015,
+0.00037,
+0.00011,
+6e-05,
+3e-05,
+7e-05,
+0.00015,
+6e-05,
+4e-05,
+0.0001,
+5e-05,
+2e-05,
+2e-05,
+4e-05,
+0.00019,
+7e-05,
+8e-05,
+4e-05
+],
+"scenarios": {
+"list": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.711,
+"lines": [
+"1がスリットを決めて先マイ、そのまま逃げ切り",
+"5の攻めは届かず、2着は3・5の争い"
+],
+"combo": "1-35-532",
+"scene": {
+"pressed": false,
+"shu": 2,
+"move": "まくり差し",
+"sub": 4,
+"sub_move": "差し",
+"roles": {
+"0": "逃げ",
+"2": "まくり差し",
+"4": "差し"
+},
+"tags": {},
+"head": [
+0
+],
+"ren": [
+2,
+4
+],
+"bad": [
+3,
+5
+]
+}
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.06,
+"lines": [
+"3がまくりに行き、1との間が開く",
+"その間を5が割って先頭へ",
+"攻めた3も2着に残る形"
+],
+"combo": "5-13-321",
+"scene": {
+"pressed": true,
+"shu": 4,
+"move": "まくり差し",
+"sub": 2,
+"sub_move": "まくり",
+"roles": {
+"0": "膨らむ",
+"4": "まくり差し",
+"2": "まくり"
+},
+"tags": {},
+"head": [
+4
+],
+"ren": [
+0,
+2
+],
+"bad": [
+3,
+5
+]
+}
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.053,
+"lines": [
+"2がまくりに行き、1との間が開く",
+"その間を3が割って先頭へ",
+"攻めた2も2着に残る形"
+],
+"combo": "3-12-542",
+"scene": {
+"pressed": true,
+"shu": 2,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "まくり",
+"roles": {
+"0": "膨らむ",
+"2": "まくり差し",
+"1": "まくり"
+},
+"tags": {},
+"head": [
+2
+],
+"ren": [
+0,
+1
+],
+"bad": [
+5
+]
+}
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.047,
+"lines": [
+"1が先マイを狙うがターンが膨らみ、2が内側を差して先頭へ",
+"1は流れても2着に残す形"
+],
+"combo": "2-13-531",
+"scene": {
+"pressed": true,
+"shu": 1,
+"move": "差し",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "流れる",
+"1": "差し",
+"2": "まくり差し"
+},
+"tags": {},
+"head": [
+1
+],
+"ren": [
+0,
+2
+],
+"bad": [
+3,
+5
+]
+}
+}
+],
+"heads": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.711
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.06
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.101
+},
+{
+"w": 3,
+"m": "まくり差し",
+"prob": 0.03
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.096
+},
+{
+"w": 5,
+"m": "まくり差し",
+"prob": 0.002
+}
+]
+}
+},
+"24-05": {
+"jcd": "24",
+"venue": "大村",
+"race": 5,
+"rtype": "予選",
+"deadline": "19:30",
+"version": "pre",
+"predicted_at": "2027-01-03 00:32",
+"boats": [
+{
+"course": 1,
+"waku": 1,
+"toban": "4497",
+"name": "桑原悠",
+"grade": "A1",
+"age": 39,
+"branch": "長崎",
+"nat_win": 6.85,
+"motor_2r": 31.34
+},
+{
+"course": 2,
+"waku": 2,
+"toban": "4164",
+"name": "岩永節也",
+"grade": "B1",
+"age": 44,
+"branch": "長崎",
+"nat_win": 4.54,
+"motor_2r": 28.17
+},
+{
+"course": 3,
+"waku": 3,
+"toban": "5011",
+"name": "高木圭大",
+"grade": "B1",
+"age": 29,
+"branch": "長崎",
+"nat_win": 4.12,
+"motor_2r": 33.58
+},
+{
+"course": 4,
+"waku": 4,
+"toban": "3944",
+"name": "山口裕二",
+"grade": "A1",
+"age": 47,
+"branch": "長崎",
+"nat_win": 6.4,
+"motor_2r": 39.69
+},
+{
+"course": 5,
+"waku": 5,
+"toban": "4112",
+"name": "大久保信",
+"grade": "A2",
+"age": 46,
+"branch": "佐賀",
+"nat_win": 5.46,
+"motor_2r": 33.83
+},
+{
+"course": 6,
+"waku": 6,
+"toban": "3871",
+"name": "池田紫乃",
+"grade": "B1",
+"age": 51,
+"branch": "長崎",
+"nat_win": 4.48,
+"motor_2r": 29.5
+}
+],
+"st": [
+0.114,
+0.166,
+0.148,
+0.151,
+0.176,
+0.197
+],
+"fcnt": [
+0,
+0,
+0,
+0,
+0,
+0
+],
+"prob": [
+[
+0.8661,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+0.0032,
+0.0147,
+0.0001
+],
+[
+0.0,
+0.008,
+0.0028,
+0.0098
+],
+[
+0.0,
+0.0215,
+0.0153,
+0.0376
+],
+[
+0.0,
+0.0013,
+0.0017,
+0.0138
+],
+[
+0.0,
+0.0006,
+0.0003,
+0.0032
+]
+],
+"scene": {
+"pressed": false,
+"nige": 0.866,
+"shu": 3,
+"move": "まくり差し",
+"sub": 4,
+"sub_move": "まくり差し",
+"roles": {
+"0": "先マイ",
+"3": "まくり差し",
+"4": "まくり差し"
+},
+"tags": {
+"1": "凹み"
+},
+"late": [
+1,
+4,
+5
+],
+"head": [
+0
+],
+"ren": [
+3,
+4
+],
+"bad": [
+1,
+5
+],
+"lines": {
+"0": "スリットで並ばれず、先に回れる形",
+"3": "外から内側の隙間を突く",
+"4": "外の動き次第で隙間へ",
+"1": "スリットで凹み、展開待ち",
+"5": "スリットで遅れ、届かない形"
+},
+"head_prob": [
+0.866,
+0.018,
+0.021,
+0.074,
+0.017,
+0.004
+],
+"trifecta": [
+[
+0,
+3,
+2,
+0.1668
+],
+[
+0,
+3,
+1,
+0.1451
+],
+[
+0,
+3,
+4,
+0.1359
+]
+]
+},
+"tri": [
+0.03511,
+0.07481,
+0.03567,
+0.02008,
+0.02704,
+0.07686,
+0.03528,
+0.01986,
+0.08396,
+0.08615,
+0.11822,
+0.06404,
+0.02627,
+0.02594,
+0.05965,
+0.02081,
+0.01071,
+0.01058,
+0.02342,
+0.0116,
+0.00249,
+0.00597,
+0.00284,
+0.0016,
+0.00052,
+0.00035,
+0.00016,
+9e-05,
+0.0015,
+0.00031,
+0.00048,
+0.00026,
+0.00051,
+0.0001,
+0.00026,
+9e-05,
+0.00021,
+4e-05,
+0.0001,
+5e-05,
+0.00156,
+0.00571,
+0.00273,
+0.00154,
+0.00047,
+0.00044,
+0.00021,
+0.00012,
+0.00248,
+0.00048,
+0.0015,
+0.00081,
+0.00074,
+0.00014,
+0.00066,
+0.00025,
+0.0003,
+6e-05,
+0.00026,
+0.00014,
+0.00956,
+0.00967,
+0.02105,
+0.01196,
+0.00228,
+0.00048,
+0.00104,
+0.00059,
+0.00291,
+0.00047,
+0.00131,
+0.00075,
+0.00537,
+0.00084,
+0.00084,
+0.00182,
+0.00199,
+0.00031,
+0.00031,
+0.00084,
+0.00224,
+0.00175,
+0.00484,
+0.00301,
+0.00053,
+9e-05,
+0.00023,
+0.00015,
+0.00049,
+8e-05,
+0.00023,
+0.00014,
+0.00159,
+0.00025,
+0.00021,
+0.00044,
+0.00033,
+5e-05,
+4e-05,
+0.00011,
+0.00064,
+0.0005,
+0.00111,
+0.00066,
+0.00014,
+2e-05,
+5e-05,
+3e-05,
+0.00013,
+2e-05,
+5e-05,
+3e-05,
+0.00034,
+5e-05,
+4e-05,
+8e-05,
+0.00015,
+2e-05,
+2e-05,
+4e-05
+],
+"scenarios": {
+"list": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.866,
+"lines": [
+"1がスリットを決めて先マイ、そのまま逃げ切り",
+"4の攻めは届かず、2着は4・2の争い"
+],
+"combo": "1-42-453",
+"scene": {
+"pressed": false,
+"shu": 3,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "差し",
+"roles": {
+"0": "逃げ",
+"3": "まくり差し",
+"1": "差し"
+},
+"tags": {},
+"head": [
+0
+],
+"ren": [
+3,
+1
+],
+"bad": [
+5
+]
+}
+}
+],
+"heads": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.866
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.018
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.021
+},
+{
+"w": 3,
+"m": "まくり差し",
+"prob": 0.074
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.017
+},
+{
+"w": 5,
+"m": "まくり差し",
+"prob": 0.004
+}
+]
+}
+},
+"24-06": {
+"jcd": "24",
+"venue": "大村",
+"race": 6,
+"rtype": "予選",
+"deadline": "19:56",
+"version": "pre",
+"predicted_at": "2027-01-03 00:32",
+"boats": [
+{
+"course": 1,
+"waku": 1,
+"toban": "4966",
+"name": "田川大貴",
+"grade": "B1",
+"age": 29,
+"branch": "長崎",
+"nat_win": 5.1,
+"motor_2r": 33.59
+},
+{
+"course": 2,
+"waku": 2,
+"toban": "3576",
+"name": "白水勝也",
+"grade": "A1",
+"age": 54,
+"branch": "福岡",
+"nat_win": 6.17,
+"motor_2r": 45.0
+},
+{
+"course": 3,
+"waku": 3,
+"toban": "4213",
+"name": "重富伸也",
+"grade": "B1",
+"age": 42,
+"branch": "長崎",
+"nat_win": 3.85,
+"motor_2r": 39.17
+},
+{
+"course": 4,
+"waku": 4,
+"toban": "4352",
+"name": "下條雄太",
+"grade": "A1",
+"age": 40,
+"branch": "長崎",
+"nat_win": 7.15,
+"motor_2r": 27.91
+},
+{
+"course": 5,
+"waku": 5,
+"toban": "4821",
+"name": "妻鳥晋也",
+"grade": "B1",
+"age": 35,
+"branch": "香川",
+"nat_win": 5.79,
+"motor_2r": 39.1
+},
+{
+"course": 6,
+"waku": 6,
+"toban": "5250",
+"name": "嶋田有里",
+"grade": "B1",
+"age": 24,
+"branch": "長崎",
+"nat_win": 4.86,
+"motor_2r": 34.38
+}
+],
+"st": [
+0.152,
+0.168,
+0.164,
+0.116,
+0.175,
+0.231
+],
+"fcnt": [
+0,
+0,
+0,
+0,
+0,
+1
+],
+"prob": [
+[
+0.5693,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+0.039,
+0.1269,
+0.0004
+],
+[
+0.0,
+0.0172,
+0.0064,
+0.0208
+],
+[
+0.0,
+0.0755,
+0.034,
+0.0741
+],
+[
+0.0,
+0.0072,
+0.0017,
+0.0262
+],
+[
+0.0,
+0.0003,
+0.0002,
+0.0008
+]
+],
+"scene": {
+"pressed": true,
+"nige": 0.569,
+"shu": 1,
+"move": "差し",
+"sub": 3,
+"sub_move": "まくり差し",
+"roles": {
+"0": "流れて残す",
+"1": "差し",
+"3": "まくり差し"
+},
+"tags": {
+"2": "凹み",
+"3": "カド伸び"
+},
+"late": [
+1,
+4,
+5
+],
+"head": [
+1
+],
+"ren": [
+3,
+0
+],
+"bad": [
+2,
+4,
+5
+],
+"lines": {
+"0": "2コースの差しに攻められ、流れても残したい形",
+"1": "内でじっと差し場を待つ",
+"3": "外の動き次第で隙間へ",
+"2": "スリットで凹み、展開待ち",
+"4": "スリットで遅れ、届かない形",
+"5": "スリットで遅れ、届かない形（F1持ち）"
+},
+"head_prob": [
+0.569,
+0.166,
+0.044,
+0.184,
+0.035,
+0.001
+],
+"trifecta": [
+[
+0,
+3,
+1,
+0.1634
+],
+[
+0,
+1,
+3,
+0.1527
+],
+[
+3,
+0,
+1,
+0.0862
+]
+]
+},
+"tri": [
+0.0568,
+0.12826,
+0.05041,
+0.0125,
+0.02934,
+0.03164,
+0.01197,
+0.00297,
+0.09577,
+0.03517,
+0.04216,
+0.01006,
+0.02352,
+0.00831,
+0.02026,
+0.00257,
+0.00301,
+0.00106,
+0.0025,
+0.00102,
+0.01834,
+0.04647,
+0.01826,
+0.00453,
+0.0061,
+0.00814,
+0.00308,
+0.00076,
+0.02213,
+0.00873,
+0.01164,
+0.00278,
+0.0054,
+0.00201,
+0.00543,
+0.00069,
+0.00069,
+0.00025,
+0.00066,
+0.00027,
+0.00434,
+0.00617,
+0.00242,
+0.0006,
+0.00288,
+0.00546,
+0.00217,
+0.00054,
+0.00459,
+0.00479,
+0.00465,
+0.00111,
+0.00099,
+0.00104,
+0.0018,
+0.00025,
+0.00012,
+0.00013,
+0.00022,
+0.0001,
+0.03408,
+0.0122,
+0.02427,
+0.00621,
+0.02035,
+0.00837,
+0.016,
+0.0041,
+0.00681,
+0.00601,
+0.00536,
+0.00139,
+0.0141,
+0.01198,
+0.00426,
+0.00374,
+0.00152,
+0.00129,
+0.00046,
+0.00112,
+0.00635,
+0.00178,
+0.00514,
+0.00122,
+0.00379,
+0.00122,
+0.00339,
+0.00081,
+0.0009,
+0.00079,
+0.00086,
+0.0002,
+0.00345,
+0.00293,
+0.00089,
+0.00076,
+0.00024,
+0.0002,
+6e-05,
+0.00017,
+0.00022,
+6e-05,
+0.00015,
+7e-05,
+0.00013,
+4e-05,
+0.0001,
+5e-05,
+3e-05,
+3e-05,
+2e-05,
+1e-05,
+9e-05,
+8e-05,
+2e-05,
+4e-05,
+3e-05,
+3e-05,
+1e-05,
+2e-05
+],
+"scenarios": {
+"list": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.569,
+"lines": [
+"1がスリットを決めて先マイ、そのまま逃げ切り",
+"4の攻めは届かず、2着は2・4の争い"
+],
+"combo": "1-24-425",
+"scene": {
+"pressed": false,
+"shu": 1,
+"move": "差し",
+"sub": 3,
+"sub_move": "まくり",
+"roles": {
+"0": "逃げ",
+"1": "差し",
+"3": "まくり"
+},
+"tags": {},
+"head": [
+0
+],
+"ren": [
+1,
+3
+],
+"bad": [
+2,
+5
+]
+}
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.127,
+"lines": [
+"1が先マイを狙うがターンが膨らみ、2が内側を差して先頭へ",
+"1は流れても2着に残す形"
+],
+"combo": "2-14-415",
+"scene": {
+"pressed": true,
+"shu": 1,
+"move": "差し",
+"sub": 3,
+"sub_move": "まくり",
+"roles": {
+"0": "流れる",
+"1": "差し",
+"3": "まくり"
+},
+"tags": {},
+"head": [
+1
+],
+"ren": [
+0,
+3
+],
+"bad": [
+2,
+5
+]
+}
+},
+{
+"w": 3,
+"m": "まくり",
+"prob": 0.075,
+"lines": [
+"4がスリットで内より出て、そのまままくり",
+"1は抵抗するも流れる、2・3は叩かれる",
+"5が4の後ろについて続く"
+],
+"combo": "4-51-215",
+"scene": {
+"pressed": true,
+"shu": 3,
+"move": "まくり",
+"sub": 4,
+"sub_move": "まくり差し",
+"roles": {
+"0": "叩かれ",
+"3": "まくり",
+"4": "まくり差し"
+},
+"tags": {},
+"head": [
+3
+],
+"ren": [
+4,
+0
+],
+"bad": [
+2,
+5
+]
+}
+},
+{
+"w": 3,
+"m": "まくり差し",
+"prob": 0.074,
+"lines": [
+"2がまくりに行き、1との間が開く",
+"その間を4が割って先頭へ",
+"攻めた2も2着に残る形"
+],
+"combo": "4-12-521",
+"scene": {
+"pressed": true,
+"shu": 3,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "まくり",
+"roles": {
+"0": "膨らむ",
+"3": "まくり差し",
+"1": "まくり"
+},
+"tags": {},
+"head": [
+3
+],
+"ren": [
+0,
+1
+],
+"bad": [
+2,
+5
+]
+}
+}
+],
+"heads": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.569
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.166
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.044
+},
+{
+"w": 3,
+"m": "まくり",
+"prob": 0.184
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.035
+},
+{
+"w": 5,
+"m": "まくり差し",
+"prob": 0.001
+}
+]
+}
+},
+"24-07": {
+"jcd": "24",
+"venue": "大村",
+"race": 7,
+"rtype": "予選",
+"deadline": "20:25",
+"version": "pre",
+"predicted_at": "2027-01-03 00:32",
+"boats": [
+{
+"course": 1,
+"waku": 1,
+"toban": "4241",
+"name": "大串重幸",
+"grade": "A2",
+"age": 41,
+"branch": "長崎",
+"nat_win": 6.03,
+"motor_2r": 39.55
+},
+{
+"course": 2,
+"waku": 2,
+"toban": "4259",
+"name": "真庭明志",
+"grade": "A2",
+"age": 42,
+"branch": "長崎",
+"nat_win": 5.72,
+"motor_2r": 32.09
+},
+{
+"course": 3,
+"waku": 3,
+"toban": "4034",
+"name": "西原明生",
+"grade": "B1",
+"age": 48,
+"branch": "香川",
+"nat_win": 3.92,
+"motor_2r": 33.33
+},
+{
+"course": 4,
+"waku": 4,
+"toban": "4924",
+"name": "中北涼",
+"grade": "B1",
+"age": 34,
+"branch": "長崎",
+"nat_win": 4.27,
+"motor_2r": 39.84
+},
+{
+"course": 5,
+"waku": 5,
+"toban": "4603",
+"name": "谷川将太",
+"grade": "B1",
+"age": 38,
+"branch": "長崎",
+"nat_win": 5.81,
+"motor_2r": 30.88
+},
+{
+"course": 6,
+"waku": 6,
+"toban": "4004",
+"name": "山本浩輔",
+"grade": "B1",
+"age": 48,
+"branch": "長崎",
+"nat_win": 5.2,
+"motor_2r": 30.94
+}
+],
+"st": [
+0.148,
+0.14,
+0.183,
+0.148,
+0.142,
+0.206
+],
+"fcnt": [
+0,
+0,
+0,
+0,
+0,
+1
+],
+"prob": [
+[
+0.5871,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+0.0479,
+0.1663,
+0.0005
+],
+[
+0.0,
+0.0227,
+0.0058,
+0.0252
+],
+[
+0.0,
+0.0384,
+0.0078,
+0.0193
+],
+[
+0.0,
+0.0186,
+0.0022,
+0.0511
+],
+[
+0.0,
+0.0038,
+0.0006,
+0.0026
+]
+],
+"scene": {
+"pressed": false,
+"nige": 0.587,
+"shu": 1,
+"move": "差し",
+"sub": 4,
+"sub_move": "まくり差し",
+"roles": {
+"0": "先マイ",
+"1": "差し",
+"4": "まくり差し"
+},
+"tags": {
+"2": "凹み",
+"3": "カド伸び"
+},
+"late": [
+5
+],
+"head": [
+0
+],
+"ren": [
+1,
+4
+],
+"bad": [
+2,
+5
+],
+"lines": {
+"0": "スリットで並ばれず、先に回れる形",
+"1": "内でじっと差し場を待つ",
+"4": "外の動き次第で隙間へ",
+"2": "スリットで凹み、展開待ち",
+"3": "カドから伸びる並び",
+"5": "スリットで遅れ、届かない形（F1持ち）"
+},
+"head_prob": [
+0.587,
+0.215,
+0.054,
+0.066,
+0.072,
+0.007
+],
+"trifecta": [
+[
+0,
+1,
+4,
+0.1108
+],
+[
+0,
+1,
+3,
+0.1009
+],
+[
+0,
+1,
+2,
+0.0827
+]
+]
+},
+"tri": [
+0.09876,
+0.07514,
+0.09937,
+0.0384,
+0.04505,
+0.01748,
+0.02225,
+0.0086,
+0.03371,
+0.01322,
+0.01797,
+0.00668,
+0.04653,
+0.01757,
+0.01443,
+0.00958,
+0.01073,
+0.00405,
+0.0032,
+0.0044,
+0.03542,
+0.03024,
+0.03999,
+0.01545,
+0.01145,
+0.00705,
+0.00897,
+0.00347,
+0.00944,
+0.00494,
+0.00746,
+0.00277,
+0.01326,
+0.00676,
+0.00617,
+0.0041,
+0.00301,
+0.00152,
+0.00133,
+0.00183,
+0.00657,
+0.00356,
+0.00471,
+0.00182,
+0.00471,
+0.00431,
+0.00578,
+0.00223,
+0.00184,
+0.00244,
+0.00297,
+0.00111,
+0.00244,
+0.00322,
+0.0021,
+0.00154,
+0.00054,
+0.00071,
+0.00044,
+0.00067,
+0.00764,
+0.00288,
+0.00686,
+0.00279,
+0.00489,
+0.0027,
+0.00616,
+0.00251,
+0.00163,
+0.00183,
+0.00207,
+0.00085,
+0.00582,
+0.0063,
+0.00237,
+0.00384,
+0.00119,
+0.00129,
+0.00049,
+0.00138,
+0.01526,
+0.00457,
+0.00443,
+0.00559,
+0.01018,
+0.00446,
+0.00416,
+0.00526,
+0.00227,
+0.00255,
+0.001,
+0.00122,
+0.0022,
+0.00238,
+0.00077,
+0.00117,
+0.00164,
+0.00177,
+0.00055,
+0.00053,
+0.00146,
+0.00044,
+0.00035,
+0.00056,
+0.00098,
+0.00043,
+0.00033,
+0.00053,
+0.00022,
+0.00024,
+8e-05,
+0.00012,
+0.00017,
+0.00018,
+6e-05,
+0.0001,
+0.00031,
+0.00033,
+0.0001,
+8e-05
+],
+"scenarios": {
+"list": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.587,
+"lines": [
+"1がスリットを決めて先マイ、そのまま逃げ切り",
+"5の攻めは届かず、2着は2・3の争い"
+],
+"combo": "1-23-523",
+"scene": {
+"pressed": false,
+"shu": 1,
+"move": "差し",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "逃げ",
+"1": "差し",
+"2": "まくり差し"
+},
+"tags": {},
+"head": [
+0
+],
+"ren": [
+1,
+2
+],
+"bad": [
+3,
+5
+]
+}
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.166,
+"lines": [
+"1が先マイを狙うがターンが膨らみ、2が内側を差して先頭へ",
+"1は流れても2着に残す形"
+],
+"combo": "2-15-534",
+"scene": {
+"pressed": true,
+"shu": 1,
+"move": "差し",
+"sub": 4,
+"sub_move": "まくり差し",
+"roles": {
+"0": "流れる",
+"1": "差し",
+"4": "まくり差し"
+},
+"tags": {},
+"head": [
+1
+],
+"ren": [
+0,
+4
+],
+"bad": [
+5
+]
+}
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.051,
+"lines": [
+"2がまくりに行き、1との間が開く",
+"その間を5が割って先頭へ",
+"攻めた2も2着に残る形"
+],
+"combo": "5-12-216",
+"scene": {
+"pressed": true,
+"shu": 4,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "まくり",
+"roles": {
+"0": "膨らむ",
+"4": "まくり差し",
+"1": "まくり"
+},
+"tags": {},
+"head": [
+4
+],
+"ren": [
+0,
+1
+],
+"bad": [
+2,
+3
+]
+}
+},
+{
+"w": 1,
+"m": "まくり",
+"prob": 0.048,
+"lines": [
+"2がスリットで内より出て、そのまままくり",
+"1は抵抗するも流れる",
+"3が2の後ろについて続く"
+],
+"combo": "2-35-541",
+"scene": {
+"pressed": true,
+"shu": 1,
+"move": "まくり",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "叩かれ",
+"1": "まくり",
+"2": "まくり差し"
+},
+"tags": {},
+"head": [
+1
+],
+"ren": [
+2,
+4
+],
+"bad": [
+5
+]
+}
+}
+],
+"heads": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.587
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.215
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.054
+},
+{
+"w": 3,
+"m": "まくり",
+"prob": 0.066
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.072
+},
+{
+"w": 5,
+"m": "まくり",
+"prob": 0.007
+}
+]
+}
+},
+"24-08": {
+"jcd": "24",
+"venue": "大村",
+"race": 8,
+"rtype": "予選",
+"deadline": "20:59",
+"version": "pre",
+"predicted_at": "2027-01-03 00:32",
+"boats": [
+{
+"course": 1,
+"waku": 1,
+"toban": "5335",
+"name": "森陽多",
+"grade": "B1",
+"age": 22,
+"branch": "長崎",
+"nat_win": 4.01,
+"motor_2r": 34.53
+},
+{
+"course": 2,
+"waku": 2,
+"toban": "3779",
+"name": "原田幸哉",
+"grade": "A1",
+"age": 51,
+"branch": "長崎",
+"nat_win": 6.52,
+"motor_2r": 40.65
+},
+{
+"course": 3,
+"waku": 3,
+"toban": "4919",
+"name": "吉田翔悟",
+"grade": "B1",
+"age": 35,
+"branch": "長崎",
+"nat_win": 4.87,
+"motor_2r": 23.7
+},
+{
+"course": 4,
+"waku": 4,
+"toban": "4695",
+"name": "尾崎雄二",
+"grade": "A2",
+"age": 41,
+"branch": "長崎",
+"nat_win": 4.95,
+"motor_2r": 29.5
+},
+{
+"course": 5,
+"waku": 5,
+"toban": "4739",
+"name": "中村晃朋",
+"grade": "A1",
+"age": 35,
+"branch": "香川",
+"nat_win": 6.74,
+"motor_2r": 39.55
+},
+{
+"course": 6,
+"waku": 6,
+"toban": "4020",
+"name": "川上清人",
+"grade": "B1",
+"age": 46,
+"branch": "香川",
+"nat_win": 3.72,
+"motor_2r": 38.76
+}
+],
+"st": [
+0.15,
+0.101,
+0.124,
+0.149,
+0.135,
+0.204
+],
+"fcnt": [
+0,
+0,
+0,
+0,
+0,
+0
+],
+"prob": [
+[
+0.2054,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+0.137,
+0.3377,
+0.0015
+],
+[
+0.0,
+0.0235,
+0.0211,
+0.0531
+],
+[
+0.0,
+0.0362,
+0.0253,
+0.0345
+],
+[
+0.0,
+0.0231,
+0.009,
+0.0819
+],
+[
+0.0,
+0.0035,
+0.0009,
+0.0064
+]
+],
+"scene": {
+"pressed": true,
+"nige": 0.205,
+"shu": 1,
+"move": "差し",
+"sub": 4,
+"sub_move": "まくり差し",
+"roles": {
+"0": "流れて残す",
+"1": "差し",
+"4": "まくり差し"
+},
+"tags": {},
+"late": [
+5
+],
+"head": [
+1
+],
+"ren": [
+4,
+0
+],
+"bad": [
+5
+],
+"lines": {
+"0": "2コースの差しに攻められ、流れても残したい形",
+"1": "内でじっと差し場を待つ",
+"4": "外の動き次第で隙間へ",
+"5": "スリットで遅れ、届かない形"
+},
+"head_prob": [
+0.205,
+0.476,
+0.098,
+0.096,
+0.114,
+0.011
+],
+"trifecta": [
+[
+1,
+0,
+4,
+0.0668
+],
+[
+1,
+0,
+2,
+0.0572
+],
+[
+1,
+0,
+3,
+0.0562
+]
+]
+},
+"tri": [
+0.03579,
+0.02776,
+0.03829,
+0.0118,
+0.01585,
+0.00615,
+0.00817,
+0.00252,
+0.01088,
+0.00419,
+0.00605,
+0.0018,
+0.01628,
+0.00603,
+0.00505,
+0.00279,
+0.00285,
+0.00106,
+0.00085,
+0.00122,
+0.03547,
+0.03084,
+0.04253,
+0.01311,
+0.01925,
+0.03782,
+0.0502,
+0.01547,
+0.01478,
+0.02448,
+0.03899,
+0.01157,
+0.02408,
+0.03867,
+0.03571,
+0.01973,
+0.00389,
+0.00619,
+0.0055,
+0.00788,
+0.00476,
+0.00238,
+0.00322,
+0.00099,
+0.00562,
+0.01623,
+0.02228,
+0.00687,
+0.00118,
+0.00555,
+0.00619,
+0.00184,
+0.00169,
+0.008,
+0.00471,
+0.00276,
+0.00027,
+0.0013,
+0.00073,
+0.00111,
+0.0044,
+0.0017,
+0.00368,
+0.00116,
+0.00463,
+0.00914,
+0.01868,
+0.0059,
+0.00146,
+0.00574,
+0.00583,
+0.00186,
+0.00336,
+0.0127,
+0.00482,
+0.00591,
+0.00049,
+0.00185,
+0.00071,
+0.00191,
+0.00897,
+0.00264,
+0.00263,
+0.00266,
+0.01098,
+0.01645,
+0.01583,
+0.01596,
+0.00208,
+0.00816,
+0.00324,
+0.00315,
+0.00191,
+0.00722,
+0.00229,
+0.00284,
+0.001,
+0.00376,
+0.00115,
+0.00113,
+0.00077,
+0.00023,
+0.00018,
+0.00031,
+0.00092,
+0.00138,
+0.00107,
+0.00182,
+0.00018,
+0.00069,
+0.00022,
+0.00036,
+0.00013,
+0.00048,
+0.00015,
+0.00027,
+0.00025,
+0.00093,
+0.00028,
+0.00024
+],
+"scenarios": {
+"list": [
+{
+"w": 1,
+"m": "差し",
+"prob": 0.338,
+"lines": [
+"1が先マイを狙うがターンが膨らみ、2が内側を差して先頭へ",
+"1は流れても2着に残す形"
+],
+"combo": "2-15-534",
+"scene": {
+"pressed": true,
+"shu": 1,
+"move": "差し",
+"sub": 4,
+"sub_move": "まくり差し",
+"roles": {
+"0": "流れる",
+"1": "差し",
+"4": "まくり差し"
+},
+"tags": {},
+"head": [
+1
+],
+"ren": [
+0,
+4
+],
+"bad": [
+5
+]
+}
+},
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.205,
+"lines": [
+"1がスリットを決めて先マイ、そのまま逃げ切り",
+"2の攻めは届かず、2着は2・3の争い"
+],
+"combo": "1-23-532",
+"scene": {
+"pressed": false,
+"shu": 1,
+"move": "差し",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "逃げ",
+"1": "差し",
+"2": "まくり差し"
+},
+"tags": {},
+"head": [
+0
+],
+"ren": [
+1,
+2
+],
+"bad": [
+3,
+5
+]
+}
+},
+{
+"w": 1,
+"m": "まくり",
+"prob": 0.137,
+"lines": [
+"2がスリットで内より出て、そのまままくり",
+"1は抵抗するも流れる",
+"3が2の後ろについて続く"
+],
+"combo": "2-35-543",
+"scene": {
+"pressed": true,
+"shu": 1,
+"move": "まくり",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "叩かれ",
+"1": "まくり",
+"2": "まくり差し"
+},
+"tags": {},
+"head": [
+1
+],
+"ren": [
+2,
+4
+],
+"bad": [
+0,
+5
+]
+}
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.082,
+"lines": [
+"2がまくりに行き、1との間が開く",
+"その間を5が割って先頭へ",
+"攻めた2も2着に残る形"
+],
+"combo": "5-21-264",
+"scene": {
+"pressed": true,
+"shu": 4,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "まくり",
+"roles": {
+"0": "膨らむ",
+"4": "まくり差し",
+"1": "まくり"
+},
+"tags": {},
+"head": [
+4
+],
+"ren": [
+1,
+0
+],
+"bad": [
+2
+]
+}
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.053,
+"lines": [
+"2がまくりに行き、1との間が開く",
+"その間を3が割って先頭へ",
+"攻めた2も2着に残る形"
+],
+"combo": "3-21-542",
+"scene": {
+"pressed": true,
+"shu": 2,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "まくり",
+"roles": {
+"0": "膨らむ",
+"2": "まくり差し",
+"1": "まくり"
+},
+"tags": {},
+"head": [
+2
+],
+"ren": [
+1,
+0
+],
+"bad": [
+5
+]
+}
+}
+],
+"heads": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.205
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.476
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.098
+},
+{
+"w": 3,
+"m": "まくり",
+"prob": 0.096
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.114
+},
+{
+"w": 5,
+"m": "まくり差し",
+"prob": 0.011
+}
+]
+}
+},
+"24-09": {
+"jcd": "24",
+"venue": "大村",
+"race": 9,
+"rtype": "予選",
+"deadline": "21:25",
+"version": "pre",
+"predicted_at": "2027-01-03 00:32",
+"boats": [
+{
+"course": 1,
+"waku": 1,
+"toban": "5384",
+"name": "八戸琉楓",
+"grade": "B2",
+"age": 22,
+"branch": "長崎",
+"nat_win": 1.86,
+"motor_2r": 42.24
+},
+{
+"course": 2,
+"waku": 2,
+"toban": "4822",
+"name": "百武翔",
+"grade": "A2",
+"age": 34,
+"branch": "佐賀",
+"nat_win": 6.26,
+"motor_2r": 28.89
+},
+{
+"course": 3,
+"waku": 3,
+"toban": "3473",
+"name": "石川真二",
+"grade": "A1",
+"age": 56,
+"branch": "福岡",
+"nat_win": 7.07,
+"motor_2r": 29.17
+},
+{
+"course": 4,
+"waku": 4,
+"toban": "5457",
+"name": "山田陽翔",
+"grade": "B2",
+"age": 20,
+"branch": "長崎",
+"nat_win": 1.37,
+"motor_2r": 37.5
+},
+{
+"course": 5,
+"waku": 5,
+"toban": "3574",
+"name": "大神康司",
+"grade": "A1",
+"age": 54,
+"branch": "福岡",
+"nat_win": 6.0,
+"motor_2r": 29.41
+},
+{
+"course": 6,
+"waku": 6,
+"toban": "4248",
+"name": "岡本大",
+"grade": "B1",
+"age": 44,
+"branch": "長崎",
+"nat_win": 4.77,
+"motor_2r": 31.91
+}
+],
+"st": [
+0.18,
+0.169,
+0.16,
+0.189,
+0.195,
+0.195
+],
+"fcnt": [
+0,
+0,
+0,
+0,
+0,
+0
+],
+"prob": [
+[
+0.2404,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+0.0217,
+0.2107,
+0.0008
+],
+[
+0.0,
+0.0943,
+0.0932,
+0.2006
+],
+[
+0.0,
+0.0203,
+0.0078,
+0.011
+],
+[
+0.0,
+0.015,
+0.0063,
+0.0663
+],
+[
+0.0,
+0.003,
+0.0017,
+0.0069
+]
+],
+"scene": {
+"pressed": true,
+"nige": 0.24,
+"shu": 2,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "差し",
+"roles": {
+"0": "流れて残す",
+"2": "まくり差し",
+"1": "差し"
+},
+"tags": {},
+"late": [],
+"head": [
+2
+],
+"ren": [
+1,
+0
+],
+"bad": [],
+"lines": {
+"0": "3コースのまくり差しに攻められ、流れても残したい形",
+"2": "外から内側の隙間を突く",
+"1": "内でじっと差し場を待つ"
+},
+"head_prob": [
+0.24,
+0.233,
+0.388,
+0.039,
+0.088,
+0.012
+],
+"trifecta": [
+[
+2,
+0,
+1,
+0.0957
+],
+[
+2,
+1,
+0,
+0.0939
+],
+[
+0,
+2,
+1,
+0.0771
+]
+]
+},
+"tri": [
+0.04397,
+0.00603,
+0.01699,
+0.00744,
+0.04759,
+0.01354,
+0.03671,
+0.01607,
+0.00315,
+0.00502,
+0.00262,
+0.0011,
+0.01005,
+0.01543,
+0.00228,
+0.00366,
+0.00257,
+0.00395,
+0.00056,
+0.00165,
+0.03079,
+0.00472,
+0.01329,
+0.00582,
+0.02501,
+0.01927,
+0.05226,
+0.02288,
+0.00173,
+0.00655,
+0.0037,
+0.00156,
+0.00579,
+0.02113,
+0.00339,
+0.00543,
+0.00145,
+0.00528,
+0.00081,
+0.00238,
+0.0244,
+0.00865,
+0.02396,
+0.01049,
+0.02131,
+0.0294,
+0.08263,
+0.03617,
+0.00329,
+0.01045,
+0.01691,
+0.00713,
+0.01138,
+0.03624,
+0.01523,
+0.02586,
+0.00261,
+0.00835,
+0.00334,
+0.01034,
+0.00083,
+0.00129,
+0.00111,
+0.00051,
+0.00057,
+0.00302,
+0.00249,
+0.00114,
+0.0015,
+0.00392,
+0.00637,
+0.00294,
+0.00106,
+0.00267,
+0.00412,
+0.00281,
+0.00024,
+0.0006,
+0.00094,
+0.00099,
+0.0043,
+0.00524,
+0.00093,
+0.00271,
+0.00322,
+0.01333,
+0.00227,
+0.00663,
+0.00584,
+0.01526,
+0.00444,
+0.01246,
+0.00054,
+0.00136,
+0.00178,
+0.00113,
+0.00085,
+0.00213,
+0.0027,
+0.00047,
+0.00054,
+0.00066,
+9e-05,
+0.00033,
+0.00041,
+0.00168,
+0.00023,
+0.00081,
+0.00074,
+0.00194,
+0.00045,
+0.00154,
+5e-05,
+0.00014,
+0.00018,
+0.00012,
+0.00023,
+0.00058,
+0.00073,
+0.00011
+],
+"scenarios": {
+"list": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.24,
+"lines": [
+"1がスリットを決めて先マイ、そのまま逃げ切り",
+"3の攻めは届かず、2着は3・2の争い"
+],
+"combo": "1-32-325",
+"scene": {
+"pressed": false,
+"shu": 2,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "差し",
+"roles": {
+"0": "逃げ",
+"2": "まくり差し",
+"1": "差し"
+},
+"tags": {},
+"head": [
+0
+],
+"ren": [
+2,
+1
+],
+"bad": [
+3,
+5
+]
+}
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.211,
+"lines": [
+"1が先マイを狙うがターンが膨らみ、2が内側を差して先頭へ",
+"1は流れて後退"
+],
+"combo": "2-31-531",
+"scene": {
+"pressed": true,
+"shu": 1,
+"move": "差し",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "流れる",
+"1": "差し",
+"2": "まくり差し"
+},
+"tags": {},
+"head": [
+1
+],
+"ren": [
+2,
+0
+],
+"bad": [
+3,
+5
+]
+}
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.201,
+"lines": [
+"2がまくりに行き、1との間が開く",
+"その間を3が割って先頭へ",
+"攻めた2も2着に残る形"
+],
+"combo": "3-21-562",
+"scene": {
+"pressed": true,
+"shu": 2,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "まくり",
+"roles": {
+"0": "膨らむ",
+"2": "まくり差し",
+"1": "まくり"
+},
+"tags": {},
+"head": [
+2
+],
+"ren": [
+1,
+0
+],
+"bad": [
+3
+]
+}
+},
+{
+"w": 2,
+"m": "まくり",
+"prob": 0.094,
+"lines": [
+"3がスリットで内より出て、そのまままくり",
+"1は抵抗するも流れる、2は叩かれる"
+],
+"combo": "3-52-526",
+"scene": {
+"pressed": true,
+"shu": 2,
+"move": "まくり",
+"sub": 4,
+"sub_move": "まくり差し",
+"roles": {
+"0": "叩かれ",
+"2": "まくり",
+"4": "まくり差し"
+},
+"tags": {},
+"head": [
+2
+],
+"ren": [
+4,
+1
+],
+"bad": [
+0,
+3
+]
+}
+},
+{
+"w": 2,
+"m": "差し",
+"prob": 0.093,
+"lines": [
+"1が先マイを狙うがターンが膨らみ、3が内側を差して先頭へ",
+"1は流れて後退"
+],
+"combo": "3-25-526",
+"scene": {
+"pressed": true,
+"shu": 2,
+"move": "差し",
+"sub": 1,
+"sub_move": "差し",
+"roles": {
+"0": "流れる",
+"2": "差し",
+"1": "差し"
+},
+"tags": {},
+"head": [
+2
+],
+"ren": [
+1,
+4
+],
+"bad": [
+0,
+3
+]
+}
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.066,
+"lines": [
+"3がまくりに行き、1との間が開く",
+"その間を5が割って先頭へ",
+"攻めた3も2着に残る形"
+],
+"combo": "5-32-623",
+"scene": {
+"pressed": true,
+"shu": 4,
+"move": "まくり差し",
+"sub": 2,
+"sub_move": "まくり",
+"roles": {
+"0": "膨らむ",
+"4": "まくり差し",
+"2": "まくり"
+},
+"tags": {},
+"head": [
+4
+],
+"ren": [
+2,
+1
+],
+"bad": [
+0,
+3
+]
+}
+}
+],
+"heads": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.24
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.233
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.388
+},
+{
+"w": 3,
+"m": "まくり",
+"prob": 0.039
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.088
+},
+{
+"w": 5,
+"m": "まくり差し",
+"prob": 0.012
+}
+]
+}
+},
+"24-10": {
+"jcd": "24",
+"venue": "大村",
+"race": 10,
+"rtype": "予選特選",
+"deadline": "21:51",
+"version": "pre",
+"predicted_at": "2027-01-03 00:32",
+"boats": [
+{
+"course": 1,
+"waku": 1,
+"toban": "3944",
+"name": "山口裕二",
+"grade": "A1",
+"age": 47,
+"branch": "長崎",
+"nat_win": 6.4,
+"motor_2r": 39.69
+},
+{
+"course": 2,
+"waku": 2,
+"toban": "4523",
+"name": "中村辰也",
+"grade": "A2",
+"age": 38,
+"branch": "長崎",
+"nat_win": 6.11,
+"motor_2r": 32.61
+},
+{
+"course": 3,
+"waku": 3,
+"toban": "3777",
+"name": "樋口亮",
+"grade": "A2",
+"age": 51,
+"branch": "長崎",
+"nat_win": 5.06,
+"motor_2r": 39.39
+},
+{
+"course": 4,
+"waku": 4,
+"toban": "3906",
+"name": "飯山晃三",
+"grade": "B1",
+"age": 49,
+"branch": "長崎",
+"nat_win": 3.83,
+"motor_2r": 42.31
+},
+{
+"course": 5,
+"waku": 5,
+"toban": "3576",
+"name": "白水勝也",
+"grade": "A1",
+"age": 54,
+"branch": "福岡",
+"nat_win": 6.17,
+"motor_2r": 45.0
+},
+{
+"course": 6,
+"waku": 6,
+"toban": "4315",
+"name": "山崎昂介",
+"grade": "B1",
+"age": 42,
+"branch": "長崎",
+"nat_win": 4.8,
+"motor_2r": 53.97
+}
+],
+"st": [
+0.158,
+0.137,
+0.162,
+0.194,
+0.159,
+0.193
+],
+"fcnt": [
+0,
+0,
+0,
+0,
+0,
+0
+],
+"prob": [
+[
+0.6562,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+0.0441,
+0.0994,
+0.0003
+],
+[
+0.0,
+0.0337,
+0.0148,
+0.0471
+],
+[
+0.0,
+0.0121,
+0.0058,
+0.0095
+],
+[
+0.0,
+0.0134,
+0.0052,
+0.0491
+],
+[
+0.0,
+0.001,
+0.0007,
+0.0076
+]
+],
+"scene": {
+"pressed": false,
+"nige": 0.656,
+"shu": 1,
+"move": "差し",
+"sub": 4,
+"sub_move": "まくり差し",
+"roles": {
+"0": "先マイ",
+"1": "差し",
+"4": "まくり差し"
+},
+"tags": {
+"3": "凹み"
+},
+"late": [
+3,
+5
+],
+"head": [
+0
+],
+"ren": [
+1,
+4
+],
+"bad": [
+3,
+5
+],
+"lines": {
+"0": "やや並ばれるが、先マイは狙える形",
+"1": "内でじっと差し場を待つ",
+"4": "外の動き次第で隙間へ",
+"3": "スリットで凹み、展開待ち",
+"5": "スリットで遅れ、届かない形"
+},
+"head_prob": [
+0.656,
+0.144,
+0.096,
+0.027,
+0.068,
+0.009
+],
+"trifecta": [
+[
+0,
+1,
+2,
+0.1312
+],
+[
+0,
+2,
+1,
+0.1057
+],
+[
+0,
+1,
+4,
+0.0928
+]
+]
+},
+"tri": [
+0.10143,
+0.04903,
+0.08098,
+0.03403,
+0.06915,
+0.03272,
+0.05203,
+0.02186,
+0.02201,
+0.01657,
+0.01787,
+0.00723,
+0.04851,
+0.03516,
+0.01834,
+0.01655,
+0.01205,
+0.00873,
+0.00439,
+0.00753,
+0.02733,
+0.01486,
+0.02455,
+0.01032,
+0.01135,
+0.00562,
+0.00894,
+0.00376,
+0.00399,
+0.0026,
+0.00313,
+0.00127,
+0.00872,
+0.00555,
+0.00324,
+0.00293,
+0.00218,
+0.00137,
+0.00077,
+0.00132,
+0.01271,
+0.00794,
+0.01307,
+0.00549,
+0.00756,
+0.00472,
+0.00787,
+0.00331,
+0.00281,
+0.0022,
+0.0039,
+0.00158,
+0.00593,
+0.00464,
+0.00355,
+0.0035,
+0.00142,
+0.00111,
+0.00081,
+0.00152,
+0.00287,
+0.00213,
+0.00365,
+0.00158,
+0.00151,
+0.00096,
+0.00159,
+0.00069,
+0.00133,
+0.00088,
+0.00138,
+0.00061,
+0.00243,
+0.00154,
+0.00113,
+0.00148,
+0.00055,
+0.00035,
+0.00026,
+0.00054,
+0.01323,
+0.0076,
+0.00474,
+0.0078,
+0.00683,
+0.00336,
+0.00202,
+0.00332,
+0.00404,
+0.00266,
+0.00129,
+0.00204,
+0.00176,
+0.00112,
+0.00069,
+0.00087,
+0.0019,
+0.00121,
+0.00072,
+0.00044,
+0.00179,
+0.00103,
+0.00052,
+0.00106,
+0.00092,
+0.00045,
+0.00022,
+0.00045,
+0.00055,
+0.00036,
+0.00014,
+0.00028,
+0.00019,
+0.00012,
+7e-05,
+0.0001,
+0.00049,
+0.00031,
+0.00018,
+0.0001
+],
+"scenarios": {
+"list": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.656,
+"lines": [
+"1がスリットを決めて先マイ、そのまま逃げ切り",
+"3の攻めは届かず、2着は2・3の争い"
+],
+"combo": "1-23-352",
+"scene": {
+"pressed": false,
+"shu": 1,
+"move": "差し",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "逃げ",
+"1": "差し",
+"2": "まくり差し"
+},
+"tags": {},
+"head": [
+0
+],
+"ren": [
+1,
+2
+],
+"bad": [
+3,
+5
+]
+}
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.099,
+"lines": [
+"1が先マイを狙うがターンが膨らみ、2が内側を差して先頭へ",
+"1は流れても2着に残す形"
+],
+"combo": "2-13-351",
+"scene": {
+"pressed": true,
+"shu": 1,
+"move": "差し",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "流れる",
+"1": "差し",
+"2": "まくり差し"
+},
+"tags": {},
+"head": [
+1
+],
+"ren": [
+0,
+2
+],
+"bad": [
+3,
+5
+]
+}
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.049,
+"lines": [
+"2がまくりに行き、1との間が開く",
+"その間を5が割って先頭へ",
+"攻めた2も2着に残る形"
+],
+"combo": "5-12-261",
+"scene": {
+"pressed": true,
+"shu": 4,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "まくり",
+"roles": {
+"0": "膨らむ",
+"4": "まくり差し",
+"1": "まくり"
+},
+"tags": {},
+"head": [
+4
+],
+"ren": [
+0,
+1
+],
+"bad": [
+2,
+3
+]
+}
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.047,
+"lines": [
+"2がまくりに行き、1との間が開く",
+"その間を3が割って先頭へ",
+"攻めた2も2着に残る形"
+],
+"combo": "3-12-524",
+"scene": {
+"pressed": true,
+"shu": 2,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "まくり",
+"roles": {
+"0": "膨らむ",
+"2": "まくり差し",
+"1": "まくり"
+},
+"tags": {},
+"head": [
+2
+],
+"ren": [
+0,
+1
+],
+"bad": [
+5
+]
+}
+},
+{
+"w": 1,
+"m": "まくり",
+"prob": 0.044,
+"lines": [
+"2がスリットで内より出て、そのまままくり",
+"1は抵抗するも流れる",
+"3が2の後ろについて続く"
+],
+"combo": "2-35-513",
+"scene": {
+"pressed": true,
+"shu": 1,
+"move": "まくり",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "叩かれ",
+"1": "まくり",
+"2": "まくり差し"
+},
+"tags": {},
+"head": [
+1
+],
+"ren": [
+2,
+4
+],
+"bad": [
+3,
+5
+]
+}
+}
+],
+"heads": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.656
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.144
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.096
+},
+{
+"w": 3,
+"m": "まくり",
+"prob": 0.027
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.068
+},
+{
+"w": 5,
+"m": "まくり差し",
+"prob": 0.009
+}
+]
+}
+},
+"24-11": {
+"jcd": "24",
+"venue": "大村",
+"race": 11,
+"rtype": "予選特選",
+"deadline": "22:16",
+"version": "pre",
+"predicted_at": "2027-01-03 00:32",
+"boats": [
+{
+"course": 1,
+"waku": 1,
+"toban": "4352",
+"name": "下條雄太",
+"grade": "A1",
+"age": 40,
+"branch": "長崎",
+"nat_win": 7.15,
+"motor_2r": 27.91
+},
+{
+"course": 2,
+"waku": 2,
+"toban": "4299",
+"name": "中島浩哉",
+"grade": "B1",
+"age": 44,
+"branch": "長崎",
+"nat_win": 5.01,
+"motor_2r": 33.81
+},
+{
+"course": 3,
+"waku": 3,
+"toban": "4112",
+"name": "大久保信",
+"grade": "A2",
+"age": 46,
+"branch": "佐賀",
+"nat_win": 5.46,
+"motor_2r": 33.83
+},
+{
+"course": 4,
+"waku": 4,
+"toban": "4553",
+"name": "坪口竜也",
+"grade": "A2",
+"age": 37,
+"branch": "長崎",
+"nat_win": 5.71,
+"motor_2r": 32.35
+},
+{
+"course": 5,
+"waku": 5,
+"toban": "4171",
+"name": "榎幸司",
+"grade": "A2",
+"age": 44,
+"branch": "長崎",
+"nat_win": 6.38,
+"motor_2r": 32.82
+},
+{
+"course": 6,
+"waku": 6,
+"toban": "3964",
+"name": "宮地博士",
+"grade": "B1",
+"age": 47,
+"branch": "長崎",
+"nat_win": 3.4,
+"motor_2r": 28.89
+}
+],
+"st": [
+0.106,
+0.14,
+0.17,
+0.157,
+0.182,
+0.219
+],
+"fcnt": [
+0,
+0,
+0,
+0,
+0,
+0
+],
+"prob": [
+[
+0.8194,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+0.0057,
+0.0357,
+0.0001
+],
+[
+0.0,
+0.0177,
+0.0106,
+0.0295
+],
+[
+0.0,
+0.0149,
+0.0116,
+0.0184
+],
+[
+0.0,
+0.0048,
+0.0029,
+0.0271
+],
+[
+0.0,
+0.0003,
+0.0004,
+0.0008
+]
+],
+"scene": {
+"pressed": false,
+"nige": 0.819,
+"shu": 1,
+"move": "差し",
+"sub": 2,
+"sub_move": "まくり差し",
+"roles": {
+"0": "先マイ",
+"1": "差し",
+"2": "まくり差し"
+},
+"tags": {},
+"late": [
+2,
+3,
+4,
+5
+],
+"head": [
+0
+],
+"ren": [
+1,
+2
+],
+"bad": [
+3,
+4,
+5
+],
+"lines": {
+"0": "スリットで並ばれず、先に回れる形",
+"1": "内でじっと差し場を待つ",
+"2": "外の動き次第で隙間へ",
+"3": "スリットで遅れ、届かない形",
+"4": "スリットで遅れ、届かない形",
+"5": "スリットで遅れ、届かない形"
+},
+"head_prob": [
+0.819,
+0.042,
+0.058,
+0.045,
+0.035,
+0.002
+],
+"trifecta": [
+[
+0,
+2,
+3,
+0.0961
+],
+[
+0,
+2,
+1,
+0.0887
+],
+[
+0,
+3,
+2,
+0.0869
+]
+]
+},
+"tri": [
+0.07203,
+0.06583,
+0.06222,
+0.01428,
+0.06123,
+0.08391,
+0.07634,
+0.01752,
+0.04887,
+0.05635,
+0.06575,
+0.01452,
+0.0453,
+0.05029,
+0.0496,
+0.01399,
+0.00508,
+0.00564,
+0.00536,
+0.00526,
+0.00895,
+0.00917,
+0.00866,
+0.00199,
+0.00231,
+0.00121,
+0.0011,
+0.00025,
+0.00203,
+0.00076,
+0.00098,
+0.00022,
+0.00183,
+0.00066,
+0.00072,
+0.0002,
+0.00022,
+8e-05,
+8e-05,
+8e-05,
+0.00684,
+0.01174,
+0.01105,
+0.00254,
+0.00254,
+0.00197,
+0.00188,
+0.00043,
+0.00393,
+0.00137,
+0.0039,
+0.00086,
+0.00335,
+0.00117,
+0.0025,
+0.00077,
+0.00037,
+0.00013,
+0.00026,
+0.00028,
+0.00543,
+0.00624,
+0.01111,
+0.00261,
+0.00175,
+0.00076,
+0.00132,
+0.00031,
+0.00279,
+0.00081,
+0.00206,
+0.00049,
+0.00449,
+0.00126,
+0.00142,
+0.00107,
+0.00044,
+0.00012,
+0.00014,
+0.00032,
+0.00656,
+0.00577,
+0.00681,
+0.00349,
+0.00193,
+0.00064,
+0.00073,
+0.00037,
+0.0021,
+0.00061,
+0.00086,
+0.00042,
+0.00216,
+0.00061,
+0.00058,
+0.00043,
+0.00039,
+0.00011,
+0.0001,
+0.00012,
+0.00025,
+0.00022,
+0.00021,
+0.00025,
+8e-05,
+3e-05,
+2e-05,
+3e-05,
+8e-05,
+2e-05,
+3e-05,
+3e-05,
+7e-05,
+2e-05,
+2e-05,
+3e-05,
+8e-05,
+2e-05,
+2e-05,
+2e-05
+],
+"scenarios": {
+"list": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.819,
+"lines": [
+"1がスリットを決めて先マイ、そのまま逃げ切り",
+"3の攻めは届かず、2着は3・2の争い"
+],
+"combo": "1-32-543",
+"scene": {
+"pressed": false,
+"shu": 2,
+"move": "まくり差し",
+"sub": 1,
+"sub_move": "差し",
+"roles": {
+"0": "逃げ",
+"2": "まくり差し",
+"1": "差し"
+},
+"tags": {},
+"head": [
+0
+],
+"ren": [
+2,
+1
+],
+"bad": [
+5
+]
+}
+}
+],
+"heads": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.819
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.042
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.058
+},
+{
+"w": 3,
+"m": "まくり差し",
+"prob": 0.045
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.035
+},
+{
+"w": 5,
+"m": "まくり差し",
+"prob": 0.002
+}
+]
+}
+},
+"24-12": {
+"jcd": "24",
+"venue": "大村",
+"race": 12,
+"rtype": "一般",
+"deadline": "22:41",
+"version": "pre",
+"predicted_at": "2027-01-03 00:32",
+"boats": [
+{
+"course": 1,
+"waku": 1,
+"toban": "3871",
+"name": "池田紫乃",
+"grade": "B1",
+"age": 51,
+"branch": "長崎",
+"nat_win": 4.48,
+"motor_2r": 29.5
+},
+{
+"course": 2,
+"waku": 2,
+"toban": "4408",
+"name": "仁科さや",
+"grade": "B1",
+"age": 40,
+"branch": "長崎",
+"nat_win": 3.64,
+"motor_2r": 33.86
+},
+{
+"course": 3,
+"waku": 3,
+"toban": "5370",
+"name": "日隈茜",
+"grade": "B2",
+"age": 24,
+"branch": "福岡",
+"nat_win": 1.51,
+"motor_2r": 22.66
+},
+{
+"course": 4,
+"waku": 4,
+"toban": "5335",
+"name": "森陽多",
+"grade": "B1",
+"age": 22,
+"branch": "長崎",
+"nat_win": 4.01,
+"motor_2r": 34.53
+},
+{
+"course": 5,
+"waku": 5,
+"toban": "4924",
+"name": "中北涼",
+"grade": "B1",
+"age": 34,
+"branch": "長崎",
+"nat_win": 4.27,
+"motor_2r": 39.84
+},
+{
+"course": 6,
+"waku": 6,
+"toban": "5446",
+"name": "長嶺真李",
+"grade": "B2",
+"age": 24,
+"branch": "福岡",
+"nat_win": 1.12,
+"motor_2r": 47.93
+}
+],
+"st": [
+0.163,
+0.162,
+0.135,
+0.181,
+0.162,
+0.226
+],
+"fcnt": [
+0,
+0,
+0,
+0,
+0,
+0
+],
+"prob": [
+[
+0.7617,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+0.0154,
+0.1194,
+0.0004
+],
+[
+0.0,
+0.007,
+0.0024,
+0.0087
+],
+[
+0.0,
+0.0161,
+0.0099,
+0.0128
+],
+[
+0.0,
+0.0046,
+0.0019,
+0.0373
+],
+[
+0.0,
+0.0006,
+0.0003,
+0.0016
+]
+],
+"scene": {
+"pressed": false,
+"nige": 0.762,
+"shu": 1,
+"move": "差し",
+"sub": 4,
+"sub_move": "まくり差し",
+"roles": {
+"0": "先マイ",
+"1": "差し",
+"4": "まくり差し"
+},
+"tags": {
+"3": "凹み"
+},
+"late": [
+5
+],
+"head": [
+0
+],
+"ren": [
+1,
+4
+],
+"bad": [
+3,
+5
+],
+"lines": {
+"0": "やや並ばれるが、先マイは狙える形",
+"1": "内でじっと差し場を待つ",
+"4": "外の動き次第で隙間へ",
+"3": "スリットで凹み、展開待ち",
+"5": "スリットで遅れ、届かない形"
+},
+"head_prob": [
+0.762,
+0.135,
+0.018,
+0.039,
+0.044,
+0.003
+],
+"trifecta": [
+[
+0,
+1,
+4,
+0.1834
+],
+[
+0,
+1,
+3,
+0.1623
+],
+[
+0,
+4,
+1,
+0.0973
+]
+]
+},
+"tri": [
+0.07907,
+0.13608,
+0.18057,
+0.04904,
+0.03061,
+0.01244,
+0.01589,
+0.00432,
+0.05399,
+0.00981,
+0.03025,
+0.00791,
+0.07864,
+0.01375,
+0.02554,
+0.01196,
+0.0114,
+0.00199,
+0.00356,
+0.00491,
+0.01723,
+0.03323,
+0.04409,
+0.01197,
+0.00299,
+0.00095,
+0.00121,
+0.00033,
+0.00566,
+0.00069,
+0.00234,
+0.00061,
+0.00802,
+0.00095,
+0.00195,
+0.00092,
+0.0012,
+0.00014,
+0.00028,
+0.00038,
+0.0035,
+0.00194,
+0.0026,
+0.00071,
+0.00185,
+0.00091,
+0.00123,
+0.00033,
+0.00077,
+0.00052,
+0.00067,
+0.00018,
+0.00104,
+0.00071,
+0.00048,
+0.00025,
+0.00015,
+0.0001,
+7e-05,
+0.0001,
+0.00911,
+0.00165,
+0.00776,
+0.0022,
+0.0041,
+0.00056,
+0.00256,
+0.00072,
+0.00065,
+0.00038,
+0.0004,
+0.00011,
+0.00388,
+0.00217,
+0.00038,
+0.00093,
+0.00052,
+0.00029,
+5e-05,
+0.00031,
+0.01629,
+0.00226,
+0.00498,
+0.00433,
+0.00703,
+0.00074,
+0.00156,
+0.00136,
+0.00073,
+0.00043,
+0.00018,
+0.00015,
+0.00153,
+0.00086,
+0.00013,
+0.00031,
+0.00051,
+0.00028,
+4e-05,
+9e-05,
+0.00084,
+0.00012,
+0.00021,
+0.00035,
+0.00037,
+4e-05,
+7e-05,
+0.00011,
+4e-05,
+2e-05,
+1e-05,
+1e-05,
+7e-05,
+4e-05,
+1e-05,
+2e-05,
+0.00012,
+7e-05,
+1e-05,
+2e-05
+],
+"scenarios": {
+"list": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.762,
+"lines": [
+"1がスリットを決めて先マイ、そのまま逃げ切り",
+"5の攻めは届かず、2着は2・5の争い"
+],
+"combo": "1-25-542",
+"scene": {
+"pressed": false,
+"shu": 1,
+"move": "差し",
+"sub": 4,
+"sub_move": "まくり差し",
+"roles": {
+"0": "逃げ",
+"1": "差し",
+"4": "まくり差し"
+},
+"tags": {},
+"head": [
+0
+],
+"ren": [
+1,
+4
+],
+"bad": [
+2,
+5
+]
+}
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.119,
+"lines": [
+"1が先マイを狙うがターンが膨らみ、2が内側を差して先頭へ",
+"1は流れても2着に残す形"
+],
+"combo": "2-15-543",
+"scene": {
+"pressed": true,
+"shu": 1,
+"move": "差し",
+"sub": 4,
+"sub_move": "まくり差し",
+"roles": {
+"0": "流れる",
+"1": "差し",
+"4": "まくり差し"
+},
+"tags": {},
+"head": [
+1
+],
+"ren": [
+0,
+4
+],
+"bad": [
+5
+]
+}
+}
+],
+"heads": [
+{
+"w": 0,
+"m": "逃げ",
+"prob": 0.762
+},
+{
+"w": 1,
+"m": "差し",
+"prob": 0.135
+},
+{
+"w": 2,
+"m": "まくり差し",
+"prob": 0.018
+},
+{
+"w": 3,
+"m": "まくり",
+"prob": 0.039
+},
+{
+"w": 4,
+"m": "まくり差し",
+"prob": 0.044
 },
 {
 "w": 5,
